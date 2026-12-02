@@ -255,16 +255,196 @@
 <span class="k">command</span> = <span class="s">"syntax"</span>
 <span class="k">args</span> = [<span class="s">"mcp"</span>]
 <span class="k">env</span> = { <span class="k">SYNTAX_VAULT</span> = <span class="s">"/path/to/Syntax"</span> }</pre>
-<pre class="d" style="padding-top:0;white-space:pre-wrap">Tools: syntax_summary · syntax_history · syntax_pr · syntax_exercises · syntax_routine_list · syntax_routine_show · syntax_routine_set · syntax_validate · syntax_next_show · syntax_next_set · syntax_next_clear · syntax_coach_show</pre>
+<pre class="d" style="padding-top:0;white-space:pre-wrap">15 tools: syntax_summary · syntax_history · syntax_pr · syntax_exercises · syntax_exercises_add · syntax_exercises_remove · syntax_routine_list · syntax_routine_show · syntax_routine_set · syntax_routine_remove · syntax_validate · syntax_next_show · syntax_next_set · syntax_next_clear · syntax_coach_show</pre>
           </div>
         </div>
         <p class="small" style="margin-top:16px">Use the absolute path to your vault — for example the <code>Syntax</code> folder in iCloud Drive, your Obsidian vault, or a folder synced from Android. The <code>syntax</code> binary is built from the open-source <code>syntax-workout-sdk</code> Rust workspace (<code>cargo build --release -p syntax-cli</code>).</p>
       </div>
     </section>
 
+    <section class="section drafting" id="skill">
+      <div class="wrap">
+        <div class="index-tag"><span>06 — Agent Skill</span><span>SKILL.md · Claude Code · Codex · Cursor</span></div>
+        <div class="split" style="align-items:start">
+          <div>
+            <h2 class="title">Install the official<br><span class="soft"><code>SKILL.md</code>.</span></h2>
+            <p class="lede">Connecting CLI or MCP gives an agent hands; a skill gives it discipline. Our official <code>SKILL.md</code> teaches any coding or desktop agent three rules that keep your training data trustworthy:</p>
+            <ul class="checks">
+              <li><span><strong>Tool-first math.</strong> Never let an LLM calculate tonnage, e1RM or PRs in its head — always call <code>syntax summary/history/pr --json</code>.</span></li>
+              <li><span><strong>Canonical exercise names.</strong> Check <code>syntax exercises --json</code> before writing <code>next.md</code> or routines so names never drift (<code>DB Bench</code> vs <code>Dumbbell Bench Press</code>).</span></li>
+              <li><span><strong>Read-only history, validated writes.</strong> Never silently rewrite <code>workouts/</code>, always check <code>coach.md</code> for injuries, and run <code>syntax validate --json</code> after every write.</span></li>
+            </ul>
+            <p class="small" style="margin-top:24px"><a href="skill/SKILL.md">View or download raw SKILL.md →</a></p>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>install skill (one command)</span><i></i></div>
+<pre><span class="d"># Shared across Codex, Claude Code, and compatible agents</span>
+<span class="p">$</span> mkdir -p ~/.agents/skills/syntax
+<span class="p">$</span> curl -fsSL https://syntax.fitness/skill/SKILL.md \
+    -o ~/.agents/skills/syntax/SKILL.md
+
+<span class="d"># Optional: symlink for Claude Code (~/.claude/skills)</span>
+<span class="p">$</span> mkdir -p ~/.claude/skills
+<span class="p">$</span> ln -sf ~/.agents/skills/syntax ~/.claude/skills/syntax
+
+<span class="d"># Point your shell at your vault (iCloud Drive example)</span>
+<span class="p">$</span> export SYNTAX_VAULT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Syntax"</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playbooks">
+      <div class="wrap">
+        <div class="index-tag"><span>07 — Real Playbooks</span><span>Prompt → Tool chain → Phone</span></div>
+        <div class="section-head">
+          <h2 class="title">Four workflows<br><span class="soft">you can run today.</span></h2>
+          <p class="lede">Once <code>syntax</code> (CLI or MCP) and <code>SKILL.md</code> are installed, just talk to your agent in plain language. Here is the exact sequence it runs under the hood.</p>
+        </div>
+
+        <div class="playbooks">
+          <article class="playbook">
+            <div class="playbook-head">
+              <h3>1. Post-workout review &amp; plateau detection</h3>
+              <span class="playbook-tag">Strength · Analysis</span>
+            </div>
+            <p class="prompt-quote">“Review my last 4 weeks of Bench Press and flag anything that’s stalled.”</p>
+            <div class="playbook-grid">
+              <div class="code">
+                <div class="code-bar"><span>agent tool calls (CLI / MCP)</span><i></i></div>
+<pre><span class="p">$</span> syntax summary --days 28 --json
+<span class="p">$</span> syntax pr --exercise "Bench Press" --json
+<span class="p">$</span> syntax history --exercise "Bench Press" --limit 8 --json
+<span class="p">$</span> syntax coach show --json</pre>
+              </div>
+              <div class="playbook-out">
+                <div>
+                  <strong>What the agent finds &amp; recommends:</strong>
+                  <ul>
+                    <li>Spots 3 consecutive sessions stuck at <code>80kg × 5 @RPE9</code> (stagnation threshold hit).</li>
+                    <li>Reads <code>coach.md</code> and notes left-shoulder sensitivity — skips wide dips.</li>
+                    <li>Proposes a 1-week −10% deload or switching to <code>Pause Bench Press</code> for 3 weeks.</li>
+                  </ul>
+                </div>
+                <div class="playbook-result">✓ Exact tonnage &amp; e1RM from Rust core — zero LLM math</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="playbook">
+            <div class="playbook-head">
+              <h3>2. Recovery-aware next session (<code>next.md</code> → Up Next)</h3>
+              <span class="playbook-tag">Programming · Up Next</span>
+            </div>
+            <p class="prompt-quote">“HRV has been low for 3 days and I only slept 5 hours. Program tomorrow’s Push Day.”</p>
+            <div class="playbook-grid">
+              <div class="code">
+                <div class="code-bar"><span>agent tool calls (CLI / MCP)</span><i></i></div>
+<pre><span class="p">$</span> syntax coach show --json
+<span class="p">$</span> syntax history --exercise "Bench Press" --limit 5 --json
+<span class="p">$</span> syntax exercises --json
+<span class="p">$</span> syntax next set \
+    --title "Push Day B" \
+    --note "Low recovery 3d: bench -5%, accessories RPE <= 7" \
+    --scheduled 2026-12-04 \
+    --exercise "Bench Press | 3x5 @ 75kg" \
+    --exercise "Incline Dumbbell Press | 3x8-10" \
+    --exercise "Cable Fly | 3x12" --json
+<span class="p">$</span> syntax validate --json</pre>
+              </div>
+              <div class="playbook-out">
+                <div>
+                  <strong>What happens on your phone:</strong>
+                  <ul>
+                    <li><code>next.md</code> syncs via iCloud Drive, Obsidian, or Syncthing.</li>
+                    <li>Open Syntax → the <strong>Up Next</strong> card is pinned at the top of <strong>Train</strong> with your note and targets.</li>
+                    <li>Tap <strong>Start</strong> to lift; on Finish it archives to <code>workouts/</code> and clears <code>next.md</code>.</li>
+                  </ul>
+                </div>
+                <div class="playbook-result">✓ Validated against vault schema · Ready in 1 tap</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="playbook">
+            <div class="playbook-head">
+              <h3>3. Create a routine + custom exercise</h3>
+              <span class="playbook-tag">Routines · Catalog</span>
+            </div>
+            <p class="prompt-quote">“Build a Lower &amp; Sled routine and add Sled Push if it isn’t in my catalog yet.”</p>
+            <div class="playbook-grid">
+              <div class="code">
+                <div class="code-bar"><span>agent tool calls (CLI / MCP)</span><i></i></div>
+<pre><span class="p">$</span> syntax exercises --json
+<span class="p">$</span> syntax exercises add \
+    --name "Sled Push" --type compound \
+    --primary quads,glutes --secondary calves \
+    --equipment sled --json
+<span class="p">$</span> syntax routine set \
+    --title "Lower &amp; Sled" \
+    --exercise "Squat" \
+    --exercise "Romanian Deadlift" \
+    --exercise "Sled Push" \
+    --exercise "Walking Lunge" --json
+<span class="p">$</span> syntax validate --json</pre>
+              </div>
+              <div class="playbook-out">
+                <div>
+                  <strong>What happens in the vault:</strong>
+                  <ul>
+                    <li>Registers <code>Sled Push</code> cleanly in <code>exercises.json</code> without duplicates.</li>
+                    <li>Writes <code>programs/lower-and-sled.md</code> using canonical exercise names.</li>
+                    <li>Appears immediately under <strong>Routines</strong> on both iOS and Android.</li>
+                  </ul>
+                </div>
+                <div class="playbook-result">✓ Synced to programs/ · 0 warnings</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="playbook">
+            <div class="playbook-head">
+              <h3>4. HYROX race prep &amp; compromised-run analysis</h3>
+              <span class="playbook-tag">HYROX · Hybrid</span>
+            </div>
+            <p class="prompt-quote">“Compare my post-sled 1 km run splits over the last month and program a HYROX brick for Saturday.”</p>
+            <div class="playbook-grid">
+              <div class="code">
+                <div class="code-bar"><span>agent tool calls (CLI / MCP)</span><i></i></div>
+<pre><span class="p">$</span> syntax history --exercise "Run" --limit 12 --json
+<span class="p">$</span> syntax history --exercise "Sled Push" --limit 8 --json
+<span class="p">$</span> syntax history --exercise "SkiErg" --limit 8 --json
+<span class="p">$</span> syntax next set \
+    --title "HYROX Brick" \
+    --note "Hold post-sled 1km under 4:35/km; unbroken wall balls" \
+    --scheduled 2026-12-06 \
+    --exercise "SkiErg | 1000m @ 1:58/500m" \
+    --exercise "Run | 1km @ 4:30/km" \
+    --exercise "Sled Push | 4x25m @ 152kg" \
+    --exercise "Run | 1km @ 4:35/km" \
+    --exercise "Wall Balls | 5x20 @ 9kg" --json
+<span class="p">$</span> syntax validate --json</pre>
+              </div>
+              <div class="playbook-out">
+                <div>
+                  <strong>Why HYROX athletes use this:</strong>
+                  <ul>
+                    <li>Syntax logs both strength loads and distance × time / pace splits in the same Markdown workout.</li>
+                    <li>Your agent compares fresh 1 km pace (<code>4:18/km</code>) vs post-sled pace (<code>4:49/km</code>) and targets the exact bottleneck.</li>
+                    <li>Saturday’s brick lands on <strong>Train → Up Next</strong> with every station target visible mid-session.</li>
+                  </ul>
+                </div>
+                <div class="playbook-result">✓ Hybrid strength + erg + run splits in one vault</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="wrap">
-        <div class="index-tag"><span>06 — On your phone</span><span>iOS App Intents</span></div>
+        <div class="index-tag"><span>08 — On your phone</span><span>iOS App Intents</span></div>
         <div class="split">
           <div>
             <h2 class="title">Siri and Shortcuts,<br><span class="soft">on-device.</span></h2>

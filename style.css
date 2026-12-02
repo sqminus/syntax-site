@@ -811,3 +811,47 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 860px; font-s
   font-size: 14px; color: var(--ink-3);
 }
 .founder-sign strong { color: var(--ink-1); font-weight: 600; }
+
+/* ---------- agent playbook cards ---------- */
+.playbooks { display: grid; gap: 28px; }
+.playbook {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.playbook-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
+}
+.playbook-head h3 { font-size: 22px; letter-spacing: -0.02em; }
+.playbook-tag {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--green);
+}
+.prompt-quote {
+  font-size: 16px; color: var(--ink-1); font-weight: 500;
+  padding: 14px 18px; margin-bottom: 20px;
+  border-left: 2px solid var(--green);
+  background: var(--surface-0);
+  border-radius: 0 10px 10px 0;
+}
+.playbook-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: stretch; }
+.playbook-out {
+  background: var(--surface-0);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  font-size: 14.5px; color: var(--ink-2);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+}
+.playbook-out strong { color: var(--ink-1); }
+.playbook-out ul { padding-left: 18px; display: grid; gap: 6px; }
+.playbook-result {
+  padding-top: 12px; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 12px; color: var(--green);
+}
+@media (max-width: 860px) {
+  .playbook { padding: 22px; }
+  .playbook-grid { grid-template-columns: 1fr; }
+}

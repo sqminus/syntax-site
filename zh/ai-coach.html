@@ -255,16 +255,196 @@
 <span class="k">command</span> = <span class="s">"syntax"</span>
 <span class="k">args</span> = [<span class="s">"mcp"</span>]
 <span class="k">env</span> = { <span class="k">SYNTAX_VAULT</span> = <span class="s">"/path/to/Syntax"</span> }</pre>
-<pre class="d" style="padding-top:0;white-space:pre-wrap">工具：syntax_summary · syntax_history · syntax_pr · syntax_exercises · syntax_routine_list · syntax_routine_show · syntax_routine_set · syntax_validate · syntax_next_show · syntax_next_set · syntax_next_clear · syntax_coach_show</pre>
+<pre class="d" style="padding-top:0;white-space:pre-wrap">全部 15 个工具：syntax_summary · syntax_history · syntax_pr · syntax_exercises · syntax_exercises_add · syntax_exercises_remove · syntax_routine_list · syntax_routine_show · syntax_routine_set · syntax_routine_remove · syntax_validate · syntax_next_show · syntax_next_set · syntax_next_clear · syntax_coach_show</pre>
           </div>
         </div>
         <p class="small" style="margin-top:16px">请使用训练库的绝对路径——例如 iCloud 云盘中的 <code>Syntax</code> 文件夹、你的 Obsidian 库，或从 Android 同步过来的文件夹。<code>syntax</code> 可执行文件由开源的 <code>syntax-workout-sdk</code> Rust 工作区构建（<code>cargo build --release -p syntax-cli</code>）。</p>
       </div>
     </section>
 
+    <section class="section drafting" id="skill">
+      <div class="wrap">
+        <div class="index-tag"><span>06 — Agent Skill</span><span>SKILL.md · Claude Code · Codex · Cursor</span></div>
+        <div class="split" style="align-items:start">
+          <div>
+            <h2 class="title">安装官方<br><span class="soft"><code>SKILL.md</code>。</span></h2>
+            <p class="lede">接上 CLI 或 MCP 只是给智能体装上「手」；<code>SKILL.md</code> 则是给它定下「规矩」。官方 Skill 约定 3 条铁律，防止 Agent 编数字或写坏你的训练库：</p>
+            <ul class="checks">
+              <li><span><strong>工具优先，绝不心算。</strong> 容量、e1RM 与 PR 一律调用 <code>syntax summary/history/pr --json</code>，不让大模型自己心算。</span></li>
+              <li><span><strong>先对齐标准动作名再排课。</strong> 写 <code>next.md</code> 或课表前先查 <code>syntax exercises --json</code>，防止 <code>DB Bench</code> 与 <code>Dumbbell Bench Press</code> 名字漂移。</span></li>
+              <li><span><strong>只读历史、写后校验。</strong> 绝不静默改写 <code>workouts/</code>，排课前必读 <code>coach.md</code> 伤病史，每次写入后自动执行 <code>syntax validate --json</code>。</span></li>
+            </ul>
+            <p class="small" style="margin-top:24px"><a href="../skill/SKILL.md">查看或下载原始 SKILL.md →</a></p>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>一行命令安装 Skill</span><i></i></div>
+<pre><span class="d"># 通用目录（Codex、Claude Code 及兼容 Agent 共享）</span>
+<span class="p">$</span> mkdir -p ~/.agents/skills/syntax
+<span class="p">$</span> curl -fsSL https://syntax.fitness/skill/SKILL.md \
+    -o ~/.agents/skills/syntax/SKILL.md
+
+<span class="d"># 可选：软链给 Claude Code (~/.claude/skills)</span>
+<span class="p">$</span> mkdir -p ~/.claude/skills
+<span class="p">$</span> ln -sf ~/.agents/skills/syntax ~/.claude/skills/syntax
+
+<span class="d"># 指定训练库路径（以 iCloud 云盘为例）</span>
+<span class="p">$</span> export SYNTAX_VAULT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Syntax"</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playbooks">
+      <div class="wrap">
+        <div class="index-tag"><span>07 — 实战例子</span><span>一句话 → 工具链 → 手机开练</span></div>
+        <div class="section-head">
+          <h2 class="title">4 个今天就能跑通的<br><span class="soft">真实工作流。</span></h2>
+          <p class="lede">装好 <code>syntax</code>（CLI 或 MCP）和 <code>SKILL.md</code> 后，直接用自然语言跟 Agent 对话即可。以下是它在后台真实执行的精确命令链。</p>
+        </div>
+
+        <div class="playbooks">
+          <article class="playbook">
+            <div class="playbook-head">
+              <h3>1. 练后复盘与平台期诊断</h3>
+              <span class="playbook-tag">力量训练 · 分析</span>
+            </div>
+            <p class="prompt-quote">“复盘我最近 4 周的卧推，看看有没有进入平台期。”</p>
+            <div class="playbook-grid">
+              <div class="code">
+                <div class="code-bar"><span>Agent 自动调用（CLI / MCP）</span><i></i></div>
+<pre><span class="p">$</span> syntax summary --days 28 --json
+<span class="p">$</span> syntax pr --exercise "Bench Press" --json
+<span class="p">$</span> syntax history --exercise "Bench Press" --limit 8 --json
+<span class="p">$</span> syntax coach show --json</pre>
+              </div>
+              <div class="playbook-out">
+                <div>
+                  <strong>Agent 诊断与建议：</strong>
+                  <ul>
+                    <li>抓出连续 3 次训练停在 <code>80kg × 5 @RPE9</code>（触发停滞判定）。</li>
+                    <li>读取 <code>coach.md</code> 中的左肩限制，自动避开宽距双杠臂屈伸。</li>
+                    <li>建议减载一周（−10%）或改练 3 周 <code>Pause Bench Press</code>。</li>
+                  </ul>
+                </div>
+                <div class="playbook-result">✓ 全部容量与 e1RM 由 Rust 核心精确计算</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="playbook">
+            <div class="playbook-head">
+              <h3>2. 按恢复状态排明天课表（<code>next.md</code> → Up Next）</h3>
+              <span class="playbook-tag">智能排课 · Up Next</span>
+            </div>
+            <p class="prompt-quote">“最近 3 天 HRV 偏低、昨晚只睡了 5 小时，帮我排明天的推日。”</p>
+            <div class="playbook-grid">
+              <div class="code">
+                <div class="code-bar"><span>Agent 自动调用（CLI / MCP）</span><i></i></div>
+<pre><span class="p">$</span> syntax coach show --json
+<span class="p">$</span> syntax history --exercise "Bench Press" --limit 5 --json
+<span class="p">$</span> syntax exercises --json
+<span class="p">$</span> syntax next set \
+    --title "Push Day B" \
+    --note "恢复偏低 3 天：卧推降 5%，辅助项 RPE <= 7" \
+    --scheduled 2026-12-04 \
+    --exercise "Bench Press | 3x5 @ 75kg" \
+    --exercise "Incline Dumbbell Press | 3x8-10" \
+    --exercise "Cable Fly | 3x12" --json
+<span class="p">$</span> syntax validate --json</pre>
+              </div>
+              <div class="playbook-out">
+                <div>
+                  <strong>手机上立刻看到的效果：</strong>
+                  <ul>
+                    <li><code>next.md</code> 经 iCloud、Obsidian 或 Syncthing 自动同步。</li>
+                    <li>打开 Syntax → <strong>Train 首页置顶出现 Up Next 卡片</strong>，附带降载说明与目标组次。</li>
+                    <li>点一下直接开练；练完自动归档到 <code>workouts/</code> 并清空 <code>next.md</code>。</li>
+                  </ul>
+                </div>
+                <div class="playbook-result">✓ 已通过训练库校验 · 手机一键开练</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="playbook">
+            <div class="playbook-head">
+              <h3>3. 创建整套课表 + 自定义动作</h3>
+              <span class="playbook-tag">课表 · 动作库</span>
+            </div>
+            <p class="prompt-quote">“建一套下肢 + 推雪橇课表，库里如果没有 Sled Push 就帮我加上。”</p>
+            <div class="playbook-grid">
+              <div class="code">
+                <div class="code-bar"><span>Agent 自动调用（CLI / MCP）</span><i></i></div>
+<pre><span class="p">$</span> syntax exercises --json
+<span class="p">$</span> syntax exercises add \
+    --name "Sled Push" --type compound \
+    --primary quads,glutes --secondary calves \
+    --equipment sled --json
+<span class="p">$</span> syntax routine set \
+    --title "Lower &amp; Sled" \
+    --exercise "Squat" \
+    --exercise "Romanian Deadlift" \
+    --exercise "Sled Push" \
+    --exercise "Walking Lunge" --json
+<span class="p">$</span> syntax validate --json</pre>
+              </div>
+              <div class="playbook-out">
+                <div>
+                  <strong>训练库内自动完成：</strong>
+                  <ul>
+                    <li>向 <code>exercises.json</code> 规范写入 <code>Sled Push</code>，避免重复命名。</li>
+                    <li>用标准动作名生成 <code>programs/lower-and-sled.md</code>。</li>
+                    <li>iOS 与 Android 课表列表同步显示，随时启动。</li>
+                  </ul>
+                </div>
+                <div class="playbook-result">✓ 已写入 programs/ · 0 警告</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="playbook">
+            <div class="playbook-head">
+              <h3>4. HYROX 备赛与疲劳跑分段分析</h3>
+              <span class="playbook-tag">HYROX · 混合体能</span>
+            </div>
+            <p class="prompt-quote">“对比我过去一个月推完雪橇后的 1 公里掉速情况，给周六排一场 HYROX 串联课。”</p>
+            <div class="playbook-grid">
+              <div class="code">
+                <div class="code-bar"><span>Agent 自动调用（CLI / MCP）</span><i></i></div>
+<pre><span class="p">$</span> syntax history --exercise "Run" --limit 12 --json
+<span class="p">$</span> syntax history --exercise "Sled Push" --limit 8 --json
+<span class="p">$</span> syntax history --exercise "SkiErg" --limit 8 --json
+<span class="p">$</span> syntax next set \
+    --title "HYROX Brick" \
+    --note "推雪橇后 1km 压在 4:35/km 内，药球分组稳节奏" \
+    --scheduled 2026-12-06 \
+    --exercise "SkiErg | 1000m @ 1:58/500m" \
+    --exercise "Run | 1km @ 4:30/km" \
+    --exercise "Sled Push | 4x25m @ 152kg" \
+    --exercise "Run | 1km @ 4:35/km" \
+    --exercise "Wall Balls | 5x20 @ 9kg" --json
+<span class="p">$</span> syntax validate --json</pre>
+              </div>
+              <div class="playbook-out">
+                <div>
+                  <strong>为什么适合 HYROX 混合训练：</strong>
+                  <ul>
+                    <li>同一份训练文件同时记录力量负重与距离 × 时间 / 配速分段。</li>
+                    <li>Agent 精准对比正常 1 km 配速（<code>4:18/km</code>）与推雪橇后疲劳跑配速（<code>4:49/km</code>），直指掉速短板。</li>
+                    <li>周六串联课直接落盘到手机 <strong>Train → Up Next</strong>，每站配速与重量目标一目了然。</li>
+                  </ul>
+                </div>
+                <div class="playbook-result">✓ 力量 + 测功仪 + 跑步配速统一归档</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="wrap">
-        <div class="index-tag"><span>06 — 手机端</span><span>iOS App Intents</span></div>
+        <div class="index-tag"><span>08 — 手机端</span><span>iOS App Intents</span></div>
         <div class="split">
           <div>
             <h2 class="title">Siri 与快捷指令，<br><span class="soft">全部在设备端。</span></h2>

@@ -1,0 +1,78 @@
+---
+name: syntax
+description: Review and program strength and hybrid (including HYROX) training in a Syntax Markdown vault. Use for workout log review, volume and personal records (PRs), progressive overload and plateau checks, programming the next session in next.md, managing routines in programs/, adding custom exercises, and maintaining coach.md.
+---
+
+# Syntax Training Vault Skill
+
+Syntax stores workouts as plain Markdown in a local folder (a vault). The `syntax` CLI (and its built-in `syntax mcp` server) is the single source of truth for parsing, metrics, and validation.
+
+## Tool-First Rule
+
+Always call the CLI or MCP tools instead of computing volume, e1RM, or PRs in your head. If a tool exists for the question, run it and quote its JSON output.
+
+```bash
+syntax summary [--days N] --json
+syntax history [--exercise "<Name>"] [--limit N] --json
+syntax pr [--exercise "<Name>"] --json
+syntax exercises --json
+syntax exercises add --name "<Name>" --type <compound|isolation|cardio|timed> --primary <m1,m2> [--secondary <m3>] [--equipment <e1,e2>] [--update] --json
+syntax exercises rm --name "<Name or ID>" --json
+syntax routine list --json
+syntax routine show <name-or-slug> --json
+syntax routine set --title "<Title>" --exercise "<Ex 1>" --exercise "<Ex 2>" [--target "<muscle>:<pct>"] --json
+syntax routine rm <name-or-slug> --json
+syntax next show --json
+syntax next set --title "<Title>" [--note "<Reason>"] [--scheduled YYYY-MM-DD] --exercise "<Name | Target>" --json
+syntax next clear --json
+syntax coach show --json
+syntax validate [--strict] --json
+syntax mcp
+```
+
+- In MCP clients (Claude Desktop, Cursor, Codex, etc.), prefer the 15 `syntax_*` MCP tools over shelling out:
+  `syntax_summary`, `syntax_history`, `syntax_pr`, `syntax_exercises`, `syntax_exercises_add`, `syntax_exercises_remove`, `syntax_routine_list`, `syntax_routine_show`, `syntax_routine_set`, `syntax_routine_remove`, `syntax_validate`, `syntax_next_show`, `syntax_next_set`, `syntax_next_clear`, `syntax_coach_show`.
+- Set `SYNTAX_VAULT=/path/to/Syntax` (or pass `--vault /path/to/Syntax`).
+
+## Vault Layout
+
+```text
+<vault>/
+├── workouts/*.workout.md   # one file per completed session (append-only history)
+├── programs/*.md           # reusable routines
+├── next.md                 # next planned session (appears as Up Next in the app)
+├── coach.md                # portable athlete profile (goals, injuries, equipment, schedule)
+├── body.md                 # bodyweight and measurements
+└── exercises.json          # custom exercise catalog
+```
+
+## Safety Rules
+
+1. **Never silently rewrite history.** Do not edit or delete files under `workouts/` without showing the exact diff and getting explicit confirmation.
+2. **Never let exercise names drift.** Always run `syntax exercises --json` before writing `next.md` or `programs/*.md`, and use canonical names (avoid inventing near-duplicates like `"DB Bench"` vs `"Dumbbell Bench Press"`).
+3. **Use CLI/MCP for writes, and always validate.** Prefer `syntax next set`, `syntax routine set`, and `syntax exercises add` over hand-editing files. Run `syntax validate --json` after every write.
+4. **Respect `coach.md`.** Read `syntax coach show --json` before recommending loads, progressions, or exercise swaps so injury limits and equipment constraints are always honored.
+
+## Core Workflows
+
+### 1. Post-Workout Review & Plateau Detection
+1. Run `syntax summary --days 28 --json` and `syntax pr --json`.
+2. For each key lift, run `syntax history --exercise "<Name>" --json`.
+3. Flag **stagnation** when top-set load × reps (or e1RM) has not progressed across 3 consecutive exposures, and **regression** when it drops 2 sessions in a row.
+4. Check `syntax coach show --json` for injuries before recommending a deload (−10%), rep-range shift, or variation swap.
+
+### 2. Program the Next Session (`next.md`)
+1. Run `syntax coach show --json` and `syntax next show --json`.
+2. Factor in any readiness context the user provides (sleep, fatigue, HRV, recent hard runs, or a connected wearable skill).
+3. Check progression via `syntax history --exercise "<Name>" --json` and verify canonical names via `syntax exercises --json`.
+4. Write `next.md` via `syntax next set` with a concise one-line `--note` explaining every load or volume adjustment, then run `syntax validate --json`.
+
+### 3. Build a Routine or Add Custom Exercises
+1. Check `syntax exercises --json` and `syntax routine list --json`.
+2. Add missing exercises first with `syntax exercises add` (or `syntax_exercises_add`).
+3. Create or update the routine with `syntax routine set` (or `syntax_routine_set`), inspect any warnings, and run `syntax validate --json`.
+
+### 4. Hybrid / HYROX Split Review & Brick Programming
+1. Pull recent erg, sled, carry, wall-ball, and run sessions with `syntax history --exercise "<Station>" --json`.
+2. Compare compromised-run splits (e.g., 1 km runs immediately after Sled Push / Burpee Broad Jumps) against fresh 1 km pace, and track station pacing (SkiErg / Row / Wall Balls).
+3. Program targeted brick sessions into `next.md` using `syntax next set` with explicit distance, weight, or pace targets (e.g., `--exercise "Sled Push | 4x25m @ 152kg"` `--exercise "Run | 1km @ 4:30/km"`), then run `syntax validate --json`.
