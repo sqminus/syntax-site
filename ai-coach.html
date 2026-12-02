@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Connect Your AI — Syntax</title>
-  <meta name="description" content="Connect Claude, ChatGPT, Codex, Cursor, or Siri to your Syntax workout log. One-click setup for CLI, MCP, and the official Syntax skill.">
+  <meta name="description" content="Connect Claude, ChatGPT, Codex, Cursor, or Siri to your Syntax workout log using the local CLI, MCP server, or optional skill file.">
   <link rel="canonical" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/ai-coach.html">
@@ -68,7 +68,7 @@
       <div class="wrap">
         <div class="eyebrow">Works with Claude · Codex · Cursor · ChatGPT · Siri</div>
         <h1 class="display">Connect <span class="soft">your AI.</span></h1>
-        <p class="lede">Let the AI you already use review your workouts, spot plateaus, and write tomorrow’s session straight into Syntax. Pick your tool below and paste once.</p>
+        <p class="lede">If you already use an AI assistant, you can let it review your training, notice plateaus, and write tomorrow’s session straight into Syntax. Choose your tool below to copy the setup.</p>
 
         <div class="connect-box" data-tab-group="setup">
           <div class="tab-bar" role="tablist" aria-label="AI client">
@@ -80,7 +80,7 @@
           </div>
 
           <div class="tab-panel is-active" data-panel="claude-code">
-            <p class="panel-note">Install the official skill and connect the local MCP server. Point <code>SYNTAX_VAULT</code> at your Syntax folder (e.g. iCloud Drive).</p>
+            <p class="panel-note">Install the skill file and register the local MCP server. Point <code>SYNTAX_VAULT</code> to your Syntax folder, such as iCloud Drive.</p>
             <div class="snippet">
               <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
 <pre>mkdir -p ~/.claude/skills/syntax
@@ -90,7 +90,7 @@ claude mcp add syntax -e SYNTAX_VAULT="$HOME/Library/Mobile Documents/com~apple~
           </div>
 
           <div class="tab-panel" data-panel="codex">
-            <p class="panel-note">Add the skill to <code>~/.agents/skills/syntax/SKILL.md</code> and register Syntax in <code>~/.codex/config.toml</code>.</p>
+            <p class="panel-note">Save the skill file to <code>~/.agents/skills/syntax/SKILL.md</code> and add Syntax to <code>~/.codex/config.toml</code>.</p>
             <div class="snippet">
               <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
 <pre>[mcp_servers.syntax]
@@ -101,7 +101,7 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
           </div>
 
           <div class="tab-panel" data-panel="claude-desktop">
-            <p class="panel-note">Add this block to <code>claude_desktop_config.json</code> (Settings → Developer → Edit Config) and restart Claude.</p>
+            <p class="panel-note">Add this entry to <code>claude_desktop_config.json</code> (Settings → Developer → Edit Config), then restart Claude.</p>
             <div class="snippet">
               <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
 <pre>{
@@ -117,7 +117,7 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
           </div>
 
           <div class="tab-panel" data-panel="cursor">
-            <p class="panel-note">Add Syntax to <code>.cursor/mcp.json</code> (or global Cursor MCP settings) to query workouts and program sessions from chat.</p>
+            <p class="panel-note">Add Syntax to <code>.cursor/mcp.json</code> (or your global Cursor MCP settings) to read workouts and plan sessions from chat.</p>
             <div class="snippet">
               <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
 <pre>{
@@ -133,7 +133,7 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
           </div>
 
           <div class="tab-panel" data-panel="siri">
-            <p class="panel-note">No setup needed on iPhone or iPad. Syntax includes built-in <strong>Apple Shortcuts &amp; Siri</strong> actions that run entirely on-device.</p>
+            <p class="panel-note">No extra setup is needed on iPhone or iPad. Syntax includes built-in <strong>Apple Shortcuts &amp; Siri</strong> actions that run locally on your device.</p>
             <div class="snippet">
               <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
 <pre>1. Open Apple Shortcuts → tap + → search "Syntax"
@@ -149,8 +149,8 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
     <section class="section tight">
       <div class="wrap">
         <div class="section-head" style="margin-bottom:32px">
-          <div class="eyebrow">Try asking</div>
-          <h2 class="title">Ask in plain English.<br><span class="soft">It lands on your phone.</span></h2>
+          <div class="eyebrow">Examples</div>
+          <h2 class="title">A few things <span class="soft">you can ask.</span></h2>
         </div>
 
         <div class="connect-box" data-tab-group="prompts">
@@ -167,9 +167,9 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
                 <div class="prompt-label"><span>Prompt</span><button type="button" class="copy-btn light-btn" data-copy="Review my last 4 weeks of Bench Press and flag anything that's stalled.">Copy prompt</button></div>
                 <p class="prompt-text">“Review my last 4 weeks of Bench Press and flag anything that’s stalled.”</p>
                 <ul class="outcome-list">
-                  <li>Spots 3 consecutive sessions stuck at 80 kg × 5 @RPE9.</li>
-                  <li>Checks your injury notes in <code>coach.md</code> before suggesting swaps.</li>
-                  <li>Recommends a −10% deload or 3 weeks of Pause Bench Press.</li>
+                  <li>Notices three sessions in a row stuck at 80 kg × 5 @RPE9.</li>
+                  <li>Reads your injury notes in <code>coach.md</code> before suggesting alternatives.</li>
+                  <li>Suggests a 10% deload or three weeks of Pause Bench Press.</li>
                 </ul>
               </div>
               <div class="snippet">
@@ -188,9 +188,9 @@ syntax coach show --json</pre>
                 <div class="prompt-label"><span>Prompt</span><button type="button" class="copy-btn light-btn" data-copy="HRV has been low for 3 days and I only slept 5 hours. Program tomorrow's Push Day.">Copy prompt</button></div>
                 <p class="prompt-text">“HRV has been low for 3 days and I only slept 5 hours. Program tomorrow’s Push Day.”</p>
                 <ul class="outcome-list">
-                  <li>Pulls your last Bench Press load and dials it back 5%.</li>
-                  <li>Writes <code>next.md</code> with a clear reason in the session note.</li>
-                  <li>Shows up as the <strong>Up Next</strong> card on your phone — 1 tap to lift.</li>
+                  <li>Checks your recent Bench Press weight and lowers it by 5%.</li>
+                  <li>Writes <code>next.md</code> with a short explanation in the session note.</li>
+                  <li>Appears as the <strong>Up Next</strong> card on your phone, ready to start with one tap.</li>
                 </ul>
               </div>
               <div class="snippet">
@@ -213,9 +213,9 @@ syntax validate --json</pre>
                 <div class="prompt-label"><span>Prompt</span><button type="button" class="copy-btn light-btn" data-copy="Compare my post-sled 1km run splits over the last month and program a HYROX brick for Saturday.">Copy prompt</button></div>
                 <p class="prompt-text">“Compare my post-sled 1 km run splits over the last month and program a HYROX brick for Saturday.”</p>
                 <ul class="outcome-list">
-                  <li>Compares fresh 1 km pace (4:18/km) vs post-sled pace (4:49/km).</li>
-                  <li>Builds a targeted brick with SkiErg, Sled Push, 1 km runs &amp; Wall Balls.</li>
-                  <li>Lands on <strong>Train → Up Next</strong> with every station target visible.</li>
+                  <li>Compares your fresh 1 km pace (4:18/km) with your post-sled pace (4:49/km).</li>
+                  <li>Puts together a brick session with SkiErg, Sled Push, 1 km runs, and Wall Balls.</li>
+                  <li>Appears under <strong>Train → Up Next</strong> with every station target listed.</li>
                 </ul>
               </div>
               <div class="snippet">
@@ -241,9 +241,9 @@ syntax next set \
                 <div class="prompt-label"><span>Prompt</span><button type="button" class="copy-btn light-btn" data-copy="Build a Lower & Sled routine and add Sled Push if it isn't in my catalog yet.">Copy prompt</button></div>
                 <p class="prompt-text">“Build a Lower &amp; Sled routine and add Sled Push if it isn’t in my catalog yet.”</p>
                 <ul class="outcome-list">
-                  <li>Checks existing exercise names so nothing gets duplicated.</li>
+                  <li>Checks your existing exercise catalog first so nothing is duplicated.</li>
                   <li>Adds <code>Sled Push</code> cleanly and saves <code>Lower &amp; Sled</code> as a routine.</li>
-                  <li>Syncs straight to <strong>Routines</strong> on iOS and Android.</li>
+                  <li>Syncs straight to <strong>Routines</strong> on iPhone, iPad, and Android.</li>
                 </ul>
               </div>
               <div class="snippet">
@@ -266,15 +266,15 @@ syntax validate --json</pre>
       <div class="wrap">
         <div class="skill-card">
           <div>
-            <div class="eyebrow">Official Skill</div>
-            <h2>Give your AI coaching discipline.</h2>
-            <p>Drop <code>SKILL.md</code> into your agent so it follows three simple rules automatically:</p>
+            <div class="eyebrow">Optional Skill</div>
+            <h2>An optional skill file.</h2>
+            <p>If you add <code>SKILL.md</code> to your agent, it follows three quiet habits automatically:</p>
             <ul class="skill-rules">
-              <li><strong>Real numbers only.</strong> Volume, e1RM, and PRs come from the Syntax engine — never LLM mental math.</li>
-              <li><strong>Consistent names.</strong> Matches your exercise catalog before writing routines or <code>next.md</code>.</li>
-              <li><strong>Safe by default.</strong> Never rewrites past workouts, respects <code>coach.md</code> injuries, validates every edit.</li>
+              <li><strong>Verified numbers.</strong> Volume, estimated 1RM, and PRs are calculated by Syntax rather than estimated by the model.</li>
+              <li><strong>Matching exercise names.</strong> It checks your catalog before writing a routine or updating <code>next.md</code>.</li>
+              <li><strong>Careful with history.</strong> It leaves past workouts untouched, respects the notes in <code>coach.md</code>, and validates every edit.</li>
             </ul>
-            <p class="small" style="margin-top:16px"><a href="skill/SKILL.md">Read or download raw SKILL.md →</a></p>
+            <p class="small" style="margin-top:16px"><a href="skill/SKILL.md">Read or download SKILL.md →</a></p>
           </div>
           <div class="snippet">
             <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
@@ -292,7 +292,7 @@ curl -fsSL https://syntax.fitness/skill/SKILL.md \
         <details class="ref-drawer">
           <summary>Full CLI commands &amp; 15 MCP tools reference</summary>
           <div class="ref-body">
-            <p class="small" style="margin-bottom:16px">Every command supports <code>--vault /path/to/Syntax</code> (or <code>SYNTAX_VAULT</code>) and <code>--json</code>. Build the binary from <code>syntax-workout-sdk</code> with <code>cargo build --release -p syntax-cli</code>.</p>
+            <p class="small" style="margin-bottom:16px">Every command accepts <code>--vault /path/to/Syntax</code> (or <code>SYNTAX_VAULT</code>) and <code>--json</code>. You can build the binary from <code>syntax-workout-sdk</code> with <code>cargo build --release -p syntax-cli</code>.</p>
             <div class="table-scroll">
               <table class="compare" style="min-width:0">
                 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -311,7 +311,7 @@ curl -fsSL https://syntax.fitness/skill/SKILL.md \
             <div class="tool-chips" aria-label="15 MCP tools">
               <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_coach_show</code>
             </div>
-            <p class="small" style="margin-top:18px">Need the exact Markdown file spec? See <a href="plain-text-fitness.html">Plain-Text Format →</a></p>
+            <p class="small" style="margin-top:18px">For the full Markdown file specification, see <a href="plain-text-fitness.html">Plain-Text Format →</a></p>
           </div>
         </details>
       </div>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>纯文本健身：Syntax Markdown 训练库 — Syntax</title>
-  <meta name="description" content="Syntax 如何保存训练：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。原子写入、零锁定，兼容 Obsidian、iCloud 云盘、Git 与 Syncthing。">
+  <title>纯文本训练记录：Syntax Markdown 训练库 — Syntax</title>
+  <meta name="description" content="了解 Syntax 如何保存训练记录：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。支持原子写入，无格式锁定，可配合 Obsidian、iCloud 云盘、Git 与 Syncthing 使用。">
   <link rel="canonical" href="https://syntax.fitness/zh/plain-text-fitness.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/plain-text-fitness.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/plain-text-fitness.html">
@@ -16,14 +16,14 @@
   <meta property="og:site_name" content="Syntax">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://syntax.fitness/zh/plain-text-fitness.html">
-  <meta property="og:title" content="纯文本健身：Syntax Markdown 训练库 — Syntax">
-  <meta property="og:description" content="Syntax 如何保存训练：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。原子写入、零锁定，兼容 Obsidian、iCloud 云盘、Git 与 Syncthing。">
+  <meta property="og:title" content="纯文本训练记录：Syntax Markdown 训练库 — Syntax">
+  <meta property="og:description" content="了解 Syntax 如何保存训练记录：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。支持原子写入，无格式锁定，可配合 Obsidian、iCloud 云盘、Git 与 Syncthing 使用。">
   <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="纯文本健身：Syntax Markdown 训练库 — Syntax">
-  <meta name="twitter:description" content="Syntax 如何保存训练：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。原子写入、零锁定，兼容 Obsidian、iCloud 云盘、Git 与 Syncthing。">
+  <meta name="twitter:title" content="纯文本训练记录：Syntax Markdown 训练库 — Syntax">
+  <meta name="twitter:description" content="了解 Syntax 如何保存训练记录：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。支持原子写入，无格式锁定，可配合 Obsidian、iCloud 云盘、Git 与 Syncthing 使用。">
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
   <meta name="apple-itunes-app" content="app-id=6759859329">
 
@@ -39,8 +39,8 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "纯文本健身：Syntax Markdown 训练库 — Syntax",
-  "description": "Syntax 如何保存训练：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。原子写入、零锁定，兼容 Obsidian、iCloud 云盘、Git 与 Syncthing。",
+  "name": "纯文本训练记录：Syntax Markdown 训练库 — Syntax",
+  "description": "了解 Syntax 如何保存训练记录：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。支持原子写入，无格式锁定，可配合 Obsidian、iCloud 云盘、Git 与 Syncthing 使用。",
   "url": "https://syntax.fitness/zh/plain-text-fitness.html",
   "inLanguage": "zh-CN",
   "isPartOf": {
@@ -86,9 +86,9 @@
   <main id="main">
     <section class="page-head drafting">
       <div class="wrap">
-        <div class="eyebrow">进阶与开发者 · 纯文本健身</div>
-        <h1 class="display">你的训练，<span class="soft">就是一个 Markdown 文件夹。</span></h1>
-        <p class="lede">没有数据库，没有私有导出格式，没有服务器。Syntax 把每次训练写成人类可读的 <code>.workout.md</code> 文件，放在你选择的文件夹里——今天能用任何文本编辑器打开，二十年后也一样。</p>
+        <div class="eyebrow">纯文本记录 · 文件格式</div>
+        <h1 class="display">你的训练记录，<span class="soft">就是一个 Markdown 文件夹。</span></h1>
+        <p class="lede">没有私有数据库，没有特殊导出格式，也不依赖服务器。Syntax 把每次训练写成清晰易读的 <code>.workout.md</code> 文件，存放在你指定的文件夹里。今天能用任何文本编辑器打开，二十年后也一样。</p>
       </div>
     </section>
 
@@ -98,8 +98,8 @@
           <div class="eyebrow">本页目录</div>
           <ul class="toc">
             <li><a href="#why">为什么是纯文本</a></li>
-            <li><a href="#contract">训练库契约</a></li>
-            <li><a href="#anatomy">训练文件结构</a></li>
+            <li><a href="#contract">训练库结构</a></li>
+            <li><a href="#anatomy">训练文件格式</a></li>
             <li><a href="#routines">例程与 Up Next</a></li>
             <li><a href="#safety">原子写入</a></li>
             <li><a href="#where">存放位置</a></li>
@@ -108,15 +108,15 @@
         </aside>
         <div class="prose">
           <h2 id="why">为什么是纯文本</h2>
-          <p>App 会来来去去，格式会比它们活得更久。以 Markdown 保存的训练日志，你能读，<code>grep</code> 能读，Obsidian、Git 能读，现在和未来的每一个 AI 智能体也都能读——无需任何人许可，也无需为导出付费。</p>
+          <p>软件会更迭，但纯文本格式可以留存很久。用 Markdown 保存的训练日志，你自己能直接阅读，<code>grep</code>、Obsidian、Git 可以读取，现在和将来的 AI 工具也都能直接理解，不需要额外授权，也不必为导出付费。</p>
           <ul>
-            <li><strong>零锁定。</strong>明天不用 Syntax 了，你的历史依然是一个文件夹。</li>
-            <li><strong>可对比、可版本化。</strong>把训练库放进 Git，你或智能体的每一处改动都清清楚楚。</li>
-            <li><strong>天生适配智能体。</strong>大语言模型原生理解 Markdown。不需要 API 密钥，不用等集成。</li>
+            <li><strong>没有格式锁定：</strong>就算哪天不再使用 Syntax，你的全部历史依然完整地留在文件夹里。</li>
+            <li><strong>便于比对与备份：</strong>把训练库放进 Git，你自己或 AI 所做的每一次修改都一目了然。</li>
+            <li><strong>天然适合 AI 读取：</strong>大语言模型本来就熟悉 Markdown，不必申请 API 密钥，也无需等待专门集成。</li>
           </ul>
 
-          <h2 id="contract">训练库契约</h2>
-          <p>Syntax 训练库是一个结构简单、有文档说明的文件夹。iOS 与 Android App、<code>syntax</code> CLI 与 MCP 服务都通过同一个 Rust 库读写它。</p>
+          <h2 id="contract">训练库结构</h2>
+          <p>Syntax 训练库是一个结构清晰、文档完备的普通文件夹。iOS 与 Android App、<code>syntax</code> 命令行工具以及 MCP 服务，都通过同一个 Rust 库来读写它。</p>
           <div class="code">
             <div class="code-bar"><span>Syntax/</span><i></i></div>
 <pre><span class="h">Syntax/</span>
@@ -134,17 +134,17 @@
               <thead><tr><th>文件</th><th>用途</th><th>通常由谁写入</th></tr></thead>
               <tbody>
                 <tr><th><code>workouts/*.workout.md</code></th><td>一次已完成的训练：日期、标题、元数据、动作、组与备注。</td><td>App，在你点击 Finish 时</td></tr>
-                <tr><th><code>programs/*.md</code></th><td>例程：标题加有序动作列表。</td><td>“存为例程”、你或你的智能体</td></tr>
-                <tr><th><code>next.md</code></th><td>唯一的下一次训练，可带目标。</td><td>智能体、CLI 或 App Intent</td></tr>
-                <tr><th><code>coach.md</code></th><td>目标、伤病、器械与偏好，自由格式 Markdown。</td><td>你或你的智能体</td></tr>
-                <tr><th><code>body.md</code></th><td>身高、体重等身体数据。</td><td>你或你的智能体</td></tr>
+                <tr><th><code>programs/*.md</code></th><td>例程：标题加有序动作列表。</td><td>“存为例程”、你自己或 AI 工具</td></tr>
+                <tr><th><code>next.md</code></th><td>下一次计划训练，可附带目标重量与次数。</td><td>AI 工具、CLI 或 App Intent</td></tr>
+                <tr><th><code>coach.md</code></th><td>目标、伤病、器械与偏好，自由格式 Markdown。</td><td>你自己或 AI 工具</td></tr>
+                <tr><th><code>body.md</code></th><td>身高、体重等身体数据。</td><td>你自己或 AI 工具</td></tr>
                 <tr><th><code>exercises.json</code></th><td>自定义动作、肌群、器械与别名。</td><td>App 或 <code>syntax exercises add</code></td></tr>
               </tbody>
             </table>
           </div>
 
-          <h2 id="anatomy">训练文件结构</h2>
-          <p>每个文件以日期和标题组成的一级标题开头，接着是 <code>key: value</code> 元数据，每个动作一个二级标题，每组一个列表项。</p>
+          <h2 id="anatomy">训练文件格式</h2>
+          <p>每个训练文件以日期和标题组成的一级标题开头，接着是 <code>key: value</code> 元数据，每个动作对应一个二级标题，每一组对应一条列表项。</p>
           <div class="code">
             <div class="code-bar"><span>workouts/2026-12-02_174012.workout.md</span><i></i></div>
 <pre><span class="h"># 2026-12-02 chest day</span>
@@ -172,15 +172,15 @@
 *syntax*</span></pre>
           </div>
           <ul>
-            <li><code>60kg × 10</code>——重量 × 次数，支持 kg 或 lbs。</li>
-            <li><code>*warmup*</code>——标记热身组，不计入正式组、训练量与 PR。</li>
-            <li><code>@RPE8</code> 与 <code>"备注"</code>——每组的主观强度与说明。</li>
-            <li><code>BW × 12</code>、<code>60s</code>、<code>5km × 25:00</code>——自重、计时与距离组。</li>
-            <li><code>&gt; …</code>——以引用块书写训练备注。</li>
+            <li><code>60kg × 10</code>：重量 × 次数，支持 kg 或 lbs。</li>
+            <li><code>*warmup*</code>：标记为热身组，不计入正式组、训练量与个人纪录。</li>
+            <li><code>@RPE8</code> 与 <code>"备注"</code>：记录每组的主观强度与说明。</li>
+            <li><code>BW × 12</code>、<code>60s</code>、<code>5km × 25:00</code>：分别表示自重、计时与距离组。</li>
+            <li><code>&gt; …</code>：用引用块写下整次训练的备注。</li>
           </ul>
 
           <h2 id="routines">例程与 Up Next</h2>
-          <p>例程是最简单的 Markdown。在“训练已保存”页点击 <strong>Save as routine</strong>，Syntax 会替你写好。</p>
+          <p>例程文件是最简洁的 Markdown。在“训练已保存”页面点击 <strong>Save as routine</strong>，Syntax 就会替你保存好。</p>
           <div class="code">
             <div class="code-bar"><span>programs/chest-day.md</span><i></i></div>
 <pre><span class="h"># Chest Day</span>
@@ -191,28 +191,28 @@
 - Machine Fly
 - Tricep Pushdown</pre>
           </div>
-          <p><code>next.md</code> 结构相同，另有可选的 <code>note:</code> 与 <code>scheduled:</code> 元数据，每行可以带目标：<code>- Squat | 5x5 @ 100kg</code>。它会作为 <strong>Up Next</strong> 卡片出现在训练页。完成这次训练后，它会被归档到 <code>workouts/</code> 并清空 <code>next.md</code>——智能体始终知道你练没练。</p>
+          <p><code>next.md</code> 的结构相同，另外支持可选的 <code>note:</code> 与 <code>scheduled:</code> 元数据，每行也可以附上目标，例如 <code>- Squat | 5x5 @ 100kg</code>。它会以 <strong>Up Next</strong> 卡片的形式出现在训练页；练完后会自动归档到 <code>workouts/</code> 并清空 <code>next.md</code>，这样你连接的 AI 总能知道你是否已经练完。</p>
 
           <h2 id="safety">原子写入，崩溃安全</h2>
-          <p>Syntax 先写入临时文件，再原子替换目标文件，崩溃或没电都不会在磁盘上留下半条训练。进行中的训练以 <code>status: in-progress</code> 标记，重新打开 App 时按动作与组位恢复；在结束之前，历史会跳过它。</p>
-          <p>已有的 Markdown 训练文件会按原样读取——Syntax 不会静默改写你的历史记录。</p>
+          <p>Syntax 会先写入临时文件，再以原子方式替换目标文件，即使中途闪退或没电，也不会在磁盘上留下残缺的记录。进行中的训练会标上 <code>status: in-progress</code>，重新打开 App 时可回到原来的动作与组位；在正式结束前，历史列表会先跳过它。</p>
+          <p>已有的 Markdown 训练文件会按原样读取，Syntax 不会在后台擅自改写你的历史记录。</p>
 
           <h2 id="where">存放位置</h2>
           <ul>
-            <li><strong>iPhone 与 iPad：</strong>默认是 iCloud 云盘中的 <code>Syntax/</code> 文件夹，零设置。也可以在设置中选择任意文件夹，包括已有的 Obsidian 库。</li>
-            <li><strong>Android：</strong>默认是本地 <code>SyntaxVault/</code>，也可以通过存储访问框架选择任意共享文件夹，搭配 Obsidian、Syncthing 或 Git。</li>
-            <li><strong>电脑：</strong>同步工具放在哪里就在哪里。用 <code>--vault</code> 或 <code>SYNTAX_VAULT</code> 把 <code>syntax</code> CLI 指向它。</li>
+            <li><strong>iPhone 与 iPad：</strong>默认保存在 iCloud 云盘的 <code>Syntax/</code> 文件夹中，开箱即可使用；你也可以在设置里换成任意文件夹，包括现有的 Obsidian 库。</li>
+            <li><strong>Android：</strong>默认保存在本地 <code>SyntaxVault/</code>，也可以通过系统存储访问框架选择任意共享文件夹，配合 Obsidian、Syncthing 或 Git 使用。</li>
+            <li><strong>电脑：</strong>同步工具放在哪里，文件就在哪里。用 <code>--vault</code> 或 <code>SYNTAX_VAULT</code> 把 <code>syntax</code> CLI 指向该目录即可。</li>
           </ul>
-          <p>Syntax 从不把你的训练库上传到任何地方。如何同步由你决定——iCloud 云盘、Obsidian Sync、Syncthing、Git，或者干脆不同步。</p>
+          <p>Syntax 不会将你的训练库上传到任何服务器。是否同步、用什么同步，完全由你决定，比如 iCloud 云盘、Obsidian Sync、Syncthing、Git，或者只留在本地。</p>
 
           <h2 id="sdk">Rust 解析器</h2>
-          <p><code>syntax-workout-sdk</code> 是这一格式的唯一实现。它负责解析、编辑与校验 Markdown，计算训练量、PR 与估算 1RM，并通过 UniFFI 编译进两端 App——iOS 用 Swift，Android 用 Kotlin。<code>syntax</code> CLI 与 <code>syntax mcp</code> 也基于同一个库。</p>
+          <p><code>syntax-workout-sdk</code> 是这套格式的唯一实现，负责解析、编辑与校验 Markdown，并计算训练量、个人纪录与估算 1RM。它通过 UniFFI 编译进两端 App（iOS 使用 Swift，Android 使用 Kotlin），<code>syntax</code> CLI 与 <code>syntax mcp</code> 也都基于同一个库。</p>
           <div class="code">
             <div class="code-bar"><span>终端</span><i></i></div>
 <pre><span class="p">$</span> syntax validate --strict --vault ~/Syntax
 <span class="g">137 file(s) checked, 0 error(s), 0 warning(s)</span></pre>
           </div>
-          <p>因为是纯文本，你随时可以手动编辑文件。改完运行 <code>syntax validate</code>，确认 App 会完全按你的意图读取它。下一步：<a href="ai-coach.html">自带 AI 智能体</a>。</p>
+          <p>因为是纯文本，你随时可以手动修改文件。改完后运行一次 <code>syntax validate</code>，就能确认 App 会按你的预期正确读取。下一步可以看看<a href="ai-coach.html">连接你的 AI</a>。</p>
         </div>
       </div>
     </section>
@@ -220,8 +220,8 @@
     <section class="closing drafting" id="download">
       <div class="wrap">
         <img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
-        <h2 class="title">掌控每一次重复。</h2>
-        <p class="lede">iPhone、iPad 与 Android 免费下载。</p>
+        <h2 class="title">简单透明，归你所有。</h2>
+        <p class="lede">可在 iPhone、iPad 与 Android 免费下载。</p>
         <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>立即获取</small><b>Google Play</b></span></a></div>
       </div>
     </section>
