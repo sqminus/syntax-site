@@ -98,6 +98,59 @@
       }
       return;
     }
+
+    /* interactive 2nd phone: screen tabs (Train / Exercises / History) */
+    var tab = e.target.closest('[data-demo-screen]');
+    if (tab) {
+      var box = tab.closest('[data-demo-phone]');
+      var img = box && box.querySelector('img[data-demo-target]');
+      if (img) {
+        var light = tab.getAttribute('data-light');
+        var dark = tab.getAttribute('data-dark');
+        if (light) img.setAttribute('data-light', light);
+        if (dark) img.setAttribute('data-dark', dark);
+        img.classList.add('theme-shot');
+        var mode = resolved(stored());
+        img.setAttribute('src', mode === 'dark' ? dark : light);
+        var tabs = box.querySelectorAll('[data-demo-screen]');
+        for (var t = 0; t < tabs.length; t++) {
+          var active = tabs[t] === tab;
+          tabs[t].classList.toggle('is-active', active);
+          tabs[t].setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        var dots = document.querySelectorAll('[data-demo-palette]');
+        for (var d = 0; d < dots.length; d++) {
+          dots[d].classList.remove('is-active');
+          dots[d].setAttribute('aria-pressed', 'false');
+        }
+      }
+      return;
+    }
+
+    /* interactive 2nd phone: palette dots (Mono / Paper / Contrast / Slate) */
+    var dot = e.target.closest('[data-demo-palette]');
+    if (dot) {
+      var targetImg = document.querySelector('img[data-demo-target]');
+      if (targetImg) {
+        var shot = dot.getAttribute('data-shot');
+        if (shot) {
+          targetImg.classList.remove('theme-shot');
+          targetImg.setAttribute('src', shot);
+        }
+        var allDots = document.querySelectorAll('[data-demo-palette]');
+        for (var p = 0; p < allDots.length; p++) {
+          var onDot = allDots[p] === dot;
+          allDots[p].classList.toggle('is-active', onDot);
+          allDots[p].setAttribute('aria-pressed', onDot ? 'true' : 'false');
+        }
+        var allTabs = document.querySelectorAll('[data-demo-screen]');
+        for (var q = 0; q < allTabs.length; q++) {
+          allTabs[q].classList.remove('is-active');
+          allTabs[q].setAttribute('aria-pressed', 'false');
+        }
+      }
+      return;
+    }
   });
 
   /* figure keyboard support for palette strip */

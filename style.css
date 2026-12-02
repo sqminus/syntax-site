@@ -772,3 +772,42 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 860px; font-s
 @media (max-width: 620px) {
   p code, li code, td code, dd code, summary code { white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* ---------- 2-phone interactive switcher & founder note ---------- */
+.prose-human { max-width: 500px; color: var(--ink-2); font-size: 17px; line-height: 1.75; }
+.prose-human p + p { margin-top: 16px; }
+.screen-switcher { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.screen-switcher .device { width: min(296px, 76vw); }
+.switch-tabs {
+  display: inline-flex; gap: 24px;
+  border-top: 1px solid var(--line); padding-top: 14px;
+}
+.switch-tab {
+  background: none; border: 0; color: var(--ink-3); cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 500; padding: 4px 0; position: relative;
+  transition: color .15s;
+}
+.switch-tab:hover, .switch-tab.is-active { color: var(--ink-1); }
+.switch-tab.is-active::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -15px;
+  height: 1.5px; background: var(--green);
+}
+.palette-dots {
+  display: flex; align-items: center; gap: 14px; margin-top: 28px;
+  font-size: 13px; color: var(--ink-3);
+}
+.p-dot {
+  width: 18px; height: 18px; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--line-strong); padding: 0; transition: transform .15s;
+}
+.p-dot:hover { transform: scale(1.15); }
+.p-dot.is-active { outline: 2px solid var(--green); outline-offset: 3px; }
+.founder-note { max-width: 640px; margin: 0 auto; }
+.founder-body { font-size: clamp(19px, 2vw, 23px); line-height: 1.72; color: var(--ink-1); font-weight: 400; letter-spacing: -0.01em; }
+.founder-body p + p { margin-top: 20px; }
+.founder-sign {
+  margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  font-size: 14px; color: var(--ink-3);
+}
+.founder-sign strong { color: var(--ink-1); font-weight: 600; }

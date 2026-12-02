@@ -117,24 +117,29 @@
         <div class="act-split">
           <div>
             <div class="act-tag"><span class="numeral">I</span><span class="bar"></span><span class="cap">健身房里</span></div>
-            <h2 class="act-title">一切干扰，<br><span class="soft">都是多余。</span></h2>
-            <p class="act-lede">力量训练古老而纯粹。组间，手机应当隐身——打开，轻点一次，继续举起。</p>
-            <ul class="quiet-list"><li><i>i</i><span><strong>一次轻点，记完一组。</strong> 打勾即变绿。</span></li><li><i>ii</i><span><strong>上次的重量，已在手边。</strong> 不必输入，不必翻找。</span></li><li><i>iii</i><span><strong>锁屏上的休息倒计时。</strong> 低头一瞥，无需解锁。</span></li><li><i>iv</i><span><strong>1,100+ 个图解动作。</strong> 每个动作都有清晰的线条示意。</span></li></ul>
+            <h2 class="act-title">打开，记完这组，<br><span class="soft">放下手机。</span></h2>
+            <div class="prose-human">
+              <p>上次的重量已经替你填好。点一下打勾，锁屏就开始休息倒计时。没有动态流，没有弹窗，也没有聊天框在组间打断你。</p>
+              <p>内置 1,100 多个动作的清晰线条图解与肌群定位，练完自动同步到 Apple 健康或 Health Connect。原生支持 iPhone、iPad 与 Android。</p>
+            </div>
+            <div class="palette-dots">
+              <span>配色：</span>
+              <button type="button" class="p-dot is-active" data-demo-palette="mono" data-shot="../images/active-dark.png" style="background:#111" aria-label="单色 Mono 配色" aria-pressed="true"></button>
+              <button type="button" class="p-dot" data-demo-palette="paper" data-shot="../images/active-paper.png" style="background:#c4c0b8" aria-label="暖纸 Paper 配色" aria-pressed="false"></button>
+              <button type="button" class="p-dot" data-demo-palette="contrast" data-shot="../images/active-contrast.png" style="background:#5fff5f" aria-label="高对比 Contrast 配色" aria-pressed="false"></button>
+              <button type="button" class="p-dot" data-demo-palette="slate" data-shot="../images/active-slate.png" style="background:#6b8eb8" aria-label="石板 Slate 配色" aria-pressed="false"></button>
+            </div>
           </div>
-          <div class="phone-pair">
-            <div class="device sm"><img class="theme-shot" src="../images/train-light.png" data-light="../images/train-light.png" data-dark="../images/train-dark.png" width="720" height="1565" alt="训练页：开始训练、重复上次训练与已保存的计划" loading="lazy"></div>
-            <div class="device sm"><img class="theme-shot" src="../images/exercises-light.png" data-light="../images/exercises-light.png" data-dark="../images/exercises-dark.png" width="720" height="1565" alt="动作库：搜索与肌肉示意图" loading="lazy"></div>
+          <div class="screen-switcher" data-demo-phone>
+            <div class="device">
+              <img class="theme-shot" data-demo-target src="../images/train-light.png" data-light="../images/train-light.png" data-dark="../images/train-dark.png" width="720" height="1565" alt="Syntax 应用界面" loading="lazy">
+            </div>
+            <div class="switch-tabs" role="group" aria-label="应用界面切换">
+              <button type="button" class="switch-tab is-active" data-demo-screen="train" data-light="../images/train-light.png" data-dark="../images/train-dark.png" aria-pressed="true">开练</button>
+              <button type="button" class="switch-tab" data-demo-screen="exercises" data-light="../images/exercises-light.png" data-dark="../images/exercises-dark.png" aria-pressed="false">动作库</button>
+              <button type="button" class="switch-tab" data-demo-screen="history" data-light="../images/history-light.png" data-dark="../images/history-dark.png" aria-pressed="false">历史</button>
+            </div>
           </div>
-        </div>
-        <div class="tablet-show">
-          <div>
-            <h3>在 iPad 上，同样安静。</h3>
-            <p>立在凳边，隔着深蹲架也看得清每一组。</p>
-          </div>
-          <figure>
-            <div class="device tablet"><img class="theme-shot" loading="lazy" src="../images/ipad-active-light.png" data-light="../images/ipad-active-light.png" data-dark="../images/ipad-active-dark.png" width="1200" height="1600" alt="iPad Pro 上的 Syntax 训练进行中界面"></div>
-            <figcaption>iPad Pro</figcaption>
-          </figure>
         </div>
       </div>
     </section>
@@ -145,17 +150,19 @@
         <div class="act-split flip">
           <div>
             <div class="act-tag"><span class="numeral">II</span><span class="bar"></span><span class="cap">无形之中</span></div>
-            <h2 class="act-title">把思考，<br><span class="soft">交给未来的智能。</span></h2>
-            <p class="act-lede">没有内置聊天框，也没有要你购买的 AI 订阅。每次训练都静静保存为你设备上的一页简单文本——今天最好的 AI，以及将来出现的下一个，都能读懂你的积累，规划下一次突破。</p>
-            <div class="ai-row"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>以及下一个</span></div>
-            <p class="small" style="margin-top:30px"><a href="ai-coach.html">想了解背后的原理？查看进阶与开发者说明 →</a></p>
+            <h2 class="act-title">你的记录，<br><span class="soft">配任意 AI。</span></h2>
+            <div class="prose-human">
+              <p>我们没有在 App 里硬塞一个聊天机器人。模型每隔几个月就会换代，没有理由把你几年的训练历史锁死在某个 App 的月费里。</p>
+              <p>因为每次训练都是你设备上的简单文本文件，你可以随时交给 Claude、ChatGPT 或未来任何 AI 复盘，让它直接为你写好下一次课表。</p>
+            </div>
+            <p class="small" style="margin-top:26px"><a href="ai-coach.html">想了解背后的原理？查看进阶与开发者说明 →</a></p>
           </div>
           <article class="note-card" aria-label="胸部训练日">
             <div class="note-date">12 月 2 日 周二 · 42 分钟</div>
             <div class="note-title">胸部训练日</div>
             <div class="note-ex">卧推</div><div class="note-line"><span>60 kg × 10</span><em>第 1 组</em></div><div class="note-line"><span>60 kg × 10</span><em>第 2 组</em></div><div class="note-line"><span>60 kg × 10</span><em>第 3 组</em></div><div class="note-ex">上斜卧推</div><div class="note-line"><span>60 kg × 9</span><em>第 1 组</em></div><div class="note-line"><span>60 kg × 8</span><em>第 2 组</em></div>
             <div class="note-divider"></div>
-            <p class="note-foot"><span class="axis-dot"></span><span>以简单文本文件保存在你的设备上——Claude、ChatGPT，或下一个出现的 AI，随时可读。</span></p>
+            <p class="note-foot"><span class="axis-dot"></span><span>以纯文本存在你手机里，二十年后依然打得开。</span></p>
           </article>
         </div>
       </div>
@@ -164,36 +171,21 @@
     <!-- III -->
     <section class="act" id="built">
       <div class="wrap">
-        <div class="act-tag"><span class="numeral">III</span><span class="bar"></span><span class="cap">归于长久</span></div>
-        <h2 class="act-title">克制设计，<br><span class="soft">永久免费。</span></h2>
-        <p class="act-lede">四套安静的配色，各有浅色与深色。训练自动写入 Apple 健康与 Health Connect。无需注册，无需付费，也没有任何推销。</p>
-        <div class="palettes-quiet">
-          <figure>
-            <div class="device sm"><img loading="lazy" src="../images/active-dark.png" width="720" height="1565" alt="单色 Mono 配色"></div>
-            <figcaption>单色 Mono</figcaption>
-            <div class="swatches" aria-hidden="true"><i style="background:#000"></i><i style="background:#1c1c1e"></i><i style="background:#fff"></i><i style="background:#30d158"></i></div>
-          </figure>
-          <figure>
-            <div class="device sm"><img loading="lazy" src="../images/active-paper.png" width="720" height="1565" alt="暖纸 Paper 配色"></div>
-            <figcaption>暖纸 Paper</figcaption>
-            <div class="swatches" aria-hidden="true"><i style="background:#121210"></i><i style="background:#1a1a18"></i><i style="background:#c4c0b8"></i><i style="background:#bae67e"></i></div>
-          </figure>
-          <figure>
-            <div class="device sm"><img loading="lazy" src="../images/active-contrast.png" width="720" height="1565" alt="高对比 Contrast 配色"></div>
-            <figcaption>高对比 Contrast</figcaption>
-            <div class="swatches" aria-hidden="true"><i style="background:#000"></i><i style="background:#1a1a1a"></i><i style="background:#fff"></i><i style="background:#5fff5f"></i></div>
-          </figure>
-          <figure>
-            <div class="device sm"><img loading="lazy" src="../images/active-slate.png" width="720" height="1565" alt="石板 Slate 配色"></div>
-            <figcaption>石板 Slate</figcaption>
-            <div class="swatches" aria-hidden="true"><i style="background:#000"></i><i style="background:#272a2f"></i><i style="background:#6b8eb8"></i><i style="background:#30d158"></i></div>
-          </figure>
+        <div class="founder-note">
+          <div class="act-tag"><span class="numeral">III</span><span class="bar"></span><span class="cap">为什么做 Syntax</span></div>
+          <div class="founder-body">
+            <p>我每周练四次，实在受够了越做越像社交软件、或者把我自己写下的训练历史锁进会员墙的健身 App。</p>
+            <p>举铁这件事两千年来没有变过。一个好的记录工具，在杠铃下应该彻底隐身；而你流汗换来的记录，应该比任何一款 App 活得更久。</p>
+          </div>
+          <div class="founder-sign">
+            <span><strong>Yuanjia</strong> · 伦敦</span>
+            <span>永久免费 · 无需账号 · 无广告</span>
+          </div>
         </div>
-        <div class="promises"><div><b>Apple 健康与 Health Connect</b><span>每次训练，都写进你已有的健康数据。</span></div><div><b>无需账号</b><span>打开即练，无需注册。</span></div><div><b>无订阅</b><span>永久免费，全部功能人人可用。</span></div><div><b>无广告</b><span>没有信息流，没有弹窗，没有追踪。</span></div></div>
 
         <div class="seal" id="download">
           <img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
-          <h2 class="act-title">如古人般训练，<br><span class="soft">如未来般铭记。</span></h2>
+          <h2 class="act-title">Syntax</h2>
           <p class="act-lede">App Store 与 Google Play 免费下载——iPhone、iPad 与 Android。</p>
           <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a><a class="store outline" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>立即获取</small><b>Google Play</b></span></a></div>
           <p class="hero-foot">免费 · 无需账号 · 无订阅</p>
