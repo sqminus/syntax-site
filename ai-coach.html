@@ -1,472 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Bring Your Own AI Agent — Syntax</title>
-  <meta name="description" content="Syntax has no built-in AI chat by design. Your Markdown vault, the syntax CLI, the syntax mcp server and iOS App Intents let Claude, ChatGPT, Codex or Cursor coach you — no lock-in, no wrapper subscription.">
+  <title>Connect Your AI — Syntax</title>
+  <meta name="description" content="Connect Claude, ChatGPT, Codex, Cursor, or Siri to your Syntax workout log. One-click setup for CLI, MCP, and the official Syntax skill.">
   <link rel="canonical" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/ai-coach.html">
   <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/ai-coach.html">
-  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Syntax">
-  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://syntax.fitness/ai-coach.html">
-  <meta property="og:title" content="Bring Your Own AI Agent — Syntax">
-  <meta property="og:description" content="Syntax has no built-in AI chat by design. Your Markdown vault, the syntax CLI, the syntax mcp server and iOS App Intents let Claude, ChatGPT, Codex or Cursor coach you — no lock-in, no wrapper subscription.">
+  <meta property="og:title" content="Connect Your AI — Syntax">
+  <meta property="og:description" content="Connect Claude, ChatGPT, Codex, Cursor, or Siri to your Syntax workout log.">
   <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bring Your Own AI Agent — Syntax">
-  <meta name="twitter:description" content="Syntax has no built-in AI chat by design. Your Markdown vault, the syntax CLI, the syntax mcp server and iOS App Intents let Claude, ChatGPT, Codex or Cursor coach you — no lock-in, no wrapper subscription.">
+  <meta name="twitter:title" content="Connect Your AI — Syntax">
+  <meta name="twitter:description" content="Connect Claude, ChatGPT, Codex, Cursor, or Siri to your Syntax workout log.">
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
-  <meta name="apple-itunes-app" content="app-id=6759859329">
 
   <link rel="icon" type="image/svg+xml" href="images/syntax-s-favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=3">
   <script src="site.js?v=3"></script>
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Bring Your Own AI Agent — Syntax",
-  "description": "Syntax has no built-in AI chat by design. Your Markdown vault, the syntax CLI, the syntax mcp server and iOS App Intents let Claude, ChatGPT, Codex or Cursor coach you — no lock-in, no wrapper subscription.",
-  "url": "https://syntax.fitness/ai-coach.html",
-  "inLanguage": "en",
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "Syntax",
-    "url": "https://syntax.fitness/"
-  },
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Syntax",
-        "item": "https://syntax.fitness/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Bring Your Own AI Agent",
-        "item": "https://syntax.fitness/ai-coach.html"
-      }
-    ]
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Connect Your AI — Syntax",
+    "url": "https://syntax.fitness/ai-coach.html",
+    "description": "Connect Claude, ChatGPT, Codex, Cursor, or Siri to your Syntax workout log.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Syntax",
+      "url": "https://syntax.fitness/"
+    }
   }
-}
   </script>
 </head>
-<body class="page-ai-coach">
+<body class="page-ai">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="34" height="34" alt="" decoding="async"><span>syntax</span></a>
+      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" alt="" width="34" height="34">syntax</a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="ai-coach.html" aria-current="page">AI</a><a href="plain-text-fitness.html">Plain Text</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a></nav>
       <div class="nav-actions">
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme"></button>
         <a class="lang-switch" href="zh/ai-coach.html" hreflang="zh" lang="zh-CN" aria-label="切换到中文">中文</a>
         <a class="nav-cta" href="index.html#download">Download</a>
+        <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-head drafting">
+    <!-- Hero: Actionable in 5 seconds -->
+    <section class="ai-hero">
       <div class="wrap">
-        <div class="eyebrow">For Developers · Bring your own AI agent</div>
-        <h1 class="display">Your coach is the AI <span class="soft">you already trust.</span></h1>
-        <p class="lede">Syntax has no built-in AI chat, on purpose. Your vault is an open, two-way interface: you log in the gym, and Claude, ChatGPT, Codex, Cursor or any MCP client reads your history and writes your next session. No vendor lock-in. No wrapper subscription.</p>
-        <div class="agents-row" style="margin-top:28px"><span class="chip">Claude Desktop</span><span class="chip">ChatGPT</span><span class="chip">Codex</span><span class="chip">Cursor</span><span class="chip">Siri &amp; Shortcuts</span><span class="chip">any MCP client</span></div>
-      </div>
-    </section>
+        <div class="eyebrow">Works with Claude · Codex · Cursor · ChatGPT · Siri</div>
+        <h1 class="display">Connect <span class="soft">your AI.</span></h1>
+        <p class="lede">Let the AI you already use review your workouts, spot plateaus, and write tomorrow’s session straight into Syntax. Pick your tool below and paste once.</p>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="index-tag"><span>01 — Why no chat window</span><span>Design decision</span></div>
-        <div class="split" style="align-items:start">
-          <div>
-            <h2 class="title">An app can't keep up<br><span class="soft">with the models.</span></h2>
-            <p class="lede">Most fitness apps put a chat box behind a monthly subscription. That ties your coaching to one vendor's model, one app's memory and one recurring fee — while far better agents ship every few weeks outside the app.</p>
+        <div class="connect-box" data-tab-group="setup">
+          <div class="tab-bar" role="tablist" aria-label="AI client">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="claude-code">Claude Code</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="codex">Codex</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="claude-desktop">Claude Desktop</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cursor">Cursor</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="siri">iPhone Siri</button>
           </div>
-          <ul class="checks">
-            <li><span><strong>No lock-in.</strong> Switch from one model to another tomorrow. Your history, routines and profile come with you because they are just files.</span></li>
-            <li><span><strong>No wrapper fee.</strong> Use the AI plan you already pay for — or a local model. Syntax stays free.</span></li>
-            <li><span><strong>Real numbers, not guesses.</strong> The <code>syntax</code> CLI computes volume, PRs and history with the same Rust core the apps use, so a model never has to do arithmetic on your sets.</span></li>
-            <li><span><strong>The app stays fast.</strong> No chat, no spinner, no network call between you and your next set.</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="index-tag"><span>02 — One core, four shells</span><span>Architecture</span></div>
-        <div class="section-head">
-          <h2 class="title">One core.<br><span class="soft">Four ways in.</span></h2>
-          <p class="lede">Every integration goes through <code>syntax-workout-sdk</code>, the open-source Rust library that parses, edits and validates the Markdown. The apps, the CLI and the MCP server share it, so nothing an agent does can quietly break your files.</p>
-        </div>
-        <div class="spec-grid two">
-          <article class="spec">
-            <div class="no"><span>SHELL 01</span><span>FILES</span></div>
-            <h3>Plain-text vault</h3>
-            <p><code>workouts/*.workout.md</code> for every session, <code>programs/*.md</code> for routines, <code>next.md</code> for the next session and <code>coach.md</code> for your athlete profile. Any agent that can read a folder can coach you.</p>
-          </article>
-          <article class="spec">
-            <div class="no"><span>SHELL 02</span><span>CLI</span></div>
-            <h3><code>syntax</code> CLI</h3>
-            <p>A single Rust binary with JSON output: <code>summary</code>, <code>history</code>, <code>pr</code>, <code>exercises</code>, <code>routine</code>, <code>next</code>, <code>coach</code> and <code>validate</code>. Ideal for coding agents like Codex, Claude Code and Cursor.</p>
-          </article>
-          <article class="spec">
-            <div class="no"><span>SHELL 03</span><span>MCP</span></div>
-            <h3><code>syntax mcp</code></h3>
-            <p>The same binary runs a stdio MCP server (JSON-RPC 2.0). Desktop apps such as Claude Desktop, and any MCP client, get typed tools for summaries, history, PRs, routines and <code>next.md</code>.</p>
-          </article>
-          <article class="spec">
-            <div class="no"><span>SHELL 04</span><span>iOS</span></div>
-            <h3>App Intents</h3>
-            <p>On iPhone and iPad, Syntax exposes App Intents for Siri and Shortcuts: look up recent workouts and PRs, or set <code>next.md</code>. They run on-device.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section drafting">
-      <div class="wrap">
-        <div class="index-tag"><span>03 — The loop</span><span>Log → read → program → train</span></div>
-        <div class="section-head">
-          <h2 class="title">You lift.<br><span class="soft">Your agent programs.</span></h2>
-        </div>
-        <div class="cards four">
-          <div class="card"><span class="no">01 · APP</span><h3>Log</h3><p>Finish a session. Syntax writes <code>workouts/&lt;timestamp&gt;.workout.md</code> atomically.</p></div>
-          <div class="card"><span class="no">02 · AGENT</span><h3>Read</h3><p>Your agent calls <code>syntax summary</code>, <code>history</code> and <code>pr</code>, and reads your goals in <code>coach.md</code>.</p></div>
-          <div class="card"><span class="no">03 · AGENT</span><h3>Program</h3><p>It writes tomorrow's session with <code>syntax next set</code>, or a whole routine into <code>programs/</code>.</p></div>
-          <div class="card"><span class="no">04 · APP</span><h3>Train</h3><p><code>Up Next</code> appears on the Train tab. One tap to start; on Finish it's archived and <code>next.md</code> is cleared.</p></div>
-        </div>
-        <div class="agent-grid" style="margin-top:28px">
-          <div class="code">
-            <div class="code-bar"><span>next.md</span><i></i></div>
-<pre><span class="h"># Legs Day</span>
-
-<span class="k">note:</span> Top set, then back-off volume
-<span class="k">scheduled:</span> 2026-12-04
-
-<span class="h">## Exercises</span>
-- Squat | 5x5 @ 100kg
-- Leg Press | 3x10
-- Leg Extension | 3x12
-- Romanian Deadlift | 3x8</pre>
-          </div>
-          <div class="code">
-            <div class="code-bar"><span>coach.md</span><i></i></div>
-<pre><span class="h"># Coach</span>
-
-<span class="h">## Goals</span>
-- Squat 140kg × 3 by June
-- Four sessions a week, under 60 min
-
-<span class="h">## Injuries</span>
-- Left shoulder: no behind-the-neck pressing
-
-<span class="h">## Equipment</span>
-- Commercial gym, dumbbells to 40kg</pre>
-          </div>
-        </div>
-        <p class="small" style="margin-top:16px"><code>coach.md</code> is free-form Markdown you own. Every agent you use reads the same profile, so you never re-explain your knee to a new model.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="index-tag"><span>04 — CLI</span><span>JSON in your terminal</span></div>
-        <div class="split" style="align-items:start">
-          <div>
-            <h2 class="title">The <code style="font-size:.8em">syntax</code> CLI.</h2>
-            <p class="lede">Point it at your vault with <code>--vault</code> or <code>SYNTAX_VAULT</code>. Add <code>--json</code> to any command for machine-readable output. Volumes and e1RM are in kilograms; warmup sets are excluded.</p>
-            <div class="table-scroll" style="margin-top:28px">
-              <table class="compare" style="min-width:0">
-                <thead><tr><th>Command</th><th>Returns</th></tr></thead>
-                <tbody>
-                  <tr><th><code>summary [--days N]</code></th><td>Workouts, working sets, volume, last date, next/coach status</td></tr>
-                  <tr><th><code>history [--exercise]</code></th><td>Recent sessions or one lift over time</td></tr>
-                  <tr><th><code>pr [--exercise]</code></th><td>Personal records and estimated 1RM</td></tr>
-                  <tr><th><code>exercises</code></th><td>Your exercise index; <code>add</code> / <code>rm</code> custom ones</td></tr>
-                  <tr><th><code>routine</code></th><td><code>list</code>, <code>show</code>, <code>set</code>, <code>rm</code> routines in <code>programs/</code></td></tr>
-                  <tr><th><code>next</code></th><td><code>show</code>, <code>set</code>, <code>clear</code> the Up Next session</td></tr>
-                  <tr><th><code>coach show</code></th><td>Your <code>coach.md</code> profile</td></tr>
-                  <tr><th><code>validate [--strict]</code></th><td>Checks every file against the vault contract</td></tr>
-                </tbody>
-              </table>
+          <div class="tab-panel is-active" data-panel="claude-code">
+            <p class="panel-note">Install the official skill and connect the local MCP server. Point <code>SYNTAX_VAULT</code> at your Syntax folder (e.g. iCloud Drive).</p>
+            <div class="snippet">
+              <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
+<pre>mkdir -p ~/.claude/skills/syntax
+curl -fsSL https://syntax.fitness/skill/SKILL.md -o ~/.claude/skills/syntax/SKILL.md
+claude mcp add syntax -e SYNTAX_VAULT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Syntax" -- syntax mcp</pre>
             </div>
           </div>
-          <div class="code">
-            <div class="code-bar"><span>terminal</span><i></i></div>
-<pre><span class="p">$</span> export SYNTAX_VAULT=/path/to/Syntax
-<span class="p">$</span> syntax pr --exercise "Bench Press" --json
-<span class="d">…</span>
 
-<span class="p">$</span> syntax next set --title "Legs Day" \
-    --scheduled 2026-12-04 \
-    --exercise "Squat | 5x5 @ 100kg" \
-    --exercise "Leg Press | 3x10"
-
-<span class="p">$</span> syntax validate --strict
-<span class="g">137 file(s) checked, 0 error(s), 0 warning(s)</span></pre>
+          <div class="tab-panel" data-panel="codex">
+            <p class="panel-note">Add the skill to <code>~/.agents/skills/syntax/SKILL.md</code> and register Syntax in <code>~/.codex/config.toml</code>.</p>
+            <div class="snippet">
+              <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
+<pre>[mcp_servers.syntax]
+command = "syntax"
+args = ["mcp"]
+env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="index-tag"><span>05 — MCP</span><span>Claude Desktop · Cursor · Codex</span></div>
-        <div class="section-head">
-          <h2 class="title"><code style="font-size:.8em">syntax mcp</code><br><span class="soft">in one config block.</span></h2>
-          <p class="lede">The server speaks MCP over stdio. Add it to your client, restart, and ask: <em>“Look at my last four weeks and write next.md for tomorrow's leg day.”</em></p>
-        </div>
-        <div class="agent-grid">
-          <div class="code">
-            <div class="code-bar"><span>claude_desktop_config.json · .cursor/mcp.json</span><i></i></div>
+          <div class="tab-panel" data-panel="claude-desktop">
+            <p class="panel-note">Add this block to <code>claude_desktop_config.json</code> (Settings → Developer → Edit Config) and restart Claude.</p>
+            <div class="snippet">
+              <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
 <pre>{
-  <span class="s">"mcpServers"</span>: {
-    <span class="s">"syntax"</span>: {
-      <span class="s">"command"</span>: <span class="k">"syntax"</span>,
-      <span class="s">"args"</span>: [<span class="k">"mcp"</span>],
-      <span class="s">"env"</span>: {
-        <span class="s">"SYNTAX_VAULT"</span>: <span class="k">"/path/to/Syntax"</span>
-      }
+  "mcpServers": {
+    "syntax": {
+      "command": "syntax",
+      "args": ["mcp"],
+      "env": { "SYNTAX_VAULT": "/path/to/Syntax" }
     }
   }
 }</pre>
+            </div>
           </div>
-          <div class="code">
-            <div class="code-bar"><span>~/.codex/config.toml</span><i></i></div>
-<pre><span class="h">[mcp_servers.syntax]</span>
-<span class="k">command</span> = <span class="s">"syntax"</span>
-<span class="k">args</span> = [<span class="s">"mcp"</span>]
-<span class="k">env</span> = { <span class="k">SYNTAX_VAULT</span> = <span class="s">"/path/to/Syntax"</span> }</pre>
-<pre class="d" style="padding-top:0;white-space:pre-wrap">15 tools: syntax_summary · syntax_history · syntax_pr · syntax_exercises · syntax_exercises_add · syntax_exercises_remove · syntax_routine_list · syntax_routine_show · syntax_routine_set · syntax_routine_remove · syntax_validate · syntax_next_show · syntax_next_set · syntax_next_clear · syntax_coach_show</pre>
+
+          <div class="tab-panel" data-panel="cursor">
+            <p class="panel-note">Add Syntax to <code>.cursor/mcp.json</code> (or global Cursor MCP settings) to query workouts and program sessions from chat.</p>
+            <div class="snippet">
+              <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
+<pre>{
+  "mcpServers": {
+    "syntax": {
+      "command": "syntax",
+      "args": ["mcp"],
+      "env": { "SYNTAX_VAULT": "/path/to/Syntax" }
+    }
+  }
+}</pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="siri">
+            <p class="panel-note">No setup needed on iPhone or iPad. Syntax includes built-in <strong>Apple Shortcuts &amp; Siri</strong> actions that run entirely on-device.</p>
+            <div class="snippet">
+              <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
+<pre>1. Open Apple Shortcuts → tap + → search "Syntax"
+2. Add "Get Recent Workouts", "Get Personal Records", or "Set Up Next"
+3. Trigger by voice with Siri or chain with any iOS AI shortcut</pre>
+            </div>
           </div>
         </div>
-        <p class="small" style="margin-top:16px">Use the absolute path to your vault — for example the <code>Syntax</code> folder in iCloud Drive, your Obsidian vault, or a folder synced from Android. The <code>syntax</code> binary is built from the open-source <code>syntax-workout-sdk</code> Rust workspace (<code>cargo build --release -p syntax-cli</code>).</p>
       </div>
     </section>
 
-    <section class="section drafting" id="skill">
+    <!-- Interactive Prompt Studio: 4 real scenarios including HYROX -->
+    <section class="section tight">
       <div class="wrap">
-        <div class="index-tag"><span>06 — Agent Skill</span><span>SKILL.md · Claude Code · Codex · Cursor</span></div>
-        <div class="split" style="align-items:start">
+        <div class="section-head" style="margin-bottom:32px">
+          <div class="eyebrow">Try asking</div>
+          <h2 class="title">Ask in plain English.<br><span class="soft">It lands on your phone.</span></h2>
+        </div>
+
+        <div class="connect-box" data-tab-group="prompts">
+          <div class="tab-bar" role="tablist" aria-label="Example prompts">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="review">Review &amp; Plateaus</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tomorrow">Plan Tomorrow</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hyrox">HYROX Prep</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="routine">New Routine</button>
+          </div>
+
+          <div class="tab-panel is-active" data-panel="review">
+            <div class="studio-split">
+              <div class="prompt-bubble">
+                <div class="prompt-label"><span>Prompt</span><button type="button" class="copy-btn light-btn" data-copy="Review my last 4 weeks of Bench Press and flag anything that's stalled.">Copy prompt</button></div>
+                <p class="prompt-text">“Review my last 4 weeks of Bench Press and flag anything that’s stalled.”</p>
+                <ul class="outcome-list">
+                  <li>Spots 3 consecutive sessions stuck at 80 kg × 5 @RPE9.</li>
+                  <li>Checks your injury notes in <code>coach.md</code> before suggesting swaps.</li>
+                  <li>Recommends a −10% deload or 3 weeks of Pause Bench Press.</li>
+                </ul>
+              </div>
+              <div class="snippet">
+                <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
+<pre>syntax summary --days 28 --json
+syntax pr --exercise "Bench Press" --json
+syntax history --exercise "Bench Press" --limit 8 --json
+syntax coach show --json</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="tomorrow">
+            <div class="studio-split">
+              <div class="prompt-bubble">
+                <div class="prompt-label"><span>Prompt</span><button type="button" class="copy-btn light-btn" data-copy="HRV has been low for 3 days and I only slept 5 hours. Program tomorrow's Push Day.">Copy prompt</button></div>
+                <p class="prompt-text">“HRV has been low for 3 days and I only slept 5 hours. Program tomorrow’s Push Day.”</p>
+                <ul class="outcome-list">
+                  <li>Pulls your last Bench Press load and dials it back 5%.</li>
+                  <li>Writes <code>next.md</code> with a clear reason in the session note.</li>
+                  <li>Shows up as the <strong>Up Next</strong> card on your phone — 1 tap to lift.</li>
+                </ul>
+              </div>
+              <div class="snippet">
+                <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
+<pre>syntax next set \
+  --title "Push Day B" \
+  --note "Low recovery 3d: bench -5%, accessories RPE <= 7" \
+  --scheduled 2026-12-04 \
+  --exercise "Bench Press | 3x5 @ 75kg" \
+  --exercise "Incline Dumbbell Press | 3x8-10" \
+  --exercise "Cable Fly | 3x12" --json
+syntax validate --json</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="hyrox">
+            <div class="studio-split">
+              <div class="prompt-bubble">
+                <div class="prompt-label"><span>Prompt</span><button type="button" class="copy-btn light-btn" data-copy="Compare my post-sled 1km run splits over the last month and program a HYROX brick for Saturday.">Copy prompt</button></div>
+                <p class="prompt-text">“Compare my post-sled 1 km run splits over the last month and program a HYROX brick for Saturday.”</p>
+                <ul class="outcome-list">
+                  <li>Compares fresh 1 km pace (4:18/km) vs post-sled pace (4:49/km).</li>
+                  <li>Builds a targeted brick with SkiErg, Sled Push, 1 km runs &amp; Wall Balls.</li>
+                  <li>Lands on <strong>Train → Up Next</strong> with every station target visible.</li>
+                </ul>
+              </div>
+              <div class="snippet">
+                <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
+<pre>syntax history --exercise "Run" --limit 12 --json
+syntax history --exercise "Sled Push" --limit 8 --json
+syntax next set \
+  --title "HYROX Brick" \
+  --note "Hold post-sled 1km under 4:35/km" \
+  --scheduled 2026-12-06 \
+  --exercise "SkiErg | 1000m @ 1:58/500m" \
+  --exercise "Run | 1km @ 4:30/km" \
+  --exercise "Sled Push | 4x25m @ 152kg" \
+  --exercise "Run | 1km @ 4:35/km" \
+  --exercise "Wall Balls | 5x20 @ 9kg" --json</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="routine">
+            <div class="studio-split">
+              <div class="prompt-bubble">
+                <div class="prompt-label"><span>Prompt</span><button type="button" class="copy-btn light-btn" data-copy="Build a Lower & Sled routine and add Sled Push if it isn't in my catalog yet.">Copy prompt</button></div>
+                <p class="prompt-text">“Build a Lower &amp; Sled routine and add Sled Push if it isn’t in my catalog yet.”</p>
+                <ul class="outcome-list">
+                  <li>Checks existing exercise names so nothing gets duplicated.</li>
+                  <li>Adds <code>Sled Push</code> cleanly and saves <code>Lower &amp; Sled</code> as a routine.</li>
+                  <li>Syncs straight to <strong>Routines</strong> on iOS and Android.</li>
+                </ul>
+              </div>
+              <div class="snippet">
+                <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
+<pre>syntax exercises add --name "Sled Push" --type compound \
+  --primary quads,glutes --equipment sled --json
+syntax routine set --title "Lower &amp; Sled" \
+  --exercise "Squat" --exercise "Romanian Deadlift" \
+  --exercise "Sled Push" --exercise "Walking Lunge" --json
+syntax validate --json</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Skill Card -->
+    <section class="section tight">
+      <div class="wrap">
+        <div class="skill-card">
           <div>
-            <h2 class="title">Install the official<br><span class="soft"><code>SKILL.md</code>.</span></h2>
-            <p class="lede">Connecting CLI or MCP gives an agent hands; a skill gives it discipline. Our official <code>SKILL.md</code> teaches any coding or desktop agent three rules that keep your training data trustworthy:</p>
-            <ul class="checks">
-              <li><span><strong>Tool-first math.</strong> Never let an LLM calculate tonnage, e1RM or PRs in its head — always call <code>syntax summary/history/pr --json</code>.</span></li>
-              <li><span><strong>Canonical exercise names.</strong> Check <code>syntax exercises --json</code> before writing <code>next.md</code> or routines so names never drift (<code>DB Bench</code> vs <code>Dumbbell Bench Press</code>).</span></li>
-              <li><span><strong>Read-only history, validated writes.</strong> Never silently rewrite <code>workouts/</code>, always check <code>coach.md</code> for injuries, and run <code>syntax validate --json</code> after every write.</span></li>
+            <div class="eyebrow">Official Skill</div>
+            <h2>Give your AI coaching discipline.</h2>
+            <p>Drop <code>SKILL.md</code> into your agent so it follows three simple rules automatically:</p>
+            <ul class="skill-rules">
+              <li><strong>Real numbers only.</strong> Volume, e1RM, and PRs come from the Syntax engine — never LLM mental math.</li>
+              <li><strong>Consistent names.</strong> Matches your exercise catalog before writing routines or <code>next.md</code>.</li>
+              <li><strong>Safe by default.</strong> Never rewrites past workouts, respects <code>coach.md</code> injuries, validates every edit.</li>
             </ul>
-            <p class="small" style="margin-top:24px"><a href="skill/SKILL.md">View or download raw SKILL.md →</a></p>
+            <p class="small" style="margin-top:16px"><a href="skill/SKILL.md">Read or download raw SKILL.md →</a></p>
           </div>
-          <div class="code">
-            <div class="code-bar"><span>install skill (one command)</span><i></i></div>
-<pre><span class="d"># Shared across Codex, Claude Code, and compatible agents</span>
-<span class="p">$</span> mkdir -p ~/.agents/skills/syntax
-<span class="p">$</span> curl -fsSL https://syntax.fitness/skill/SKILL.md \
-    -o ~/.agents/skills/syntax/SKILL.md
-
-<span class="d"># Optional: symlink for Claude Code (~/.claude/skills)</span>
-<span class="p">$</span> mkdir -p ~/.claude/skills
-<span class="p">$</span> ln -sf ~/.agents/skills/syntax ~/.claude/skills/syntax
-
-<span class="d"># Point your shell at your vault (iCloud Drive example)</span>
-<span class="p">$</span> export SYNTAX_VAULT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Syntax"</pre>
+          <div class="snippet">
+            <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
+<pre>mkdir -p ~/.agents/skills/syntax
+curl -fsSL https://syntax.fitness/skill/SKILL.md \
+  -o ~/.agents/skills/syntax/SKILL.md</pre>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="playbooks">
+    <!-- Collapsible Full Reference -->
+    <section class="section tight">
       <div class="wrap">
-        <div class="index-tag"><span>07 — Real Playbooks</span><span>Prompt → Tool chain → Phone</span></div>
-        <div class="section-head">
-          <h2 class="title">Four workflows<br><span class="soft">you can run today.</span></h2>
-          <p class="lede">Once <code>syntax</code> (CLI or MCP) and <code>SKILL.md</code> are installed, just talk to your agent in plain language. Here is the exact sequence it runs under the hood.</p>
-        </div>
-
-        <div class="playbooks">
-          <article class="playbook">
-            <div class="playbook-head">
-              <h3>1. Post-workout review &amp; plateau detection</h3>
-              <span class="playbook-tag">Strength · Analysis</span>
+        <details class="ref-drawer">
+          <summary>Full CLI commands &amp; 15 MCP tools reference</summary>
+          <div class="ref-body">
+            <p class="small" style="margin-bottom:16px">Every command supports <code>--vault /path/to/Syntax</code> (or <code>SYNTAX_VAULT</code>) and <code>--json</code>. Build the binary from <code>syntax-workout-sdk</code> with <code>cargo build --release -p syntax-cli</code>.</p>
+            <div class="table-scroll">
+              <table class="compare" style="min-width:0">
+                <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th><code>summary [--days N]</code></th><td>Sessions, working sets, volume, last date, next/coach status</td></tr>
+                  <tr><th><code>history [--exercise] [--limit N]</code></th><td>Recent workouts or progression for one exercise</td></tr>
+                  <tr><th><code>pr [--exercise]</code></th><td>Personal records and estimated 1RM</td></tr>
+                  <tr><th><code>exercises [add | rm]</code></th><td>List catalog or add/remove custom exercises</td></tr>
+                  <tr><th><code>routine [list | show | set | rm]</code></th><td>Manage saved routines in <code>programs/</code></td></tr>
+                  <tr><th><code>next [show | set | clear]</code></th><td>Read or set the <code>Up Next</code> session in <code>next.md</code></td></tr>
+                  <tr><th><code>coach show</code></th><td>Read your portable athlete profile in <code>coach.md</code></td></tr>
+                  <tr><th><code>validate [--strict]</code></th><td>Validate every file against the vault contract</td></tr>
+                </tbody>
+              </table>
             </div>
-            <p class="prompt-quote">“Review my last 4 weeks of Bench Press and flag anything that’s stalled.”</p>
-            <div class="playbook-grid">
-              <div class="code">
-                <div class="code-bar"><span>agent tool calls (CLI / MCP)</span><i></i></div>
-<pre><span class="p">$</span> syntax summary --days 28 --json
-<span class="p">$</span> syntax pr --exercise "Bench Press" --json
-<span class="p">$</span> syntax history --exercise "Bench Press" --limit 8 --json
-<span class="p">$</span> syntax coach show --json</pre>
-              </div>
-              <div class="playbook-out">
-                <div>
-                  <strong>What the agent finds &amp; recommends:</strong>
-                  <ul>
-                    <li>Spots 3 consecutive sessions stuck at <code>80kg × 5 @RPE9</code> (stagnation threshold hit).</li>
-                    <li>Reads <code>coach.md</code> and notes left-shoulder sensitivity — skips wide dips.</li>
-                    <li>Proposes a 1-week −10% deload or switching to <code>Pause Bench Press</code> for 3 weeks.</li>
-                  </ul>
-                </div>
-                <div class="playbook-result">✓ Exact tonnage &amp; e1RM from Rust core — zero LLM math</div>
-              </div>
+            <div class="tool-chips" aria-label="15 MCP tools">
+              <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_coach_show</code>
             </div>
-          </article>
-
-          <article class="playbook">
-            <div class="playbook-head">
-              <h3>2. Recovery-aware next session (<code>next.md</code> → Up Next)</h3>
-              <span class="playbook-tag">Programming · Up Next</span>
-            </div>
-            <p class="prompt-quote">“HRV has been low for 3 days and I only slept 5 hours. Program tomorrow’s Push Day.”</p>
-            <div class="playbook-grid">
-              <div class="code">
-                <div class="code-bar"><span>agent tool calls (CLI / MCP)</span><i></i></div>
-<pre><span class="p">$</span> syntax coach show --json
-<span class="p">$</span> syntax history --exercise "Bench Press" --limit 5 --json
-<span class="p">$</span> syntax exercises --json
-<span class="p">$</span> syntax next set \
-    --title "Push Day B" \
-    --note "Low recovery 3d: bench -5%, accessories RPE <= 7" \
-    --scheduled 2026-12-04 \
-    --exercise "Bench Press | 3x5 @ 75kg" \
-    --exercise "Incline Dumbbell Press | 3x8-10" \
-    --exercise "Cable Fly | 3x12" --json
-<span class="p">$</span> syntax validate --json</pre>
-              </div>
-              <div class="playbook-out">
-                <div>
-                  <strong>What happens on your phone:</strong>
-                  <ul>
-                    <li><code>next.md</code> syncs via iCloud Drive, Obsidian, or Syncthing.</li>
-                    <li>Open Syntax → the <strong>Up Next</strong> card is pinned at the top of <strong>Train</strong> with your note and targets.</li>
-                    <li>Tap <strong>Start</strong> to lift; on Finish it archives to <code>workouts/</code> and clears <code>next.md</code>.</li>
-                  </ul>
-                </div>
-                <div class="playbook-result">✓ Validated against vault schema · Ready in 1 tap</div>
-              </div>
-            </div>
-          </article>
-
-          <article class="playbook">
-            <div class="playbook-head">
-              <h3>3. Create a routine + custom exercise</h3>
-              <span class="playbook-tag">Routines · Catalog</span>
-            </div>
-            <p class="prompt-quote">“Build a Lower &amp; Sled routine and add Sled Push if it isn’t in my catalog yet.”</p>
-            <div class="playbook-grid">
-              <div class="code">
-                <div class="code-bar"><span>agent tool calls (CLI / MCP)</span><i></i></div>
-<pre><span class="p">$</span> syntax exercises --json
-<span class="p">$</span> syntax exercises add \
-    --name "Sled Push" --type compound \
-    --primary quads,glutes --secondary calves \
-    --equipment sled --json
-<span class="p">$</span> syntax routine set \
-    --title "Lower &amp; Sled" \
-    --exercise "Squat" \
-    --exercise "Romanian Deadlift" \
-    --exercise "Sled Push" \
-    --exercise "Walking Lunge" --json
-<span class="p">$</span> syntax validate --json</pre>
-              </div>
-              <div class="playbook-out">
-                <div>
-                  <strong>What happens in the vault:</strong>
-                  <ul>
-                    <li>Registers <code>Sled Push</code> cleanly in <code>exercises.json</code> without duplicates.</li>
-                    <li>Writes <code>programs/lower-and-sled.md</code> using canonical exercise names.</li>
-                    <li>Appears immediately under <strong>Routines</strong> on both iOS and Android.</li>
-                  </ul>
-                </div>
-                <div class="playbook-result">✓ Synced to programs/ · 0 warnings</div>
-              </div>
-            </div>
-          </article>
-
-          <article class="playbook">
-            <div class="playbook-head">
-              <h3>4. HYROX race prep &amp; compromised-run analysis</h3>
-              <span class="playbook-tag">HYROX · Hybrid</span>
-            </div>
-            <p class="prompt-quote">“Compare my post-sled 1 km run splits over the last month and program a HYROX brick for Saturday.”</p>
-            <div class="playbook-grid">
-              <div class="code">
-                <div class="code-bar"><span>agent tool calls (CLI / MCP)</span><i></i></div>
-<pre><span class="p">$</span> syntax history --exercise "Run" --limit 12 --json
-<span class="p">$</span> syntax history --exercise "Sled Push" --limit 8 --json
-<span class="p">$</span> syntax history --exercise "SkiErg" --limit 8 --json
-<span class="p">$</span> syntax next set \
-    --title "HYROX Brick" \
-    --note "Hold post-sled 1km under 4:35/km; unbroken wall balls" \
-    --scheduled 2026-12-06 \
-    --exercise "SkiErg | 1000m @ 1:58/500m" \
-    --exercise "Run | 1km @ 4:30/km" \
-    --exercise "Sled Push | 4x25m @ 152kg" \
-    --exercise "Run | 1km @ 4:35/km" \
-    --exercise "Wall Balls | 5x20 @ 9kg" --json
-<span class="p">$</span> syntax validate --json</pre>
-              </div>
-              <div class="playbook-out">
-                <div>
-                  <strong>Why HYROX athletes use this:</strong>
-                  <ul>
-                    <li>Syntax logs both strength loads and distance × time / pace splits in the same Markdown workout.</li>
-                    <li>Your agent compares fresh 1 km pace (<code>4:18/km</code>) vs post-sled pace (<code>4:49/km</code>) and targets the exact bottleneck.</li>
-                    <li>Saturday’s brick lands on <strong>Train → Up Next</strong> with every station target visible mid-session.</li>
-                  </ul>
-                </div>
-                <div class="playbook-result">✓ Hybrid strength + erg + run splits in one vault</div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="index-tag"><span>08 — On your phone</span><span>iOS App Intents</span></div>
-        <div class="split">
-          <div>
-            <h2 class="title">Siri and Shortcuts,<br><span class="soft">on-device.</span></h2>
-            <p class="lede">Syntax registers native App Intents on iOS and iPadOS. Build a Shortcut that reads your recent workouts or PRs, or one that sets <code>next.md</code> — no server, no account, nothing leaves the device unless you send it somewhere.</p>
-            <p class="lede">On Android, your vault is a regular folder you choose through the Storage Access Framework, so desktop agents can reach it through Syncthing, Git or any sync tool you already use.</p>
+            <p class="small" style="margin-top:18px">Need the exact Markdown file spec? See <a href="plain-text-fitness.html">Plain-Text Format →</a></p>
           </div>
-          <div class="duo">
-            <figure>
-              <div class="device sm"><img class="theme-shot" loading="lazy" src="images/train-light.png" data-light="images/train-light.png" data-dark="images/train-dark.png" width="720" height="1565" alt="Syntax Train tab where Up Next and routines appear"></div>
-              <figcaption>Train · Up Next &amp; routines</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing drafting" id="download">
-      <div class="wrap">
-        <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
-        <h2 class="title">Log here.<br><span class="soft">Think anywhere.</span></h2>
-        <p class="lede">Free on iPhone, iPad and Android. Read the full <a href="plain-text-fitness.html">vault contract</a>.</p>
-        <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
+        </details>
       </div>
     </section>
   </main>
@@ -474,7 +321,7 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <span>© 2026 Syntax</span>
-      <nav class="footer-links" aria-label="Footer"><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="ai-coach.html" aria-current="page">For Developers</a><a href="plain-text-fitness.html">Plain-Text Format</a></nav>
+      <nav class="footer-links" aria-label="Footer"><a href="ai-coach.html" aria-current="page">AI</a><a href="plain-text-fitness.html">Plain Text</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
     </div>
   </footer>
 </body>

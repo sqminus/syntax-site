@@ -151,6 +151,72 @@
       }
       return;
     }
+
+    /* mobile nav burger */
+    var burger = e.target.closest('#nav-burger');
+    if (burger) {
+      var navLinks = document.getElementById('nav-links');
+      if (navLinks) {
+        var isOpen = navLinks.classList.toggle('open');
+        burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+      return;
+    }
+
+    /* generic interactive tabs (AI client switcher & prompt studio) */
+    var tabBtn = e.target.closest('[data-tab]');
+    if (tabBtn) {
+      var group = tabBtn.closest('[data-tab-group]');
+      var key = tabBtn.getAttribute('data-tab');
+      if (group && key) {
+        var btns = group.querySelectorAll('[data-tab]');
+        for (var b = 0; b < btns.length; b++) {
+          var onBtn = btns[b].getAttribute('data-tab') === key;
+          btns[b].classList.toggle('is-active', onBtn);
+          btns[b].setAttribute('aria-selected', onBtn ? 'true' : 'false');
+        }
+        var panels = group.querySelectorAll('[data-panel]');
+        for (var n = 0; n < panels.length; n++) {
+          panels[n].classList.toggle('is-active', panels[n].getAttribute('data-panel') === key);
+        }
+      }
+      return;
+    }
+
+    /* 1-click copy buttons */
+    var copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      var textToCopy = copyBtn.getAttribute('data-copy');
+      if (textToCopy === '@prev') {
+        var wrap = copyBtn.closest('.snippet');
+        var pre = wrap && wrap.querySelector('pre');
+        textToCopy = pre ? pre.textContent.trim() : '';
+      }
+      if (textToCopy && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(function () {
+          var orig = copyBtn.getAttribute('data-orig') || copyBtn.textContent;
+          copyBtn.setAttribute('data-orig', orig);
+          copyBtn.textContent = zh ? '✓ 已复制' : '✓ Copied';
+          copyBtn.classList.add('is-copied');
+          setTimeout(function () {
+            copyBtn.textContent = orig;
+            copyBtn.classList.remove('is-copied');
+          }, 1600);
+        });
+      }
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var navLinks = document.getElementById('nav-links');
+      var burger = document.getElementById('nav-burger');
+      if (navLinks && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        if (burger) burger.setAttribute('aria-expanded', 'false');
+      }
+    }
   });
 
   /* figure keyboard support for palette strip */
