@@ -1,367 +1,301 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI 健身教练 — Syntax 如何用 AI 规划你的训练</title>
-  <meta name="description" content="Syntax 的 AI 教练会阅读你的训练历史，为你编写个性化训练计划。不是模板引擎，而是真正了解你训练的对话式 AI。">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>自带 AI 智能体 — Syntax</title>
+  <meta name="description" content="Syntax 刻意不做内置 AI 聊天。Markdown 训练库、syntax CLI、syntax mcp 与 iOS App Intents 让 Claude、ChatGPT、Codex 或 Cursor 成为你的教练，不锁定厂商，不收套壳订阅费。">
   <link rel="canonical" href="https://syntax.fitness/zh/ai-coach.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/ai-coach.html">
+  <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/ai-coach.html">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://syntax.fitness/zh/ai-coach.html">
-  <meta property="og:title" content="AI 健身教练 — Syntax 如何用 AI 规划你的训练">
-  <meta property="og:description" content="一个对话式 AI，能读取你的训练历史并编写真正的训练计划——而非模板。">
-  <meta property="og:image" content="https://syntax.fitness/images/screen-ai.png">
+  <meta property="og:title" content="自带 AI 智能体 — Syntax">
+  <meta property="og:description" content="Syntax 刻意不做内置 AI 聊天。Markdown 训练库、syntax CLI、syntax mcp 与 iOS App Intents 让 Claude、ChatGPT、Codex 或 Cursor 成为你的教练，不锁定厂商，不收套壳订阅费。">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI 健身教练 — Syntax Fitness">
-  <meta name="twitter:description" content="一个对话式 AI，能读取你的训练历史并编写真正的训练计划——而非模板。">
-  <meta name="twitter:image" content="https://syntax.fitness/images/screen-ai.png">
-  <link rel="icon" type="image/png" href="../images/favicon.png">
-  <link rel="apple-touch-icon" href="../images/favicon.png">
+  <meta name="twitter:title" content="自带 AI 智能体 — Syntax">
+  <meta name="twitter:description" content="Syntax 刻意不做内置 AI 聊天。Markdown 训练库、syntax CLI、syntax mcp 与 iOS App Intents 让 Claude、ChatGPT、Codex 或 Cursor 成为你的教练，不锁定厂商，不收套壳订阅费。">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
+
+  <link rel="icon" type="image/svg+xml" href="../images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=1">
-  <script src="../site.js" defer></script>
-  <style>
-    /* --- main --- */
-    .main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    /* --- page header --- */
-    .page-header {
-      padding: 64px 0 0;
-    }
-    .page-header h1 {
-      font-family: var(--serif);
-      font-size: clamp(32px, 4.5vw, 48px);
-      font-weight: 400;
-      line-height: 1.15;
-      color: var(--ink-1);
-      letter-spacing: -0.02em;
-    }
-
-    /* --- content sections --- */
-    .section {
-      padding: 56px 0;
-    }
-    .section h2 {
-      font-family: var(--serif);
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink-1);
-      letter-spacing: -0.01em;
-      margin-bottom: 16px;
-    }
-    .section p {
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--ink-2);
-      max-width: 640px;
-    }
-    .section p + p {
-      margin-top: 12px;
-    }
-
-    /* --- flow list --- */
-    .flow-list {
-      list-style: none;
-      margin: 20px 0 0;
-      max-width: 640px;
-    }
-    .flow-list li {
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--ink-2);
-      padding: 6px 0 6px 24px;
-      position: relative;
-    }
-    .flow-list li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 14px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    /* --- phone frame --- */
-    .phone-frame {
-      width: 200px;
-      background: #1a1a1a;
-      border-radius: 36px;
-      padding: 5px;
-      box-shadow:
-        0 20px 60px rgba(0,0,0,0.15),
-        0 4px 16px rgba(0,0,0,0.08);
-    }
-    .phone-frame img {
-      width: 100%;
-      border-radius: 32px;
-      display: block;
-    }
-
-    /* --- dual phones --- */
-    .phones-row {
-      display: flex;
-      justify-content: center;
-      gap: 32px;
-      margin-top: 32px;
-    }
-    .phone-col {
-      text-align: center;
-    }
-    .phone-caption {
-      font-size: 12px;
-      color: var(--ink-3);
-      margin-top: 12px;
-    }
-
-    /* --- points --- */
-    .points { margin-top: 24px; }
-    .point { margin-bottom: 12px; }
-    .point strong {
-      display: inline;
-      font-size: 14px;
-      color: var(--ink-1);
-      font-weight: 600;
-    }
-    .point span {
-      font-size: 14px;
-      color: var(--ink-3);
-      line-height: 1.6;
-    }
-    .point strong::after { content: ' — '; font-weight: 400; color: var(--ink-3); }
-
-    /* --- divider --- */
-    .sep {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 0;
-    }
-
-    /* --- closing --- */
-    .closing {
-      padding: 40px 0 56px;
-      text-align: center;
-    }
-    .closing-text {
-      font-family: var(--serif);
-      font-size: 20px;
-      color: var(--ink-2);
-      margin-bottom: 24px;
-      font-style: italic;
-    }
-    .closing-badges {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-    }
-    .closing-badges a {
-      display: inline-block;
-      border-radius: 8px;
-      overflow: hidden;
-      line-height: 0;
-    }
-
-    /* --- responsive --- */
-    @media (max-width: 700px) {
-      .page-header { padding-top: 40px; }
-      .phones-row {
-        gap: 16px;
-      }
-      .phone-frame {
-        width: 160px;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <script src="../site.js?v=3"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "AI 教练如何运作",
-    "url": "https://syntax.fitness/zh/ai-coach.html",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Syntax Fitness",
-      "url": "https://syntax.fitness"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "自带 AI 智能体 — Syntax",
+  "description": "Syntax 刻意不做内置 AI 聊天。Markdown 训练库、syntax CLI、syntax mcp 与 iOS App Intents 让 Claude、ChatGPT、Codex 或 Cursor 成为你的教练，不锁定厂商，不收套壳订阅费。",
+  "url": "https://syntax.fitness/zh/ai-coach.html",
+  "inLanguage": "zh-CN",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Syntax",
+        "item": "https://syntax.fitness/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "自带 AI 智能体",
+        "item": "https://syntax.fitness/zh/ai-coach.html"
+      }
+    ]
   }
+}
   </script>
 </head>
-<body>
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">syntax</a>
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">功能</button>
-        <div class="nav-dropdown">
-          <a href="ai-coach.html" class="active">AI 教练</a>
-          <a href="plain-text-fitness.html">纯文本健身</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">资源</button>
-        <div class="nav-dropdown">
-          <a href="faq.html">常见问题</a>
-          <a href="compare.html">对比</a>
-          <a href="support.html">支持</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">法律</button>
-        <div class="nav-dropdown">
-          <a href="privacy.html">隐私</a>
-          <a href="terms.html">条款</a>
-        </div>
+<body class="page-ai-coach">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="34" height="34" alt="" decoding="async"><span>syntax</span></a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="主题"></button>
+        <a class="lang-switch" href="../ai-coach.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        <a class="nav-cta" href="index.html#download">下载</a>
       </div>
     </div>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
-      <div class="nav-lang"><a href="../ai-coach.html">EN</a> / <span>中文</span></div>
-      <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" class="nav-cta" target="_blank" rel="noopener">下载</a>
-    </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  </header>
 
-  <main class="main">
-
-    <!-- page header -->
-    <section class="page-header">
-      <h1>AI 教练如何运作</h1>
+  <main id="main">
+    <section class="page-head drafting">
+      <div class="wrap">
+        <div class="eyebrow">进阶与开发者 · 自带 AI 智能体</div>
+        <h1 class="display">你的教练，<span class="soft">就是你已经信任的 AI。</span></h1>
+        <p class="lede">Syntax 刻意不内置 AI 聊天。你的训练库是一个开放的双向接口：你在健身房记录，Claude、ChatGPT、Codex、Cursor 或任意 MCP 客户端读取历史并写好下一次训练。不锁定厂商，不收套壳订阅费。</p>
+        <div class="agents-row" style="margin-top:28px"><span class="chip">Claude Desktop</span><span class="chip">ChatGPT</span><span class="chip">Codex</span><span class="chip">Cursor</span><span class="chip">Siri 与快捷指令</span><span class="chip">任意 MCP 客户端</span></div>
+      </div>
     </section>
 
-    <hr class="sep" style="margin-top:40px;">
-
-    <!-- not a template engine -->
     <section class="section">
-      <h2>不是模板引擎</h2>
-      <p>Syntax 的 AI 教练是一个对话式 AI，能读取你真实的训练历史——每一组、每个动作、每次训练。它了解你可用的器械、近期训练量和目标。当它编写训练计划时，写出的是真正属于你的计划。</p>
-    </section>
-
-    <hr class="sep">
-
-    <!-- how it works -->
-    <section class="section">
-      <h2>运作方式</h2>
-      <ul class="flow-list">
-        <li>用自然语言告诉它你的需求——"给我安排一个 30 分钟的腿部训练"或"上肢推的动作，今天只有哑铃"</li>
-        <li>它会读取你的训练历史并了解你的器械</li>
-        <li>它用 markdown 格式编写结构化训练计划——热身组、正式组、RPE 目标、休息建议</li>
-        <li>你点击即可立即开始训练</li>
-      </ul>
-
-      <div class="phones-row">
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="../images/screen-ai-ask.png" alt="用自然语言向 AI 教练请求训练计划">
+      <div class="wrap">
+        <div class="index-tag"><span>01 — 为什么不做聊天窗口</span><span>设计决策</span></div>
+        <div class="split" style="align-items:start">
+          <div>
+            <h2 class="title">App 的迭代速度，<br><span class="soft">追不上模型。</span></h2>
+            <p class="lede">大多数健身 App 会把聊天框锁在月度订阅后面，把你的训练指导绑死在一家厂商的模型、一个 App 的记忆和一笔持续月费上——而 App 之外，更强的智能体每隔几周就会发布。</p>
           </div>
-          <div class="phone-caption">用自然语言提问</div>
-        </div>
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="../images/screen-ai.png" alt="AI 教练回复的结构化训练计划">
-          </div>
-          <div class="phone-caption">获得结构化训练计划</div>
+          <ul class="checks">
+            <li><span><strong>不锁定。</strong>明天就能换模型。历史、例程与档案都是文件，跟着你走。</span></li>
+            <li><span><strong>不收套壳费。</strong>用你已经付费的 AI 订阅，或本地模型。Syntax 始终免费。</span></li>
+            <li><span><strong>真实数字，而非猜测。</strong><code>syntax</code> CLI 用与 App 相同的 Rust 内核计算训练量、PR 与历史，模型无需对你的组数做算术。</span></li>
+            <li><span><strong>App 保持飞快。</strong>没有聊天、没有转圈、你和下一组之间没有任何网络请求。</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <hr class="sep">
-
-    <!-- personas -->
     <section class="section">
-      <h2>六种教练风格</h2>
-      <p>选择最能激励你训练的风格，随时可以切换。</p>
-      <div class="points" style="margin-top:24px;">
-        <div class="point"><strong>默认教练</strong> <span>均衡、以数据为基础的指导</span></div>
-        <div class="point"><strong>铁血教官</strong> <span>严厉督促，没有借口</span></div>
-        <div class="point"><strong>禅宗大师</strong> <span>平和、专注、重视恢复</span></div>
-        <div class="point"><strong>数据狂人</strong> <span>痴迷数据，精于分析</span></div>
-        <div class="point"><strong>能量炸弹</strong> <span>充满激情，全力鼓舞</span></div>
-        <div class="point"><strong>运动科学家</strong> <span>循证训练，引用研究</span></div>
-      </div>
-      <p style="margin-top:16px;">你也可以直接编辑 <code style="font-size:14px; background:var(--surface-1); padding:2px 6px; border-radius:3px;">coach.md</code> 来完全自定义教练风格——重写系统提示词、改变训练理念，让它完全成为你自己的教练。</p>
-
-      <div class="phones-row">
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="../images/screen-ai-persona.png" alt="六种教练风格选择器">
-          </div>
-          <div class="phone-caption">选择教练风格</div>
+      <div class="wrap">
+        <div class="index-tag"><span>02 — 一核四壳</span><span>架构</span></div>
+        <div class="section-head">
+          <h2 class="title">一个内核。<br><span class="soft">四种接入方式。</span></h2>
+          <p class="lede">所有集成都经过 <code>syntax-workout-sdk</code>——开源的 Rust 库，负责解析、编辑与校验 Markdown。App、CLI 与 MCP 服务共用它，智能体做的任何操作都不会悄悄弄坏你的文件。</p>
         </div>
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="../images/screen-ai-coach-md.png" alt="可编辑的 coach.md 系统提示词">
-          </div>
-          <div class="phone-caption">或直接编辑 coach.md</div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="sep">
-
-    <!-- memory -->
-    <section class="section">
-      <h2>教练记忆</h2>
-      <p>AI 教练会跨对话记住你。你的个人资料、训练偏好、伤病情况、目标和训练模式都存储在手机上的 <code style="font-size:14px; background:var(--surface-1); padding:2px 6px; border-radius:3px;">memory.md</code> 文件中——纯文本，完全可编辑。</p>
-      <p>教练会随着时间推移逐渐了解你的情况，无需你反复说明。而且因为它是一个 markdown 文件，你可以阅读、编辑或删除它记住的任何内容。</p>
-
-      <div class="phones-row">
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="../images/screen-ai-memory.png" alt="AI 记忆文件，显示用户资料、偏好和目标">
-          </div>
-          <div class="phone-caption">memory.md — 完全可编辑</div>
+        <div class="spec-grid two">
+          <article class="spec">
+            <div class="no"><span>壳 01</span><span>FILES</span></div>
+            <h3>纯文本训练库</h3>
+            <p>每次训练一个 <code>workouts/*.workout.md</code>，例程在 <code>programs/*.md</code>，下一次训练写在 <code>next.md</code>，个人训练档案写在 <code>coach.md</code>。任何能读文件夹的智能体都能当你的教练。</p>
+          </article>
+          <article class="spec">
+            <div class="no"><span>壳 02</span><span>CLI</span></div>
+            <h3><code>syntax</code> CLI</h3>
+            <p>单个 Rust 可执行文件，JSON 输出：<code>summary</code>、<code>history</code>、<code>pr</code>、<code>exercises</code>、<code>routine</code>、<code>next</code>、<code>coach</code> 与 <code>validate</code>。最适合 Codex、Claude Code、Cursor 等编码智能体。</p>
+          </article>
+          <article class="spec">
+            <div class="no"><span>壳 03</span><span>MCP</span></div>
+            <h3><code>syntax mcp</code></h3>
+            <p>同一个可执行文件内置 stdio MCP 服务（JSON-RPC 2.0）。Claude Desktop 等桌面应用与任意 MCP 客户端可获得汇总、历史、PR、例程与 <code>next.md</code> 的类型化工具。</p>
+          </article>
+          <article class="spec">
+            <div class="no"><span>壳 04</span><span>iOS</span></div>
+            <h3>App Intents</h3>
+            <p>在 iPhone 与 iPad 上，Syntax 为 Siri 与快捷指令提供 App Intents：查询近期训练与 PR，或写入 <code>next.md</code>。全部在设备端运行。</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <hr class="sep">
+    <section class="section drafting">
+      <div class="wrap">
+        <div class="index-tag"><span>03 — 闭环</span><span>记录 → 读取 → 排课 → 训练</span></div>
+        <div class="section-head">
+          <h2 class="title">你负责练。<br><span class="soft">智能体负责排课。</span></h2>
+        </div>
+        <div class="cards four">
+          <div class="card"><span class="no">01 · APP</span><h3>记录</h3><p>结束训练，Syntax 以原子方式写入 <code>workouts/&lt;timestamp&gt;.workout.md</code>。</p></div>
+          <div class="card"><span class="no">02 · AGENT</span><h3>读取</h3><p>智能体调用 <code>syntax summary</code>、<code>history</code> 与 <code>pr</code>，并读取 <code>coach.md</code> 里的目标。</p></div>
+          <div class="card"><span class="no">03 · AGENT</span><h3>排课</h3><p>用 <code>syntax next set</code> 写好明天的训练，或在 <code>programs/</code> 写一整套例程。</p></div>
+          <div class="card"><span class="no">04 · APP</span><h3>训练</h3><p>训练页出现 <code>Up Next</code>，一键开练；结束后自动归档并清空 <code>next.md</code>。</p></div>
+        </div>
+        <div class="agent-grid" style="margin-top:28px">
+          <div class="code">
+            <div class="code-bar"><span>next.md</span><i></i></div>
+<pre><span class="h"># Legs Day</span>
 
-    <!-- privacy -->
-    <section class="section">
-      <h2>你的数据保持私密</h2>
-      <p>AI 教练不等于云存储。当你发送消息时，它通过安全代理路由到 AI 提供商。我们的服务器上不会存储任何内容。你的训练数据永远不会离开你的设备——AI 只能看到你在当次对话中发送的内容。</p>
-      <p>详细信息请阅读我们的<a href="privacy.html">隐私政策</a>。</p>
-    </section>
+<span class="k">note:</span> Top set, then back-off volume
+<span class="k">scheduled:</span> 2026-12-04
 
-    <hr class="sep">
+<span class="h">## Exercises</span>
+- Squat | 5x5 @ 100kg
+- Leg Press | 3x10
+- Leg Extension | 3x12
+- Romanian Deadlift | 3x8</pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>coach.md</span><i></i></div>
+<pre><span class="h"># Coach</span>
 
-    <!-- pricing -->
-    <section class="section">
-      <h2>价格</h2>
-      <p>AI 教练是 Syntax Pro 的一部分——每月 $3.99 或每年 $29.99。免费版包含无限训练记录且无广告。Pro 版解锁 AI 教练、教练风格等更多功能。</p>
-    </section>
+<span class="h">## 目标</span>
+- 6 月前深蹲 140kg × 3
+- 每周四练，每次 60 分钟以内
 
-    <hr class="sep">
+<span class="h">## 伤病</span>
+- 左肩：不做颈后推举
 
-    <!-- download CTA -->
-    <section class="closing">
-      <p class="closing-text">一个真正了解你训练的教练。</p>
-      <div class="closing-badges">
-        <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" target="_blank" rel="noopener">
-          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" style="height:44px;">
-        </a>
-        <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" style="height:64px;margin:-10px -12px;">
-        </a>
+<span class="h">## 器械</span>
+- 商业健身房，哑铃最重 40kg</pre>
+          </div>
+        </div>
+        <p class="small" style="margin-top:16px"><code>coach.md</code> 是属于你的自由格式 Markdown。你用的每个智能体都读取同一份档案，换新模型也不必再解释一遍你的膝盖。</p>
       </div>
     </section>
 
+    <section class="section">
+      <div class="wrap">
+        <div class="index-tag"><span>04 — CLI</span><span>终端里的 JSON</span></div>
+        <div class="split" style="align-items:start">
+          <div>
+            <h2 class="title"><code style="font-size:.8em">syntax</code> CLI。</h2>
+            <p class="lede">用 <code>--vault</code> 或 <code>SYNTAX_VAULT</code> 指向你的训练库。任意命令加 <code>--json</code> 即输出机器可读结果。训练量与 e1RM 以公斤计算，热身组不计入。</p>
+            <div class="table-scroll" style="margin-top:28px">
+              <table class="compare" style="min-width:0">
+                <thead><tr><th>命令</th><th>返回</th></tr></thead>
+                <tbody>
+                  <tr><th><code>summary [--days N]</code></th><td>训练次数、正式组、训练量、最近日期、next/coach 状态</td></tr>
+                  <tr><th><code>history [--exercise]</code></th><td>近期训练，或单个动作的历史</td></tr>
+                  <tr><th><code>pr [--exercise]</code></th><td>个人纪录与估算 1RM</td></tr>
+                  <tr><th><code>exercises</code></th><td>动作索引；<code>add</code> / <code>rm</code> 自定义动作</td></tr>
+                  <tr><th><code>routine</code></th><td>对 <code>programs/</code> 中例程 <code>list</code>、<code>show</code>、<code>set</code>、<code>rm</code></td></tr>
+                  <tr><th><code>next</code></th><td><code>show</code>、<code>set</code>、<code>clear</code> Up Next 训练</td></tr>
+                  <tr><th><code>coach show</code></th><td>你的 <code>coach.md</code> 档案</td></tr>
+                  <tr><th><code>validate [--strict]</code></th><td>按训练库契约校验所有文件</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>终端</span><i></i></div>
+<pre><span class="p">$</span> export SYNTAX_VAULT=/path/to/Syntax
+<span class="p">$</span> syntax pr --exercise "Bench Press" --json
+<span class="d">…</span>
+
+<span class="p">$</span> syntax next set --title "Legs Day" \
+    --scheduled 2026-12-04 \
+    --exercise "Squat | 5x5 @ 100kg" \
+    --exercise "Leg Press | 3x10"
+
+<span class="p">$</span> syntax validate --strict
+<span class="g">137 file(s) checked, 0 error(s), 0 warning(s)</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="index-tag"><span>05 — MCP</span><span>Claude Desktop · Cursor · Codex</span></div>
+        <div class="section-head">
+          <h2 class="title"><code style="font-size:.8em">syntax mcp</code><br><span class="soft">一段配置即可接入。</span></h2>
+          <p class="lede">服务通过 stdio 使用 MCP 协议。加入你的客户端配置并重启，然后问它：<em>“看看我最近四周的训练，给明天的腿日写好 next.md。”</em></p>
+        </div>
+        <div class="agent-grid">
+          <div class="code">
+            <div class="code-bar"><span>claude_desktop_config.json · .cursor/mcp.json</span><i></i></div>
+<pre>{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"syntax"</span>: {
+      <span class="s">"command"</span>: <span class="k">"syntax"</span>,
+      <span class="s">"args"</span>: [<span class="k">"mcp"</span>],
+      <span class="s">"env"</span>: {
+        <span class="s">"SYNTAX_VAULT"</span>: <span class="k">"/path/to/Syntax"</span>
+      }
+    }
+  }
+}</pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>~/.codex/config.toml</span><i></i></div>
+<pre><span class="h">[mcp_servers.syntax]</span>
+<span class="k">command</span> = <span class="s">"syntax"</span>
+<span class="k">args</span> = [<span class="s">"mcp"</span>]
+<span class="k">env</span> = { <span class="k">SYNTAX_VAULT</span> = <span class="s">"/path/to/Syntax"</span> }</pre>
+<pre class="d" style="padding-top:0;white-space:pre-wrap">工具：syntax_summary · syntax_history · syntax_pr · syntax_exercises · syntax_routine_list · syntax_routine_show · syntax_routine_set · syntax_validate · syntax_next_show · syntax_next_set · syntax_next_clear · syntax_coach_show</pre>
+          </div>
+        </div>
+        <p class="small" style="margin-top:16px">请使用训练库的绝对路径——例如 iCloud 云盘中的 <code>Syntax</code> 文件夹、你的 Obsidian 库，或从 Android 同步过来的文件夹。<code>syntax</code> 可执行文件由开源的 <code>syntax-workout-sdk</code> Rust 工作区构建（<code>cargo build --release -p syntax-cli</code>）。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="index-tag"><span>06 — 手机端</span><span>iOS App Intents</span></div>
+        <div class="split">
+          <div>
+            <h2 class="title">Siri 与快捷指令，<br><span class="soft">全部在设备端。</span></h2>
+            <p class="lede">Syntax 在 iOS 与 iPadOS 上注册原生 App Intents。你可以创建快捷指令读取近期训练或 PR，或写入 <code>next.md</code>——没有服务器、没有账号，除非你主动发送，否则数据不会离开设备。</p>
+            <p class="lede">在 Android 上，训练库就是你通过存储访问框架选择的普通文件夹，桌面端智能体可以借助 Syncthing、Git 或任何你在用的同步工具访问它。</p>
+          </div>
+          <div class="duo">
+            <figure>
+              <div class="device sm"><img class="theme-shot" loading="lazy" src="../images/train-light.png" data-light="../images/train-light.png" data-dark="../images/train-dark.png" width="720" height="1565" alt="Syntax 训练页，Up Next 与例程显示在这里"></div>
+              <figcaption>训练 · Up Next 与例程</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing drafting" id="download">
+      <div class="wrap">
+        <img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
+        <h2 class="title">在这里记录。<br><span class="soft">在任何地方思考。</span></h2>
+        <p class="lede">iPhone、iPad 与 Android 免费下载。阅读完整的<a href="plain-text-fitness.html">训练库契约</a>。</p>
+        <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>立即获取</small><b>Google Play</b></span></a></div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">&copy; 2026 Syntax</footer>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="页脚"><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="ai-coach.html" aria-current="page">进阶与开发者</a><a href="plain-text-fitness.html">纯文本格式</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

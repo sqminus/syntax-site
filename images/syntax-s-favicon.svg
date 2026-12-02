@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <pattern id="fav-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#111111" stroke-width="4.4" />
+    </pattern>
+    <path id="fav-s" d="M 366 192
+      C 362 126, 318 88, 252 88
+      C 184 88, 138 126, 138 184
+      C 138 238, 174 266, 240 282
+      L 272 290
+      C 314 301, 330 315, 330 340
+      C 330 370, 302 388, 260 388
+      C 210 388, 184 364, 178 318
+      L 124 318
+      C 130 392, 184 424, 260 424
+      C 336 424, 386 384, 386 326
+      C 386 272, 348 242, 282 226
+      L 246 218
+      C 206 208, 192 194, 192 170
+      C 192 142, 216 124, 252 124
+      C 290 124, 312 146, 316 192
+      Z" />
+  </defs>
+
+  <!-- Crisp cool-white drafting paper tile -->
+  <rect width="512" height="512" rx="96" fill="#F5F5F7" />
+
+  <!-- Restrained red & blue compass arcs -->
+  <circle cx="242" cy="236" r="154" stroke="#E03E36" stroke-width="3.2" stroke-opacity="0.75" />
+  <circle cx="270" cy="276" r="154" stroke="#0A84FF" stroke-width="3.2" stroke-opacity="0.75" />
+  <line x1="256" y1="64" x2="256" y2="448" stroke="#0A84FF" stroke-width="2.6" stroke-opacity="0.55" />
+
+  <!-- High-legibility hatched S for 16px-32px browser tabs -->
+  <use href="#fav-s" fill="#111111" fill-opacity="0.22" />
+  <use href="#fav-s" fill="url(#fav-hatch)" />
+  <use href="#fav-s" fill="none" stroke="#111111" stroke-width="11" stroke-linejoin="round" />
+</svg>

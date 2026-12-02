@@ -1,7 +1,49 @@
-# Syntax Fitness
+# syntax.fitness
 
-train. log. own your data.
+Marketing site for **Syntax**: a fast, free, open-source workout logger for iOS, iPadOS and Android. Every workout is saved as plain Markdown, so you can bring your own AI agent (Claude, ChatGPT, Codex, Cursor or any MCP client) as your coach.
 
-An AI-native fitness tracker that stores your workouts as plain text. Your training data stays on your device — no cloud, no lock-in.
+Live at [syntax.fitness](https://syntax.fitness) (GitHub Pages).
 
-[syntax.fitness](https://syntax.fitness)
+## Structure
+
+| Path | Purpose |
+|---|---|
+| `index.html`, `zh/index.html` | Home (English / 简体中文): hero + three quiet acts. No engineering jargon here; technical detail lives on the For Developers pages |
+| `ai-coach.html` | For Developers · Bring Your Own AI Agent: vault, `syntax` CLI, `syntax mcp`, App Intents |
+| `plain-text-fitness.html` | For Developers · The Markdown vault contract |
+| `compare.html` | Syntax vs Strong, Hevy, Liftin', Fitbod, Notes |
+| `faq.html` | FAQ with `FAQPage` JSON-LD |
+| `support.html`, `privacy.html`, `terms.html` | Support and legal pages |
+| `style.css` | Design tokens and components: Mono Light/Dark, Warm Paper, High Contrast |
+| `site.js` | Theme cycle (auto → light → dark → paper → high-contrast), theme-aware images (`img.theme-shot` with `data-light` / `data-dark`, used for screenshots and the bionic-arm emblem) |
+| `images/` | Da Vinci bionic-arm emblem (`davinci-bionic-arm-{light,dark}.png`, 760px; `syntax-bionic-arm-mark.svg`), favicons, optimized app screenshots, `og-image.png` |
+| `sitemap.xml`, `robots.txt` | SEO |
+
+Every page has an English version at the root and a Chinese version in `zh/` with the same filename. Both are linked with `hreflang` alternates.
+
+## Do not modify
+
+These files back app deep links, OAuth and the custom domain:
+
+- `CNAME`, `.nojekyll`, `robots.txt`
+- `.well-known/apple-app-site-association`, `.well-known/assetlinks.json`
+- `strava/callback/index.html`, `share/index.html`
+
+## Local preview
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+## Brand emblem
+
+The bionic-arm PNGs sit on a paper background. Always render them with the `.emblem` class: `mix-blend-mode: multiply` (light) or `screen` (dark), `filter: contrast(1.1)`, and a radial edge mask, so no square edge shows. The parent must not be an isolated group with a transparent background, or the blend has nothing to blend against.
+
+## Screenshots
+
+App screenshots come from `syntax-marketing-assets/snapshots`. They are resized with `sips --resampleWidth 720` (iPhone) or `1200` (iPad) before being committed.
+
+## License
+
+Site content © 2026 Syntax. The Syntax apps are open source under Apache-2.0; the Syntax name and marks are trademarks.

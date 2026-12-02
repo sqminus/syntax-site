@@ -1,639 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Syntax — Plain-Text Workout Tracker</title>
-  <meta name="description" content="A fast, minimal workout tracker that treats your training data like plain text. No account. No cloud. Your data stays on your phone.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Syntax — Ancient form. Future mind.</title>
+  <meta name="description" content="A quiet workout log for iPhone, iPad and Android. Nothing between you and the bar in the gym — and an open record any AI you trust can read. Free. No account. No subscription.">
   <link rel="canonical" href="https://syntax.fitness/">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://syntax.fitness/">
-  <meta property="og:title" content="Syntax — Plain-Text Workout Tracker with AI Coach">
-  <meta property="og:description" content="A fast, minimal workout tracker that saves every set as plain text. Built-in AI coach. No account, no cloud. Your data stays on your phone.">
-  <meta property="og:image" content="https://syntax.fitness/images/screen-workout.png">
-
-  <!-- Twitter Card -->
+  <meta property="og:title" content="Syntax — Ancient form. Future mind.">
+  <meta property="og:description" content="A quiet workout log for iPhone, iPad and Android. Nothing between you and the bar in the gym — and an open record any AI you trust can read. Free. No account. No subscription.">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Syntax — Plain-Text Workout Tracker with AI Coach">
-  <meta name="twitter:description" content="A fast, minimal workout tracker that saves every set as plain text. Built-in AI coach. No account, no cloud. Your data stays on your phone.">
-  <meta name="twitter:image" content="https://syntax.fitness/images/screen-workout.png">
+  <meta name="twitter:title" content="Syntax — Ancient form. Future mind.">
+  <meta name="twitter:description" content="A quiet workout log for iPhone, iPad and Android. Nothing between you and the bar in the gym — and an open record any AI you trust can read. Free. No account. No subscription.">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
 
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1">
-  <script src="site.js" defer></script>
-  <style>
-    /* code blocks — always dark */
-    .vault-tree, .vault-example {
-      --code-bg: #1c1c1c;
-      --code-ink: #d4d0c8;
-      --code-dim: #6b6560;
-      --code-green: #22c55e;
-      --code-line: #2e2e2e;
-    }
-
-    /* --- main --- */
-    .main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    /* --- hero --- */
-    .hero {
-      padding: 64px 0 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .hero-text h1 {
-      font-family: var(--serif);
-      font-size: clamp(32px, 4.5vw, 48px);
-      font-weight: 400;
-      line-height: 1.15;
-      color: var(--ink-1);
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
-    }
-    .hero-desc {
-      font-size: 16px;
-      line-height: 1.8;
-      color: var(--ink-2);
-      margin-bottom: 32px;
-    }
-    .hero-badges {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .hero-badges a {
-      display: inline-block;
-      border-radius: 8px;
-      overflow: hidden;
-      line-height: 0;
-    }
-    .hero-sub {
-      font-size: 13px;
-      color: var(--ink-3);
-      margin-top: 12px;
-    }
-
-    /* --- phone mockup --- */
-    .phone-frame {
-      width: 240px;
-      background: #1a1a1a;
-      border-radius: 36px;
-      padding: 5px;
-      box-shadow:
-        0 20px 60px rgba(0,0,0,0.15),
-        0 4px 16px rgba(0,0,0,0.08);
-    }
-    .phone-frame img {
-      width: 100%;
-      border-radius: 32px;
-      display: block;
-    }
-
-    /* --- narrative sections --- */
-    .story {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
-      align-items: center;
-      padding: 80px 0;
-    }
-    .story + .story {
-      padding-top: 0;
-    }
-    .story-phone {
-      display: flex;
-      justify-content: center;
-    }
-    .story-text {
-      max-width: 380px;
-    }
-    .story-step {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-      font-weight: 500;
-    }
-    .story-text h2 {
-      font-family: var(--serif);
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink-1);
-      letter-spacing: -0.01em;
-      margin-bottom: 16px;
-    }
-    .story-text p {
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--ink-2);
-    }
-    .story-text p + p {
-      margin-top: 12px;
-    }
-
-    /* flip: phone on left, text on right */
-    .story--flip .story-phone { order: -1; }
-
-    /* --- divider --- */
-    .sep {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 0;
-    }
-
-    /* --- dual phone showcase --- */
-    .dual {
-      padding: 80px 0;
-      text-align: center;
-    }
-    .dual-header {
-      max-width: 520px;
-      margin: 0 auto 40px;
-    }
-    .dual-step {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-      font-weight: 500;
-    }
-    .dual-header h2 {
-      font-family: var(--serif);
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink-1);
-      letter-spacing: -0.01em;
-      margin-bottom: 16px;
-    }
-    .dual-header p {
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--ink-2);
-    }
-    .dual-phones {
-      display: flex;
-      justify-content: center;
-      gap: 32px;
-    }
-    .dual-phones .phone-frame {
-      width: 200px;
-    }
-    .dual-caption {
-      font-size: 12px;
-      color: var(--ink-3);
-      margin-top: 12px;
-    }
-
-    /* --- vault --- */
-    .vault {
-      padding: 80px 0;
-    }
-    .vault-step {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-      font-weight: 500;
-    }
-    .vault-header {
-      font-family: var(--serif);
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink-1);
-      letter-spacing: -0.01em;
-      margin-bottom: 16px;
-    }
-    .vault-desc {
-      font-size: 15px;
-      color: var(--ink-2);
-      line-height: 1.8;
-      margin-bottom: 32px;
-      max-width: 640px;
-    }
-    .vault-tree {
-      background: var(--code-bg);
-      border: 1px solid var(--code-line);
-      border-radius: 6px;
-      padding: 20px 24px;
-      font-size: 13px;
-      line-height: 2;
-      color: var(--code-ink);
-      overflow-x: auto;
-      margin-bottom: 24px;
-    }
-    .vault-tree .dir { color: var(--code-green); }
-    .vault-tree .file { color: var(--code-ink); }
-    .vault-tree .dim { color: var(--code-dim); }
-    .vault-examples {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .vault-example {
-      background: var(--code-bg);
-      border: 1px solid var(--code-line);
-      border-radius: 6px;
-      padding: 20px 24px;
-      font-size: 13px;
-      line-height: 1.8;
-      color: var(--code-ink);
-      overflow-x: auto;
-    }
-    .vault-example .h1 { color: #fff; font-weight: 500; }
-    .vault-example .h2 { color: var(--code-green); font-weight: 500; }
-    .vault-example .meta { color: var(--code-dim); }
-    .vault-example .set { color: var(--code-ink); }
-    .vault-caption {
-      font-size: 12px;
-      color: var(--ink-3);
-      margin-top: 8px;
-    }
-
-    /* --- features --- */
-    .features {
-      padding: 0 0 80px;
-    }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px 48px;
-    }
-    .feature-item strong {
-      display: block;
-      font-size: 14px;
-      color: var(--ink-1);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .feature-item span {
-      font-size: 14px;
-      color: var(--ink-3);
-      line-height: 1.6;
-    }
-
-    /* --- closing --- */
-    .closing {
-      padding: 40px 0 56px;
-      text-align: center;
-    }
-    .closing-text {
-      font-family: var(--serif);
-      font-size: 20px;
-      color: var(--ink-2);
-      margin-bottom: 24px;
-      font-style: italic;
-    }
-    .closing-badges {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-    }
-    .closing-badges a {
-      display: inline-block;
-      border-radius: 8px;
-      overflow: hidden;
-      line-height: 0;
-    }
-
-    /* --- responsive --- */
-    @media (max-width: 700px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding-top: 40px;
-      }
-      .hero .story-phone { order: -1; }
-      .phone-frame { width: 200px; }
-      .story {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        padding: 56px 0;
-      }
-      .story + .story { padding-top: 0; }
-      .story-phone { order: -1 !important; }
-      .story-text { max-width: none; }
-      .dual-phones {
-        gap: 16px;
-      }
-      .dual-phones .phone-frame {
-        width: 160px;
-      }
-      .vault-examples {
-        grid-template-columns: 1fr;
-      }
-      .feature-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="site.js?v=3"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Syntax Fitness",
-    "operatingSystem": ["iOS", "Android"],
-    "applicationCategory": "HealthApplication",
-    "description": "A plain-text workout tracker with a built-in AI coach. Every set saved as markdown. No account, no cloud, no tracking.",
-    "url": "https://syntax.fitness",
-    "screenshot": [
-      "https://syntax.fitness/images/screen-workout.png",
-      "https://syntax.fitness/images/screen-ai-ask.png",
-      "https://syntax.fitness/images/screen-ai.png",
-      "https://syntax.fitness/images/screen-train.png",
-      "https://syntax.fitness/images/screen-exercises.png",
-      "https://syntax.fitness/images/screen-exercise-new.png"
-    ],
-    "offers": [
-      {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "Free — unlimited workout logging"
-      },
-      {
-        "@type": "Offer",
-        "price": "3.99",
-        "priceCurrency": "USD",
-        "description": "Pro Monthly — AI coaching and more",
-        "priceValidUntil": "2027-12-31"
-      },
-      {
-        "@type": "Offer",
-        "price": "29.99",
-        "priceCurrency": "USD",
-        "description": "Pro Yearly — AI coaching and more",
-        "priceValidUntil": "2027-12-31"
-      }
-    ],
-    "downloadUrl": [
-      "https://apps.apple.com/gb/app/syntax-fitness/id6759859329",
-      "https://play.google.com/apps/internaltest/4701061349251878084"
-    ],
-    "author": {
-      "@type": "Organization",
-      "name": "Syntax",
-      "url": "https://syntax.fitness",
-      "sameAs": [
-        "https://github.com/yuanjiadesu/syntax-site",
-        "https://apps.apple.com/gb/app/syntax-fitness/id6759859329",
-        "https://www.reddit.com/r/smartfitness/comments/1rt6k18/i_built_a_plain_text_workout_tracker_thats_ai/",
-        "https://www.superlinear.academy/c/share-your-projects/ai-917755"
-      ]
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Syntax Fitness",
+  "alternateName": "Syntax",
+  "operatingSystem": "iOS, iPadOS, Android",
+  "applicationCategory": "HealthApplication",
+  "description": "A quiet workout log for iPhone, iPad and Android. Nothing between you and the bar in the gym — and an open record any AI you trust can read. Free. No account. No subscription.",
+  "url": "https://syntax.fitness/",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "image": "https://syntax.fitness/images/og-image.png",
+  "screenshot": [
+    "https://syntax.fitness/images/active-dark.png",
+    "https://syntax.fitness/images/train-light.png",
+    "https://syntax.fitness/images/exercises-dark.png",
+    "https://syntax.fitness/images/ipad-active-light.png"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": [
+    "https://apps.apple.com/app/syntax-fitness/id6759859329",
+    "https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/",
+    "email": "support@syntax.fitness",
+    "logo": "https://syntax.fitness/images/favicon-192.png",
+    "sameAs": [
+      "https://apps.apple.com/app/syntax-fitness/id6759859329",
+      "https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax"
+    ]
   }
+}
   </script>
 </head>
-<body>
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">syntax</a>
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">features</button>
-        <div class="nav-dropdown">
-          <a href="ai-coach.html">ai coach</a>
-          <a href="plain-text-fitness.html">plain-text fitness</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">resources</button>
-        <div class="nav-dropdown">
-          <a href="faq.html">faq</a>
-          <a href="compare.html">compare</a>
-          <a href="support.html">support</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">legal</button>
-        <div class="nav-dropdown">
-          <a href="privacy.html">privacy</a>
-          <a href="terms.html">terms</a>
-        </div>
+<body class="page-index">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="34" height="34" alt="" decoding="async"><span>syntax</span></a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme"></button>
+        <a class="lang-switch" href="zh/index.html" hreflang="zh" lang="zh-CN" aria-label="切换到中文">中文</a>
+        <a class="nav-cta" href="index.html#download">Download</a>
       </div>
     </div>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
-      <div class="nav-lang"><span>EN</span> / <a href="zh/index.html">中文</a></div>
-      <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" class="nav-cta" target="_blank" rel="noopener">download</a>
-    </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  </header>
 
-  <main class="main">
-
-    <!-- hero -->
+  <main id="main">
+    <!-- Hero -->
     <section class="hero">
-      <div class="hero-text">
-        <h1>train. log.<br><span style="color:var(--green)">own your data.</span></h1>
-        <p class="hero-desc">
-          a plain-text workout tracker with a built-in ai coach. every set saved as markdown. no account, no cloud, no tracking.
-        </p>
-        <div class="hero-badges">
-          <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" target="_blank" rel="noopener">
-            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" style="height:44px;">
-          </a>
-          <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" style="height:64px;margin:-10px -12px;">
-          </a>
-        </div>
-        <p class="hero-sub">free to log. pro unlocks ai + more.</p>
-      </div>
-      <div class="story-phone">
-        <div class="phone-frame">
-          <img src="images/screen-workout.png" alt="Syntax workout session with quick log and rest timer">
-        </div>
-      </div>
-    </section>
-
-    <hr class="sep" style="margin-top:80px;">
-
-    <!-- narrative 1: ask -->
-    <section class="story">
-      <div class="story-text">
-        <div class="story-step">01 — ask</div>
-        <h2>tell it what you need</h2>
-        <p>"give me a leg day for 30 minutes." the ai coach reads your history, knows your equipment, and writes a real program — not a generic template.</p>
-        <p>choose a persona. the hype-beast screams encouragement. the stoic gives you sets and shuts up.</p>
-      </div>
-      <div class="story-phone">
-        <div class="phone-frame">
-          <img src="images/screen-ai-ask.png" alt="Asking the AI coach for a leg day workout">
-        </div>
-      </div>
-    </section>
-
-    <!-- narrative 2: plan -->
-    <section class="story story--flip">
-      <div class="story-text">
-        <div class="story-step">02 — plan</div>
-        <h2>get a structured workout</h2>
-        <p>the ai responds in markdown — the same format your workouts are saved in. warmup sets, working sets, RPE targets, rest guidance. tap to start training immediately.</p>
-      </div>
-      <div class="story-phone">
-        <div class="phone-frame">
-          <img src="images/screen-ai.png" alt="AI coach response with structured leg day plan">
-        </div>
-      </div>
-    </section>
-
-    <!-- narrative 3: train -->
-    <section class="story">
-      <div class="story-text">
-        <div class="story-step">03 — train</div>
-        <h2>log sets, not menus</h2>
-        <p>the workout screen stays out of your way. tap to log a set, or type naturally — <code>Bench 80 5 5</code> logs bench press at 80kg for 5 reps across 5 sets. the rest timer starts automatically.</p>
-        <p>your plan shows progress at the top. navigate between exercises with a swipe.</p>
-      </div>
-      <div class="story-phone">
-        <div class="phone-frame">
-          <img src="images/screen-train.png" alt="Active workout with plan progress and set logging">
-        </div>
-      </div>
-    </section>
-
-    <hr class="sep">
-
-    <!-- dual: exercises -->
-    <section class="dual">
-      <div class="dual-header">
-        <div class="dual-step">exercises</div>
-        <h2>200+ built in. create your own.</h2>
-        <p>every exercise has muscle targets, equipment tags, demo videos, and similar movements. can't find one? type a name and let ai fill the details, or configure it yourself.</p>
-      </div>
-      <div class="dual-phones">
+      <div class="hero-vitruvian" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
         <div>
-          <div class="phone-frame">
-            <img src="images/screen-exercises.png" alt="Exercise detail page with demo video">
+          <div class="kicker"><span class="axis-dot"></span>iPhone · iPad · Android</div>
+          <h1 class="monument"><span>Ancient form.</span><span class="soft">Future mind.</span></h1>
+          <p class="lede">In the gym, nothing stands between you and the bar. Behind every session, an open record ready for any AI you trust.</p>
+          <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="store outline" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
+          <p class="hero-foot">Free. No account. No subscription.</p>
+        </div>
+        <div class="hero-stage">
+          <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" fetchpriority="high">
+          <div class="device">
+            <img class="theme-shot" src="images/active-light.png" data-light="images/active-light.png" data-dark="images/active-dark.png" width="720" height="1565" alt="Syntax active workout: Bench Press sets checked off in green, with last session’s weights beside them" fetchpriority="high">
           </div>
-          <div class="dual-caption">bench press detail</div>
         </div>
-        <div>
-          <div class="phone-frame">
-            <img src="images/screen-exercise-new.png" alt="Creating a new exercise with AI fill">
+      </div>
+    </section>
+
+    <!-- I -->
+    <section class="act" id="gym">
+      <div class="wrap">
+        <div class="act-split">
+          <div>
+            <div class="act-tag"><span class="numeral">I</span><span class="bar"></span><span class="cap">In the gym</span></div>
+            <h2 class="act-title">Nothing gets<br><span class="soft">in the way.</span></h2>
+            <p class="act-lede">Training is ancient and simple. Your phone should disappear between sets — open, tap once, lift again.</p>
+            <ul class="quiet-list"><li><i>i</i><span><strong>One tap per set.</strong> Check it off and it turns green.</span></li><li><i>ii</i><span><strong>Last time’s weights, already waiting.</strong> No typing, no looking back.</span></li><li><i>iii</i><span><strong>Rest timer on the Lock Screen.</strong> Glance down, never unlock.</span></li><li><i>iv</i><span><strong>1,100+ illustrated exercises.</strong> Clean line drawings for every movement.</span></li></ul>
           </div>
-          <div class="dual-caption">create with ai</div>
+          <div class="phone-pair">
+            <div class="device sm"><img class="theme-shot" src="images/train-light.png" data-light="images/train-light.png" data-dark="images/train-dark.png" width="720" height="1565" alt="Train tab: Start workout, Repeat last workout and saved routines" loading="lazy"></div>
+            <div class="device sm"><img class="theme-shot" src="images/exercises-light.png" data-light="images/exercises-light.png" data-dark="images/exercises-dark.png" width="720" height="1565" alt="Exercise library with search and muscle illustrations" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="tablet-show">
+          <div>
+            <h3>Just as calm on iPad.</h3>
+            <p>Prop it on the bench. Every set stays readable from across the rack.</p>
+          </div>
+          <figure>
+            <div class="device tablet"><img class="theme-shot" loading="lazy" src="images/ipad-active-light.png" data-light="images/ipad-active-light.png" data-dark="images/ipad-active-dark.png" width="1200" height="1600" alt="Syntax active workout on iPad Pro"></div>
+            <figcaption>iPad Pro</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <hr class="sep">
-
-    <!-- vault -->
-    <section class="vault">
-      <div class="vault-step">your data</div>
-      <div class="vault-header">plain text, not a database</div>
-      <p class="vault-desc">
-        your training data lives in a folder on your phone. each workout is a markdown file. routines, exercises — all plain text. open them in the Files app, back them up however you want, or hand the whole folder to your favourite ai agent.
-      </p>
-
-      <div class="vault-tree"><span class="dir">syntax-vault/</span><br>
-├── <span class="dir">workouts/</span><br>
-│   ├── <span class="file">2026-02-26_211305.workout.md</span><br>
-│   ├── <span class="file">2026-02-25_180254.workout.md</span><br>
-│   └── <span class="dim">...</span><br>
-├── <span class="dir">programs/</span><br>
-│   ├── <span class="file">push-day-a.md</span><br>
-│   └── <span class="file">legs-+-core-day.md</span><br>
-├── <span class="file">exercises.json</span><br>
-├── <span class="file">body.md</span><br>
-└── <span class="file">preferences.md</span></div>
-
-      <div class="vault-examples">
-        <div>
-          <div class="vault-example"><span class="h1"># 2026-02-26 chest + arms day</span><br>
-<br>
-<span class="meta">duration: 57min</span><br>
-<span class="meta">source: syntax</span><br>
-<br>
-<span class="h2">## Barbell Row</span><br>
-<span class="set">- 60kg × 10</span><br>
-<span class="set">- 80kg × 5</span><br>
-<span class="set">- 80kg × 4</span><br>
-<br>
-<span class="h2">## Machine Fly</span><br>
-<span class="set">- 13.75kg × 12</span><br>
-<span class="set">- 13.75kg × 10</span></div>
-          <div class="vault-caption">strength workout</div>
-        </div>
-        <div>
-          <div class="vault-example"><span class="h1"># 2026-02-27 Run</span><br>
-<br>
-<span class="meta">type: run</span><br>
-<span class="meta">duration: 34min</span><br>
-<span class="meta">distance: 5.12km</span><br>
-<span class="meta">pace: 6:38/km</span><br>
-<span class="meta">calories: 386kcal</span><br>
-<span class="meta">avg_heart_rate: 135bpm</span><br>
-<br>
-<span class="dim">&gt; imported from Apple Health</span></div>
-          <div class="vault-caption">cardio import</div>
+    <!-- II -->
+    <section class="act" id="behind">
+      <div class="wrap">
+        <div class="act-split flip">
+          <div>
+            <div class="act-tag"><span class="numeral">II</span><span class="bar"></span><span class="cap">Behind the scenes</span></div>
+            <h2 class="act-title">Let the future<br><span class="soft">coach you.</span></h2>
+            <p class="act-lede">There’s no chatbot built in and no AI subscription to buy. Every workout is quietly kept as a simple page on your device — so today’s best AI, and whatever comes next, can read your history and plan your next lift.</p>
+            <div class="ai-row"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Whatever comes next</span></div>
+            <p class="small" style="margin-top:30px"><a href="ai-coach.html">Curious how it works? Read the details for developers →</a></p>
+          </div>
+          <article class="note-card" aria-label="Chest Day">
+            <div class="note-date">Tuesday, December 2 · 42 min</div>
+            <div class="note-title">Chest Day</div>
+            <div class="note-ex">Bench Press</div><div class="note-line"><span>60 kg × 10</span><em>Set 1</em></div><div class="note-line"><span>60 kg × 10</span><em>Set 2</em></div><div class="note-line"><span>60 kg × 10</span><em>Set 3</em></div><div class="note-ex">Incline Bench Press</div><div class="note-line"><span>60 kg × 9</span><em>Set 1</em></div><div class="note-line"><span>60 kg × 8</span><em>Set 2</em></div>
+            <div class="note-divider"></div>
+            <p class="note-foot"><span class="axis-dot"></span><span>Saved as a simple text file on your device — ready for Claude, ChatGPT, or whatever comes next.</span></p>
+          </article>
         </div>
       </div>
     </section>
 
-    <hr class="sep">
+    <!-- III -->
+    <section class="act" id="built">
+      <div class="wrap">
+        <div class="act-tag"><span class="numeral">III</span><span class="bar"></span><span class="cap">Built to stay yours</span></div>
+        <h2 class="act-title">Quiet by design.<br><span class="soft">Free forever.</span></h2>
+        <p class="act-lede">Four calm palettes, each in light and dark. Workouts flow into Apple Health and Health Connect. Nothing to sign up for, nothing to pay, nothing selling to you.</p>
+        <div class="palettes-quiet">
+          <figure>
+            <div class="device sm"><img loading="lazy" src="images/active-dark.png" width="720" height="1565" alt="Mono palette"></div>
+            <figcaption>Mono</figcaption>
+            <div class="swatches" aria-hidden="true"><i style="background:#000"></i><i style="background:#1c1c1e"></i><i style="background:#fff"></i><i style="background:#30d158"></i></div>
+          </figure>
+          <figure>
+            <div class="device sm"><img loading="lazy" src="images/active-paper.png" width="720" height="1565" alt="Paper palette"></div>
+            <figcaption>Paper</figcaption>
+            <div class="swatches" aria-hidden="true"><i style="background:#121210"></i><i style="background:#1a1a18"></i><i style="background:#c4c0b8"></i><i style="background:#bae67e"></i></div>
+          </figure>
+          <figure>
+            <div class="device sm"><img loading="lazy" src="images/active-contrast.png" width="720" height="1565" alt="Contrast palette"></div>
+            <figcaption>Contrast</figcaption>
+            <div class="swatches" aria-hidden="true"><i style="background:#000"></i><i style="background:#1a1a1a"></i><i style="background:#fff"></i><i style="background:#5fff5f"></i></div>
+          </figure>
+          <figure>
+            <div class="device sm"><img loading="lazy" src="images/active-slate.png" width="720" height="1565" alt="Slate palette"></div>
+            <figcaption>Slate</figcaption>
+            <div class="swatches" aria-hidden="true"><i style="background:#000"></i><i style="background:#272a2f"></i><i style="background:#6b8eb8"></i><i style="background:#30d158"></i></div>
+          </figure>
+        </div>
+        <div class="promises"><div><b>Apple Health & Health Connect</b><span>Every session lands where your health already lives.</span></div><div><b>No account</b><span>Open the app and train. Nothing to sign up for.</span></div><div><b>No subscription</b><span>Free forever. Every feature, for everyone.</span></div><div><b>No ads</b><span>No feeds, no popups, no tracking.</span></div></div>
 
-    <!-- features -->
-    <section class="features">
-      <div class="feature-grid" style="padding-top: 56px;">
-        <div class="feature-item">
-          <strong>apple health sync</strong>
-          <span>imports runs, walks, and cycling automatically. cardio and strength in one place.</span>
-        </div>
-        <div class="feature-item">
-          <strong>local-first</strong>
-          <span>everything on your phone. no servers, no cloud sync, no analytics.</span>
-        </div>
-        <div class="feature-item">
-          <strong>share routines</strong>
-          <span>send a link. your friend opens it and starts training — no sign-up needed.</span>
-        </div>
-        <div class="feature-item">
-          <strong>honest pricing</strong>
-          <span>unlimited logging is free. no ads. pro adds ai coaching and more — $3.99/mo or $29.99/yr.</span>
+        <div class="seal" id="download">
+          <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
+          <h2 class="act-title">Train like the ancients.<br><span class="soft">Remember like the future.</span></h2>
+          <p class="act-lede">Free on the App Store and Google Play — iPhone, iPad and Android.</p>
+          <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="store outline" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
+          <p class="hero-foot">Free. No account. No subscription.</p>
         </div>
       </div>
     </section>
-
-    <!-- closing CTA -->
-    <section class="closing">
-      <p class="closing-text">your training data should outlive any app.</p>
-      <div class="closing-badges">
-        <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" target="_blank" rel="noopener">
-          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" style="height:44px;">
-        </a>
-        <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" style="height:64px;margin:-10px -12px;">
-        </a>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="footer">&copy; 2026 Syntax</footer>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="Footer"><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="ai-coach.html">For Developers</a><a href="plain-text-fitness.html">Plain-Text Format</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

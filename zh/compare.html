@@ -1,346 +1,161 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Syntax vs Strong vs Hevy vs Fitbod — 2026 健身追踪器对比</title>
-  <meta name="description" content="将 Syntax 与 Strong、Hevy、JEFIT、FitNotes、Fitbod 和 Freeletics 进行对比。查看哪款健身追踪器在数据所有权、AI 教练、隐私保护和定价方面最优。">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Syntax 对比 Strong、Hevy、Liftin&#x27;、Fitbod（2026）— Syntax</title>
+  <meta name="description" content="2026 年 Syntax 与 Strong、Hevy、Liftin&#x27;、Fitbod 及备忘录的诚实对比：价格、平台、数据所有权、AI 方式、账号、动作库、实时活动与健康集成。">
   <link rel="canonical" href="https://syntax.fitness/zh/compare.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/compare.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/compare.html">
+  <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/compare.html">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://syntax.fitness/zh/compare.html">
-  <meta property="og:title" content="Syntax vs Strong vs Hevy vs Fitbod — 2026 健身追踪器对比">
-  <meta property="og:description" content="从数据所有权、AI 教练、隐私保护和定价等维度对比各款健身追踪器。">
-  <meta property="og:image" content="https://syntax.fitness/images/screen-workout.png">
-
-  <!-- Twitter Card -->
+  <meta property="og:title" content="Syntax 对比 Strong、Hevy、Liftin&#x27;、Fitbod（2026）— Syntax">
+  <meta property="og:description" content="2026 年 Syntax 与 Strong、Hevy、Liftin&#x27;、Fitbod 及备忘录的诚实对比：价格、平台、数据所有权、AI 方式、账号、动作库、实时活动与健康集成。">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Syntax vs Strong vs Hevy vs Fitbod — 健身追踪器对比">
-  <meta name="twitter:description" content="从数据所有权、AI 教练、隐私保护和定价等维度对比各款健身追踪器。">
-  <meta name="twitter:image" content="https://syntax.fitness/images/screen-workout.png">
+  <meta name="twitter:title" content="Syntax 对比 Strong、Hevy、Liftin&#x27;、Fitbod（2026）— Syntax">
+  <meta name="twitter:description" content="2026 年 Syntax 与 Strong、Hevy、Liftin&#x27;、Fitbod 及备忘录的诚实对比：价格、平台、数据所有权、AI 方式、账号、动作库、实时活动与健康集成。">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
 
-  <link rel="icon" type="image/png" href="../images/favicon.png">
-  <link rel="apple-touch-icon" href="../images/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=1">
-  <script src="../site.js" defer></script>
-  <style>
-    /* --- main --- */
-    .main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    /* --- page header --- */
-    .page-header {
-      padding: 64px 0 48px;
-    }
-    .page-header h1 {
-      font-family: var(--serif);
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink-1);
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-    .page-header p {
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--ink-2);
-    }
-
-    /* --- comparison table --- */
-    .table-wrap {
-      overflow-x: auto;
-      margin-bottom: 64px;
-      -webkit-overflow-scrolling: touch;
-    }
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      line-height: 1.6;
-      min-width: 700px;
-    }
-    .compare-table th,
-    .compare-table td {
-      padding: 10px 14px;
-      border: 1px solid var(--line);
-      text-align: left;
-      vertical-align: top;
-    }
-    .compare-table thead th {
-      background: var(--surface-1);
-      font-weight: 600;
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink-2);
-    }
-    .compare-table tbody tr:hover {
-      background: rgba(0,0,0,0.015);
-    }
-    .compare-table .row-syntax {
-      background: var(--accent-wash);
-    }
-    .compare-table .row-syntax:hover {
-      background: var(--surface-2);
-    }
-    .compare-table .app-name {
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    /* --- narrative sections --- */
-    .section {
-      padding: 0 0 48px;
-    }
-    .section h2 {
-      font-family: var(--serif);
-      font-size: clamp(22px, 3vw, 28px);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink-1);
-      letter-spacing: -0.01em;
-      margin-bottom: 12px;
-    }
-    .section p {
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--ink-2);
-      max-width: 640px;
-    }
-    .section p + p {
-      margin-top: 12px;
-    }
-
-    /* --- divider --- */
-    .sep {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 0 0 48px;
-    }
-
-    /* --- closing CTA --- */
-    .closing {
-      padding: 40px 0 56px;
-      text-align: center;
-    }
-    .closing-text {
-      font-family: var(--serif);
-      font-size: 20px;
-      color: var(--ink-2);
-      margin-bottom: 24px;
-      font-style: italic;
-    }
-    .closing-badges {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-    }
-    .closing-badges a {
-      display: inline-block;
-      border-radius: 8px;
-      overflow: hidden;
-      line-height: 0;
-    }
-
-    /* --- responsive --- */
-    @media (max-width: 700px) {
-      .main { padding-left: 20px; padding-right: 20px; }
-      .page-header { padding-top: 40px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <script src="../site.js?v=3"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "2026 健身追踪器对比",
-    "url": "https://syntax.fitness/zh/compare.html",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Syntax Fitness",
-      "url": "https://syntax.fitness"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Syntax 对比 Strong、Hevy、Liftin'、Fitbod（2026）— Syntax",
+  "description": "2026 年 Syntax 与 Strong、Hevy、Liftin'、Fitbod 及备忘录的诚实对比：价格、平台、数据所有权、AI 方式、账号、动作库、实时活动与健康集成。",
+  "url": "https://syntax.fitness/zh/compare.html",
+  "inLanguage": "zh-CN",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Syntax",
+        "item": "https://syntax.fitness/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Syntax 对比 Strong、Hevy、Liftin'、Fitbod（2026）— Syntax",
+        "item": "https://syntax.fitness/zh/compare.html"
+      }
+    ]
   }
+}
   </script>
 </head>
-<body>
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">syntax</a>
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">功能</button>
-        <div class="nav-dropdown">
-          <a href="ai-coach.html">AI 教练</a>
-          <a href="plain-text-fitness.html">纯文本健身</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">资源</button>
-        <div class="nav-dropdown">
-          <a href="faq.html">常见问题</a>
-          <a href="compare.html" class="active">对比</a>
-          <a href="support.html">支持</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">法律</button>
-        <div class="nav-dropdown">
-          <a href="privacy.html">隐私</a>
-          <a href="terms.html">条款</a>
-        </div>
+<body class="page-compare">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="34" height="34" alt="" decoding="async"><span>syntax</span></a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="主题"></button>
+        <a class="lang-switch" href="../compare.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        <a class="nav-cta" href="index.html#download">下载</a>
       </div>
     </div>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
-      <div class="nav-lang"><a href="../compare.html">EN</a> / <span>中文</span></div>
-      <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" class="nav-cta" target="_blank" rel="noopener">下载</a>
-    </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  </header>
 
-  <main class="main">
-
-    <!-- header -->
-    <div class="page-header">
-      <h1>syntax 对比其他应用</h1>
-      <p>客观地看看 syntax 与其他健身追踪器相比如何。</p>
-    </div>
-
-    <!-- comparison table -->
-    <div class="table-wrap">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>应用</th>
-            <th>数据格式</th>
-            <th>离线使用</th>
-            <th>AI 教练</th>
-            <th>定价</th>
-            <th>数据导出</th>
-            <th>隐私</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="row-syntax">
-            <td class="app-name">Syntax</td>
-            <td>纯文本 (markdown)</td>
-            <td>完全离线</td>
-            <td>对话式 AI (Gemini)</td>
-            <td>免费 + Pro $3.99/月</td>
-            <td>文件存储在手机上</td>
-            <td>无服务器，无数据分析</td>
-          </tr>
-          <tr>
-            <td class="app-name">Strong</td>
-            <td>专有数据库</td>
-            <td>部分（需要同步）</td>
-            <td>无</td>
-            <td>免费 + Pro $4.99/月</td>
-            <td>CSV 导出</td>
-            <td>需要云账户</td>
-          </tr>
-          <tr>
-            <td class="app-name">Hevy</td>
-            <td>专有数据库</td>
-            <td>部分</td>
-            <td>无</td>
-            <td>免费 + Pro $8.99/月</td>
-            <td>CSV 导出</td>
-            <td>需要云账户</td>
-          </tr>
-          <tr>
-            <td class="app-name">JEFIT</td>
-            <td>专有数据库</td>
-            <td>部分</td>
-            <td>无</td>
-            <td>免费 + Elite $6.99/月</td>
-            <td>有限</td>
-            <td>免费版含广告</td>
-          </tr>
-          <tr>
-            <td class="app-name">FitNotes</td>
-            <td>SQLite 数据库</td>
-            <td>完全离线</td>
-            <td>无</td>
-            <td>免费（仅 Android）</td>
-            <td>CSV 导出</td>
-            <td>本地存储</td>
-          </tr>
-          <tr>
-            <td class="app-name">Fitbod</td>
-            <td>专有数据库</td>
-            <td>不支持</td>
-            <td>基于算法</td>
-            <td>$12.99/月</td>
-            <td>不支持</td>
-            <td>需要云服务</td>
-          </tr>
-          <tr>
-            <td class="app-name">Freeletics</td>
-            <td>专有数据库</td>
-            <td>部分</td>
-            <td>基于算法</td>
-            <td>$7.49/月</td>
-            <td>不支持</td>
-            <td>需要云服务</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <hr class="sep">
-
-    <!-- why plain text matters -->
-    <div class="section">
-      <h2>为什么纯文本很重要</h2>
-      <p>大多数健身应用将你的数据存储在专有数据库中——你无法读取、无法迁移，未经它们许可也无法备份。如果应用关停或更改定价，你多年的训练记录也会随之消失。</p>
-      <p>syntax 将每次训练保存为手机上的 markdown 文件。你可以用任何文本编辑器打开它们，在终端中用 grep 搜索，或者将它们提供给 AI agent。你的数据永远属于你，格式的寿命将超越任何应用。<a href="plain-text-fitness.html">了解更多关于纯文本健身的信息</a>。</p>
-    </div>
-
-    <!-- ai coach vs algorithm -->
-    <div class="section">
-      <h2>AI 教练 vs 算法</h2>
-      <p>Fitbod 和 Freeletics 使用固定算法来生成训练计划。它们遵循规则——轮换肌群、按 X% 增加重量——但无法用自然语言理解你的目标、伤病或时间安排。</p>
-      <p>syntax 使用由 Gemini 驱动的对话式 AI 教练。它会阅读你的完整训练历史，理解上下文（"我上周拉伤了肩膀"），并像人类教练一样编写计划——附带解释、替代方案和真正的周期化训练。<a href="ai-coach.html">了解 AI 教练的工作原理</a>。</p>
-    </div>
-
-    <!-- what others do better -->
-    <div class="section">
-      <h2>其他应用的优势</h2>
-      <p>syntax 并非面面俱到。Strong 和 Hevy 拥有社交功能——你可以关注好友、分享训练、在排行榜上比较数据。JEFIT 和 Freeletics 提供大量视频动作库和详细的动作指导。Fitbod 有精致的 Apple Watch 应用，支持手腕端记录。</p>
-      <p>如果社交激励、视频库或手表应用对你很重要，选择其他追踪器是完全合理的。syntax 专为那些最看重数据所有权、隐私保护以及能真正读取训练历史的 AI 教练的用户而打造。</p>
-    </div>
-
-    <hr class="sep">
-
-    <!-- download CTA -->
-    <section class="closing">
-      <p class="closing-text">你的训练数据应该比任何应用都长久。</p>
-      <div class="closing-badges">
-        <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" target="_blank" rel="noopener">
-          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="在 App Store 下载" style="height:44px;">
-        </a>
-        <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="在 Google Play 下载" style="height:64px;margin:-10px -12px;">
-        </a>
+  <main id="main">
+    <section class="page-head drafting">
+      <div class="wrap">
+        <div class="eyebrow">对比 · 2026</div>
+        <h1 class="display">Syntax 对比 Strong、Hevy、Liftin'、Fitbod <span class="soft">与备忘录。</span></h1>
+        <p class="lede">诚实地看看每个 App 的定位。Syntax 是其中唯一一个完全免费、开源，并把训练保存为任何 AI 智能体都能读取的纯 Markdown 文件的 App。</p>
       </div>
     </section>
 
+    <section class="section tight">
+      <div class="wrap">
+        <div class="table-scroll">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col"></th><th scope="col" class="us">Syntax</th><th scope="col">Strong</th><th scope="col">Hevy</th><th scope="col">Liftin'</th><th scope="col">Fitbod</th><th scope="col">备忘录</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">价格</th><td class="us"><span class="yes">免费。</span>无 Pro 版、无广告</td><td>免费版 + 付费 Pro</td><td>免费版 + 付费 Pro</td><td>付费订阅</td><td>付费订阅</td><td>免费</td></tr>
+              <tr><th scope="row">平台</th><td class="us">原生 iOS、iPadOS 与 Android</td><td>iOS 与 Android</td><td>iOS、Android 与网页</td><td>iOS 与 Apple Watch</td><td>iOS 与 Android</td><td>任意</td></tr>
+              <tr><th scope="row">数据所有权</th><td class="us"><span class="yes">纯 Markdown 文件</span>，存放在你选择的文件夹</td><td>App 数据库，可导出 CSV</td><td>云端账号，可导出 CSV</td><td>App 数据库</td><td>云端账号</td><td>纯文本，无结构</td></tr>
+              <tr><th scope="row">AI 方式</th><td class="us"><span class="yes">自带智能体</span>：Markdown、CLI 与 MCP</td><td>无开放的智能体接口</td><td>无开放的智能体接口</td><td>无开放的智能体接口</td><td>内置算法，仅限 App 内</td><td>复制粘贴到聊天</td></tr>
+              <tr><th scope="row">需要账号</th><td class="us"><span class="yes">不需要</span></td><td>云同步需要</td><td>需要</td><td>使用 Apple ID</td><td>需要</td><td>不需要</td></tr>
+              <tr><th scope="row">动作库</th><td class="us">内置 1,125 个，302 个 SVG 动作示意，可自定义</td><td>内置动作库</td><td>内置动作库</td><td>内置动作库</td><td>内置动作库</td><td>无</td></tr>
+              <tr><th scope="row">实时活动与健康</th><td class="us">实时活动 + 灵动岛休息计时、Apple 健康、Health Connect</td><td>Apple 健康</td><td>Apple 健康、Health Connect</td><td>Apple 健康</td><td>Apple 健康</td><td>—</td></tr>
+              <tr><th scope="row">开源</th><td class="us"><span class="yes">Apache-2.0</span></td><td class="no-x">否</td><td class="no-x">否</td><td class="no-x">否</td><td class="no-x">否</td><td class="no-x">—</td></tr>
+              <tr><th scope="row">统计与追踪</th><td class="us"><span class="yes">无</span></td><td>见其隐私政策</td><td>见其隐私政策</td><td>见其隐私政策</td><td>见其隐私政策</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small" style="margin-top:14px">竞品信息整理自 2026 年 12 月公开的应用商店页面与官网，可能随时变化。发现过时内容？<a href="https://github.com/yuanjiadesu/syntax-site/issues" target="_blank" rel="noopener">提交 Issue</a>。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="index-tag"><span>怎么选</span><span>坦诚建议</span></div>
+        <div class="cards three">
+          <div class="card"><span class="no">选 SYNTAX，如果</span><h3>你想拥有自己的数据</h3><p>你想要一个快速、熟悉的健身房记录器，历史是你掌控的文件，并且能免费让 Claude、ChatGPT、Codex 或 Cursor 当你的教练。</p></div>
+          <div class="card"><span class="no">选 FITBOD，如果</span><h3>你想让 App 替你排课</h3><p>你更希望 App 内算法生成每次训练，也不介意订阅费和把数据放在他们的云端。</p></div>
+          <div class="card"><span class="no">选 HEVY，如果</span><h3>你想要社交动态</h3><p>关注好友、点赞和评论对你很重要。Syntax 刻意没有社交功能，也没有账号。</p></div>
+          <div class="card"><span class="no">选 STRONG，如果</span><h3>你已经深度使用</h3><p>你在 Strong 有多年历史并且用得满意。准备好时导出即可——Syntax 开源 SDK 内置 Strong CSV 导入器。</p></div>
+          <div class="card"><span class="no">选 LIFTIN'，如果</span><h3>你在手腕上训练</h3><p>你需要独立的 Apple Watch App。Syntax 目前还没有。</p></div>
+          <div class="card"><span class="no">选备忘录，如果</span><h3>你只需要一张清单</h3><p>你偶尔记一下，从不回看。Syntax 同样是纯文本——但多了上次数据、休息计时、PR 与结构。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split" style="align-items:start">
+        <div>
+          <div class="eyebrow">为什么重要</div>
+          <h2 class="title">App 会变。<br><span class="soft">文件不会。</span></h2>
+        </div>
+        <div class="prose">
+          <p>订阅会涨价，功能会被锁进付费墙，公司会倒闭。当你的历史存在某个 App 的数据库里，你其实是在租用访问权。</p>
+          <p>在 Syntax 里，每次训练都是一个 <code>.workout.md</code> 文件，放在 iCloud 云盘、你的 Obsidian 库或任意你选择的文件夹。App 免费开源，没有可以丢失的账号，任何 AI 智能体都能直接读取你的训练。了解更多：<a href="plain-text-fitness.html">纯文本健身</a>与<a href="ai-coach.html">自带 AI 智能体</a>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing drafting" id="download">
+      <div class="wrap">
+        <img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
+        <h2 class="title">下次训练就试试。</h2>
+        <p class="lede">iPhone、iPad 与 Android 免费下载，无需账号。</p>
+        <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>立即获取</small><b>Google Play</b></span></a></div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">&copy; 2026 Syntax</footer>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="页脚"><a href="compare.html" aria-current="page">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="ai-coach.html">进阶与开发者</a><a href="plain-text-fitness.html">纯文本格式</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

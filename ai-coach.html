@@ -2,366 +2,300 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Workout Coach — How Syntax Uses AI to Plan Your Training</title>
-  <meta name="description" content="Syntax's AI coach reads your workout history and writes personalized programs in plain text. Not a template engine — a conversational AI that knows your training.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bring Your Own AI Agent — Syntax</title>
+  <meta name="description" content="Syntax has no built-in AI chat by design. Your Markdown vault, the syntax CLI, the syntax mcp server and iOS App Intents let Claude, ChatGPT, Codex or Cursor coach you — no lock-in, no wrapper subscription.">
   <link rel="canonical" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/ai-coach.html">
+  <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/ai-coach.html">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://syntax.fitness/ai-coach.html">
-  <meta property="og:title" content="AI Workout Coach — How Syntax Uses AI to Plan Your Training">
-  <meta property="og:description" content="A conversational AI that reads your workout history and writes real programs — not templates.">
-  <meta property="og:image" content="https://syntax.fitness/images/screen-ai.png">
+  <meta property="og:title" content="Bring Your Own AI Agent — Syntax">
+  <meta property="og:description" content="Syntax has no built-in AI chat by design. Your Markdown vault, the syntax CLI, the syntax mcp server and iOS App Intents let Claude, ChatGPT, Codex or Cursor coach you — no lock-in, no wrapper subscription.">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Workout Coach — Syntax Fitness">
-  <meta name="twitter:description" content="A conversational AI that reads your workout history and writes real programs — not templates.">
-  <meta name="twitter:image" content="https://syntax.fitness/images/screen-ai.png">
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="apple-touch-icon" href="images/favicon.png">
+  <meta name="twitter:title" content="Bring Your Own AI Agent — Syntax">
+  <meta name="twitter:description" content="Syntax has no built-in AI chat by design. Your Markdown vault, the syntax CLI, the syntax mcp server and iOS App Intents let Claude, ChatGPT, Codex or Cursor coach you — no lock-in, no wrapper subscription.">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
+
+  <link rel="icon" type="image/svg+xml" href="images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1">
-  <script src="site.js" defer></script>
-  <style>
-    /* --- main --- */
-    .main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    /* --- page header --- */
-    .page-header {
-      padding: 64px 0 0;
-    }
-    .page-header h1 {
-      font-family: var(--serif);
-      font-size: clamp(32px, 4.5vw, 48px);
-      font-weight: 400;
-      line-height: 1.15;
-      color: var(--ink-1);
-      letter-spacing: -0.02em;
-    }
-
-    /* --- content sections --- */
-    .section {
-      padding: 56px 0;
-    }
-    .section h2 {
-      font-family: var(--serif);
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink-1);
-      letter-spacing: -0.01em;
-      margin-bottom: 16px;
-    }
-    .section p {
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--ink-2);
-      max-width: 640px;
-    }
-    .section p + p {
-      margin-top: 12px;
-    }
-
-    /* --- flow list --- */
-    .flow-list {
-      list-style: none;
-      margin: 20px 0 0;
-      max-width: 640px;
-    }
-    .flow-list li {
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--ink-2);
-      padding: 6px 0 6px 24px;
-      position: relative;
-    }
-    .flow-list li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 14px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    /* --- phone frame --- */
-    .phone-frame {
-      width: 200px;
-      background: #1a1a1a;
-      border-radius: 36px;
-      padding: 5px;
-      box-shadow:
-        0 20px 60px rgba(0,0,0,0.15),
-        0 4px 16px rgba(0,0,0,0.08);
-    }
-    .phone-frame img {
-      width: 100%;
-      border-radius: 32px;
-      display: block;
-    }
-
-    /* --- dual phones --- */
-    .phones-row {
-      display: flex;
-      justify-content: center;
-      gap: 32px;
-      margin-top: 32px;
-    }
-    .phone-col {
-      text-align: center;
-    }
-    .phone-caption {
-      font-size: 12px;
-      color: var(--ink-3);
-      margin-top: 12px;
-    }
-
-    /* --- points --- */
-    .points { margin-top: 24px; }
-    .point { margin-bottom: 12px; }
-    .point strong {
-      display: inline;
-      font-size: 14px;
-      color: var(--ink-1);
-      font-weight: 600;
-    }
-    .point span {
-      font-size: 14px;
-      color: var(--ink-3);
-      line-height: 1.6;
-    }
-    .point strong::after { content: ' — '; font-weight: 400; color: var(--ink-3); }
-
-    /* --- divider --- */
-    .sep {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 0;
-    }
-
-    /* --- closing --- */
-    .closing {
-      padding: 40px 0 56px;
-      text-align: center;
-    }
-    .closing-text {
-      font-family: var(--serif);
-      font-size: 20px;
-      color: var(--ink-2);
-      margin-bottom: 24px;
-      font-style: italic;
-    }
-    .closing-badges {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-    }
-    .closing-badges a {
-      display: inline-block;
-      border-radius: 8px;
-      overflow: hidden;
-      line-height: 0;
-    }
-
-    /* --- responsive --- */
-    @media (max-width: 700px) {
-      .page-header { padding-top: 40px; }
-      .phones-row {
-        gap: 16px;
-      }
-      .phone-frame {
-        width: 160px;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="site.js?v=3"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "How the AI Coach Works",
-    "url": "https://syntax.fitness/ai-coach.html",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Syntax Fitness",
-      "url": "https://syntax.fitness"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Bring Your Own AI Agent — Syntax",
+  "description": "Syntax has no built-in AI chat by design. Your Markdown vault, the syntax CLI, the syntax mcp server and iOS App Intents let Claude, ChatGPT, Codex or Cursor coach you — no lock-in, no wrapper subscription.",
+  "url": "https://syntax.fitness/ai-coach.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Syntax",
+        "item": "https://syntax.fitness/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Bring Your Own AI Agent",
+        "item": "https://syntax.fitness/ai-coach.html"
+      }
+    ]
   }
+}
   </script>
 </head>
-<body>
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">syntax</a>
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">features</button>
-        <div class="nav-dropdown">
-          <a href="ai-coach.html" class="active">ai coach</a>
-          <a href="plain-text-fitness.html">plain-text fitness</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">resources</button>
-        <div class="nav-dropdown">
-          <a href="faq.html">faq</a>
-          <a href="compare.html">compare</a>
-          <a href="support.html">support</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">legal</button>
-        <div class="nav-dropdown">
-          <a href="privacy.html">privacy</a>
-          <a href="terms.html">terms</a>
-        </div>
+<body class="page-ai-coach">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="34" height="34" alt="" decoding="async"><span>syntax</span></a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme"></button>
+        <a class="lang-switch" href="zh/ai-coach.html" hreflang="zh" lang="zh-CN" aria-label="切换到中文">中文</a>
+        <a class="nav-cta" href="index.html#download">Download</a>
       </div>
     </div>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
-      <div class="nav-lang"><span>EN</span> / <a href="zh/ai-coach.html">中文</a></div>
-      <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" class="nav-cta" target="_blank" rel="noopener">download</a>
-    </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  </header>
 
-  <main class="main">
-
-    <!-- page header -->
-    <section class="page-header">
-      <h1>how the ai coach works</h1>
+  <main id="main">
+    <section class="page-head drafting">
+      <div class="wrap">
+        <div class="eyebrow">For Developers · Bring your own AI agent</div>
+        <h1 class="display">Your coach is the AI <span class="soft">you already trust.</span></h1>
+        <p class="lede">Syntax has no built-in AI chat, on purpose. Your vault is an open, two-way interface: you log in the gym, and Claude, ChatGPT, Codex, Cursor or any MCP client reads your history and writes your next session. No vendor lock-in. No wrapper subscription.</p>
+        <div class="agents-row" style="margin-top:28px"><span class="chip">Claude Desktop</span><span class="chip">ChatGPT</span><span class="chip">Codex</span><span class="chip">Cursor</span><span class="chip">Siri &amp; Shortcuts</span><span class="chip">any MCP client</span></div>
+      </div>
     </section>
 
-    <hr class="sep" style="margin-top:40px;">
-
-    <!-- not a template engine -->
     <section class="section">
-      <h2>not a template engine</h2>
-      <p>Syntax's AI coach is a conversational AI that reads your actual training history — every set, every exercise, every session. It understands your available equipment, your recent volume, and your goals. When it writes a program, it writes one that is genuinely yours.</p>
-    </section>
-
-    <hr class="sep">
-
-    <!-- how it works -->
-    <section class="section">
-      <h2>how it works</h2>
-      <ul class="flow-list">
-        <li>You tell it what you need in natural language — "give me a leg day for 30 minutes" or "upper body push, I only have dumbbells today"</li>
-        <li>It reads your workout history and knows your equipment</li>
-        <li>It writes a structured program in markdown — warmup sets, working sets, RPE targets, rest guidance</li>
-        <li>You tap to start training immediately</li>
-      </ul>
-
-      <div class="phones-row">
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="images/screen-ai-ask.png" alt="Asking the AI coach for a workout">
+      <div class="wrap">
+        <div class="index-tag"><span>01 — Why no chat window</span><span>Design decision</span></div>
+        <div class="split" style="align-items:start">
+          <div>
+            <h2 class="title">An app can't keep up<br><span class="soft">with the models.</span></h2>
+            <p class="lede">Most fitness apps put a chat box behind a monthly subscription. That ties your coaching to one vendor's model, one app's memory and one recurring fee — while far better agents ship every few weeks outside the app.</p>
           </div>
-          <div class="phone-caption">ask in natural language</div>
-        </div>
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="images/screen-ai.png" alt="AI coach response with structured workout plan">
-          </div>
-          <div class="phone-caption">get a structured program</div>
+          <ul class="checks">
+            <li><span><strong>No lock-in.</strong> Switch from one model to another tomorrow. Your history, routines and profile come with you because they are just files.</span></li>
+            <li><span><strong>No wrapper fee.</strong> Use the AI plan you already pay for — or a local model. Syntax stays free.</span></li>
+            <li><span><strong>Real numbers, not guesses.</strong> The <code>syntax</code> CLI computes volume, PRs and history with the same Rust core the apps use, so a model never has to do arithmetic on your sets.</span></li>
+            <li><span><strong>The app stays fast.</strong> No chat, no spinner, no network call between you and your next set.</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <hr class="sep">
-
-    <!-- personas -->
     <section class="section">
-      <h2>six coaching personas</h2>
-      <p>Pick the voice that keeps you training. Switch anytime.</p>
-      <div class="points" style="margin-top:24px;">
-        <div class="point"><strong>default</strong> <span>balanced, data-grounded coach</span></div>
-        <div class="point"><strong>drill sergeant</strong> <span>tough love, no excuses</span></div>
-        <div class="point"><strong>zen master</strong> <span>calm, mindful, recovery-focused</span></div>
-        <div class="point"><strong>data nerd</strong> <span>stats-obsessed, analytical</span></div>
-        <div class="point"><strong>hype beast</strong> <span>high energy, motivational</span></div>
-        <div class="point"><strong>scientist</strong> <span>evidence-based, cites research</span></div>
-      </div>
-      <p style="margin-top:16px;">Or edit <code style="font-size:14px; background:var(--surface-1); padding:2px 6px; border-radius:3px;">coach.md</code> directly for a fully custom persona — rewrite the system prompt, change the coaching philosophy, make it entirely yours.</p>
-
-      <div class="phones-row">
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="images/screen-ai-persona.png" alt="Coach persona selector with six options">
-          </div>
-          <div class="phone-caption">pick a persona</div>
+      <div class="wrap">
+        <div class="index-tag"><span>02 — One core, four shells</span><span>Architecture</span></div>
+        <div class="section-head">
+          <h2 class="title">One core.<br><span class="soft">Four ways in.</span></h2>
+          <p class="lede">Every integration goes through <code>syntax-workout-sdk</code>, the open-source Rust library that parses, edits and validates the Markdown. The apps, the CLI and the MCP server share it, so nothing an agent does can quietly break your files.</p>
         </div>
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="images/screen-ai-coach-md.png" alt="Editable coach.md system prompt">
-          </div>
-          <div class="phone-caption">or edit coach.md directly</div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="sep">
-
-    <!-- memory -->
-    <section class="section">
-      <h2>coach memory</h2>
-      <p>The AI coach remembers you across conversations. Your profile, training preferences, injuries, goals, and patterns are stored in a <code style="font-size:14px; background:var(--surface-1); padding:2px 6px; border-radius:3px;">memory.md</code> file on your phone — plain text, fully editable.</p>
-      <p>The coach learns your context over time so you don't have to repeat yourself. And because it's a markdown file, you can read, edit, or delete anything it remembers.</p>
-
-      <div class="phones-row">
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="images/screen-ai-memory.png" alt="AI memory file showing user profile, preferences, and goals">
-          </div>
-          <div class="phone-caption">memory.md — fully editable</div>
+        <div class="spec-grid two">
+          <article class="spec">
+            <div class="no"><span>SHELL 01</span><span>FILES</span></div>
+            <h3>Plain-text vault</h3>
+            <p><code>workouts/*.workout.md</code> for every session, <code>programs/*.md</code> for routines, <code>next.md</code> for the next session and <code>coach.md</code> for your athlete profile. Any agent that can read a folder can coach you.</p>
+          </article>
+          <article class="spec">
+            <div class="no"><span>SHELL 02</span><span>CLI</span></div>
+            <h3><code>syntax</code> CLI</h3>
+            <p>A single Rust binary with JSON output: <code>summary</code>, <code>history</code>, <code>pr</code>, <code>exercises</code>, <code>routine</code>, <code>next</code>, <code>coach</code> and <code>validate</code>. Ideal for coding agents like Codex, Claude Code and Cursor.</p>
+          </article>
+          <article class="spec">
+            <div class="no"><span>SHELL 03</span><span>MCP</span></div>
+            <h3><code>syntax mcp</code></h3>
+            <p>The same binary runs a stdio MCP server (JSON-RPC 2.0). Desktop apps such as Claude Desktop, and any MCP client, get typed tools for summaries, history, PRs, routines and <code>next.md</code>.</p>
+          </article>
+          <article class="spec">
+            <div class="no"><span>SHELL 04</span><span>iOS</span></div>
+            <h3>App Intents</h3>
+            <p>On iPhone and iPad, Syntax exposes App Intents for Siri and Shortcuts: look up recent workouts and PRs, or set <code>next.md</code>. They run on-device.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <hr class="sep">
+    <section class="section drafting">
+      <div class="wrap">
+        <div class="index-tag"><span>03 — The loop</span><span>Log → read → program → train</span></div>
+        <div class="section-head">
+          <h2 class="title">You lift.<br><span class="soft">Your agent programs.</span></h2>
+        </div>
+        <div class="cards four">
+          <div class="card"><span class="no">01 · APP</span><h3>Log</h3><p>Finish a session. Syntax writes <code>workouts/&lt;timestamp&gt;.workout.md</code> atomically.</p></div>
+          <div class="card"><span class="no">02 · AGENT</span><h3>Read</h3><p>Your agent calls <code>syntax summary</code>, <code>history</code> and <code>pr</code>, and reads your goals in <code>coach.md</code>.</p></div>
+          <div class="card"><span class="no">03 · AGENT</span><h3>Program</h3><p>It writes tomorrow's session with <code>syntax next set</code>, or a whole routine into <code>programs/</code>.</p></div>
+          <div class="card"><span class="no">04 · APP</span><h3>Train</h3><p><code>Up Next</code> appears on the Train tab. One tap to start; on Finish it's archived and <code>next.md</code> is cleared.</p></div>
+        </div>
+        <div class="agent-grid" style="margin-top:28px">
+          <div class="code">
+            <div class="code-bar"><span>next.md</span><i></i></div>
+<pre><span class="h"># Legs Day</span>
 
-    <!-- privacy -->
-    <section class="section">
-      <h2>your data stays private</h2>
-      <p>AI coaching does not mean cloud storage. When you send a message, it is routed through a secure proxy to the AI provider. Nothing is stored on our servers. Your workout data never leaves your device — the AI sees only what you send in that conversation.</p>
-      <p>Read the full details in our <a href="privacy.html">privacy policy</a>.</p>
-    </section>
+<span class="k">note:</span> Top set, then back-off volume
+<span class="k">scheduled:</span> 2026-12-04
 
-    <hr class="sep">
+<span class="h">## Exercises</span>
+- Squat | 5x5 @ 100kg
+- Leg Press | 3x10
+- Leg Extension | 3x12
+- Romanian Deadlift | 3x8</pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>coach.md</span><i></i></div>
+<pre><span class="h"># Coach</span>
 
-    <!-- pricing -->
-    <section class="section">
-      <h2>pricing</h2>
-      <p>The AI coach is part of Syntax Pro — $3.99/mo or $29.99/yr. The free tier includes unlimited workout logging with no ads. Pro unlocks AI coaching, personas, and more.</p>
-    </section>
+<span class="h">## Goals</span>
+- Squat 140kg × 3 by June
+- Four sessions a week, under 60 min
 
-    <hr class="sep">
+<span class="h">## Injuries</span>
+- Left shoulder: no behind-the-neck pressing
 
-    <!-- download CTA -->
-    <section class="closing">
-      <p class="closing-text">a coach that actually knows your training.</p>
-      <div class="closing-badges">
-        <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" target="_blank" rel="noopener">
-          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" style="height:44px;">
-        </a>
-        <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" style="height:64px;margin:-10px -12px;">
-        </a>
+<span class="h">## Equipment</span>
+- Commercial gym, dumbbells to 40kg</pre>
+          </div>
+        </div>
+        <p class="small" style="margin-top:16px"><code>coach.md</code> is free-form Markdown you own. Every agent you use reads the same profile, so you never re-explain your knee to a new model.</p>
       </div>
     </section>
 
+    <section class="section">
+      <div class="wrap">
+        <div class="index-tag"><span>04 — CLI</span><span>JSON in your terminal</span></div>
+        <div class="split" style="align-items:start">
+          <div>
+            <h2 class="title">The <code style="font-size:.8em">syntax</code> CLI.</h2>
+            <p class="lede">Point it at your vault with <code>--vault</code> or <code>SYNTAX_VAULT</code>. Add <code>--json</code> to any command for machine-readable output. Volumes and e1RM are in kilograms; warmup sets are excluded.</p>
+            <div class="table-scroll" style="margin-top:28px">
+              <table class="compare" style="min-width:0">
+                <thead><tr><th>Command</th><th>Returns</th></tr></thead>
+                <tbody>
+                  <tr><th><code>summary [--days N]</code></th><td>Workouts, working sets, volume, last date, next/coach status</td></tr>
+                  <tr><th><code>history [--exercise]</code></th><td>Recent sessions or one lift over time</td></tr>
+                  <tr><th><code>pr [--exercise]</code></th><td>Personal records and estimated 1RM</td></tr>
+                  <tr><th><code>exercises</code></th><td>Your exercise index; <code>add</code> / <code>rm</code> custom ones</td></tr>
+                  <tr><th><code>routine</code></th><td><code>list</code>, <code>show</code>, <code>set</code>, <code>rm</code> routines in <code>programs/</code></td></tr>
+                  <tr><th><code>next</code></th><td><code>show</code>, <code>set</code>, <code>clear</code> the Up Next session</td></tr>
+                  <tr><th><code>coach show</code></th><td>Your <code>coach.md</code> profile</td></tr>
+                  <tr><th><code>validate [--strict]</code></th><td>Checks every file against the vault contract</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>terminal</span><i></i></div>
+<pre><span class="p">$</span> export SYNTAX_VAULT=/path/to/Syntax
+<span class="p">$</span> syntax pr --exercise "Bench Press" --json
+<span class="d">…</span>
+
+<span class="p">$</span> syntax next set --title "Legs Day" \
+    --scheduled 2026-12-04 \
+    --exercise "Squat | 5x5 @ 100kg" \
+    --exercise "Leg Press | 3x10"
+
+<span class="p">$</span> syntax validate --strict
+<span class="g">137 file(s) checked, 0 error(s), 0 warning(s)</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="index-tag"><span>05 — MCP</span><span>Claude Desktop · Cursor · Codex</span></div>
+        <div class="section-head">
+          <h2 class="title"><code style="font-size:.8em">syntax mcp</code><br><span class="soft">in one config block.</span></h2>
+          <p class="lede">The server speaks MCP over stdio. Add it to your client, restart, and ask: <em>“Look at my last four weeks and write next.md for tomorrow's leg day.”</em></p>
+        </div>
+        <div class="agent-grid">
+          <div class="code">
+            <div class="code-bar"><span>claude_desktop_config.json · .cursor/mcp.json</span><i></i></div>
+<pre>{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"syntax"</span>: {
+      <span class="s">"command"</span>: <span class="k">"syntax"</span>,
+      <span class="s">"args"</span>: [<span class="k">"mcp"</span>],
+      <span class="s">"env"</span>: {
+        <span class="s">"SYNTAX_VAULT"</span>: <span class="k">"/path/to/Syntax"</span>
+      }
+    }
+  }
+}</pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>~/.codex/config.toml</span><i></i></div>
+<pre><span class="h">[mcp_servers.syntax]</span>
+<span class="k">command</span> = <span class="s">"syntax"</span>
+<span class="k">args</span> = [<span class="s">"mcp"</span>]
+<span class="k">env</span> = { <span class="k">SYNTAX_VAULT</span> = <span class="s">"/path/to/Syntax"</span> }</pre>
+<pre class="d" style="padding-top:0;white-space:pre-wrap">Tools: syntax_summary · syntax_history · syntax_pr · syntax_exercises · syntax_routine_list · syntax_routine_show · syntax_routine_set · syntax_validate · syntax_next_show · syntax_next_set · syntax_next_clear · syntax_coach_show</pre>
+          </div>
+        </div>
+        <p class="small" style="margin-top:16px">Use the absolute path to your vault — for example the <code>Syntax</code> folder in iCloud Drive, your Obsidian vault, or a folder synced from Android. The <code>syntax</code> binary is built from the open-source <code>syntax-workout-sdk</code> Rust workspace (<code>cargo build --release -p syntax-cli</code>).</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="index-tag"><span>06 — On your phone</span><span>iOS App Intents</span></div>
+        <div class="split">
+          <div>
+            <h2 class="title">Siri and Shortcuts,<br><span class="soft">on-device.</span></h2>
+            <p class="lede">Syntax registers native App Intents on iOS and iPadOS. Build a Shortcut that reads your recent workouts or PRs, or one that sets <code>next.md</code> — no server, no account, nothing leaves the device unless you send it somewhere.</p>
+            <p class="lede">On Android, your vault is a regular folder you choose through the Storage Access Framework, so desktop agents can reach it through Syncthing, Git or any sync tool you already use.</p>
+          </div>
+          <div class="duo">
+            <figure>
+              <div class="device sm"><img class="theme-shot" loading="lazy" src="images/train-light.png" data-light="images/train-light.png" data-dark="images/train-dark.png" width="720" height="1565" alt="Syntax Train tab where Up Next and routines appear"></div>
+              <figcaption>Train · Up Next &amp; routines</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing drafting" id="download">
+      <div class="wrap">
+        <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
+        <h2 class="title">Log here.<br><span class="soft">Think anywhere.</span></h2>
+        <p class="lede">Free on iPhone, iPad and Android. Read the full <a href="plain-text-fitness.html">vault contract</a>.</p>
+        <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">&copy; 2026 Syntax</footer>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="Footer"><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="ai-coach.html" aria-current="page">For Developers</a><a href="plain-text-fitness.html">Plain-Text Format</a></nav>
+    </div>
+  </footer>
 </body>
 </html>
