@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>连接你的 AI — Syntax</title>
-  <meta name="description" content="将 Claude、ChatGPT、Codex、Cursor 或 Siri 连接到你的 Syntax 训练记录。通过命令行、MCP 或官方说明文件即可开始使用。">
+  <meta name="description" content="让 Claude、Codex、Cursor 或 Siri 读懂你的 Syntax 训练记录，并帮你排好下一次课表。复制一行就能开始。">
   <link rel="canonical" href="https://syntax.fitness/zh/ai-coach.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/ai-coach.html">
@@ -14,14 +14,14 @@
   <meta property="og:site_name" content="Syntax">
   <meta property="og:url" content="https://syntax.fitness/zh/ai-coach.html">
   <meta property="og:title" content="连接你的 AI — Syntax">
-  <meta property="og:description" content="将 Claude、ChatGPT、Codex、Cursor 或 Siri 连接到你的 Syntax 训练记录。">
+  <meta property="og:description" content="让 Claude、Codex、Cursor 或 Siri 读懂你的 Syntax 训练记录，并帮你排好下一次课表。">
   <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="连接你的 AI — Syntax">
-  <meta name="twitter:description" content="将 Claude、ChatGPT、Codex、Cursor 或 Siri 连接到你的 Syntax 训练记录。">
+  <meta name="twitter:description" content="让 Claude、Codex、Cursor 或 Siri 读懂你的 Syntax 训练记录，并帮你排好下一次课表。">
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="../images/syntax-s-favicon.svg">
@@ -30,15 +30,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=3">
-  <script src="../site.js?v=3"></script>
+  <link rel="stylesheet" href="../style.css?v=4">
+  <script src="../site.js?v=4"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "连接你的 AI — Syntax",
     "url": "https://syntax.fitness/zh/ai-coach.html",
-    "description": "将 Claude、ChatGPT、Codex、Cursor 或 Siri 连接到你的 Syntax 训练记录。",
+    "description": "让 Claude、Codex、Cursor 或 Siri 读懂你的 Syntax 训练记录，并帮你排好下一次课表。",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Syntax",
@@ -63,47 +63,115 @@
   </header>
 
   <main id="main">
-    <!-- Hero: 5 秒直接开用 -->
-    <section class="ai-hero">
+    <!-- 1. 一句话主标 + 一行直接粘贴 -->
+    <section class="ai-one">
       <div class="wrap">
-        <div class="eyebrow">支持 Claude · Codex · Cursor · ChatGPT · Siri</div>
-        <h1 class="display">连接<span class="soft">你的 AI。</span></h1>
-        <p class="lede">用你平时顺手的 AI 一起复盘训练、看看有没有进入平台期，或帮你排好明天的课表。在下方选择你的工具，复制配置即可开始。</p>
+        <h1>让你的 AI 读懂你的训练。</h1>
+        <p class="lede">把下面这一行粘贴进 Claude、Codex 或 Cursor，你的助手会自己读懂说明并连上你的 Syntax 文件夹。</p>
 
-        <div class="connect-box" data-tab-group="setup">
-          <div class="tab-bar" role="tablist" aria-label="选择 AI 客户端">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="claude-code">Claude Code</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="codex">Codex</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="claude-desktop">Claude Desktop</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cursor">Cursor</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="siri">iPhone Siri</button>
+        <div class="paste-bar">
+          <code>Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.</code>
+          <button type="button" class="copy-btn" data-copy="Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.">复制</button>
+        </div>
+        <p class="paste-sub">全部在本地读取你自己的文件，不会经过 Syntax 服务器。<a href="#manual">手动配置与工具参考 ↓</a></p>
+      </div>
+    </section>
+
+    <!-- 2. 真实对话演示 -->
+    <section class="chat-section">
+      <div class="wrap" data-tab-group="chat-proof">
+        <div class="chat-tabs" role="tablist" aria-label="对话示例">
+          <button type="button" class="chat-tab is-active" role="tab" aria-selected="true" data-tab="plateau">卧推平台期</button>
+          <button type="button" class="chat-tab" role="tab" aria-selected="false" data-tab="recovery">低恢复排课</button>
+          <button type="button" class="chat-tab" role="tab" aria-selected="false" data-tab="hyrox">HYROX 备赛</button>
+          <button type="button" class="chat-tab" role="tab" aria-selected="false" data-tab="routine">新建课表</button>
+        </div>
+
+        <div class="chat-thread is-active" data-panel="plateau">
+          <div class="msg-user">帮我看看最近四周的卧推记录，有没有进入平台期？</div>
+          <div class="msg-status"><i></i><span>已读取 Syntax 训练记录 · 已核对 coach.md</span></div>
+          <div class="msg-ai">
+            <p>你最近三次推日都停在 <strong>80 kg × 5（RPE 9）</strong>，卧推已经进入平台期，单次推日总容量也停在 4,880 kg 左右。</p>
+            <p class="muted">因为你在档案里记过左肩偏敏感，建议避开宽距双杠臂屈伸，下周先减载 10%，或者换成 3 周停顿卧推。</p>
           </div>
+          <div class="chat-actions">
+            <button type="button" class="copy-btn light-btn" data-copy="帮我看看最近四周的卧推记录，有没有进入平台期？">复制提问</button>
+          </div>
+        </div>
 
-          <div class="tab-panel is-active" data-panel="claude-code">
-            <p class="panel-note">安装官方 Skill 并接入本地 MCP 服务；请将 <code>SYNTAX_VAULT</code> 改为你的 Syntax 文件夹路径（例如 iCloud 云盘中的位置）。</p>
-            <div class="snippet">
-              <button type="button" class="copy-btn" data-copy="@prev">复制</button>
+        <div class="chat-thread" data-panel="recovery">
+          <div class="msg-user">最近三天 HRV 偏低，昨晚只睡了五个小时，麻烦帮我排一下明天的推日。</div>
+          <div class="msg-status"><i></i><span>已读取近期记录 · 已更新手机上的 Up Next</span></div>
+          <div class="msg-ai">
+            <p>我把明天的 <strong>Push Day B</strong> 写进 <strong>Up Next</strong> 了：卧推下调 5% 到 <strong>3×5 @ 75 kg</strong>，上斜哑铃卧推 3×8–10，龙门架夹胸 3×12，辅助动作控制在 RPE 7 以内。</p>
+            <p class="muted">明天到健身房打开 Syntax，这份课表会直接置顶在 Train 页面。</p>
+          </div>
+          <div class="chat-actions">
+            <button type="button" class="copy-btn light-btn" data-copy="最近三天 HRV 偏低，昨晚只睡了五个小时，麻烦帮我排一下明天的推日。">复制提问</button>
+          </div>
+        </div>
+
+        <div class="chat-thread" data-panel="hyrox">
+          <div class="msg-user">对比一下我过去一个月推完雪橇后的 1 公里掉速情况，再给周六排一场 HYROX 串联课。</div>
+          <div class="msg-status"><i></i><span>已分析 12 次跑步与推雪橇记录 · 已更新 Up Next</span></div>
+          <div class="msg-ai">
+            <p>你正常 1 公里均速在 <strong>4:18/km</strong>，但推完雪橇后的 1 公里会掉到 <strong>4:49/km</strong>，这 31 秒的掉速是目前最值得练的短板。</p>
+            <p class="muted">我已经把周六的 <strong>HYROX Brick</strong> 放进了 Up Next：SkiErg 1000m（1:58/500m）、1 km @ 4:30、推雪橇 4×25m @ 152 kg、1 km @ 4:35、药球 5×20 @ 9 kg。</p>
+          </div>
+          <div class="chat-actions">
+            <button type="button" class="copy-btn light-btn" data-copy="对比一下我过去一个月推完雪橇后的 1 公里掉速情况，再给周六排一场 HYROX 串联课。">复制提问</button>
+          </div>
+        </div>
+
+        <div class="chat-thread" data-panel="routine">
+          <div class="msg-user">帮我建一套 Lower &amp; Sled 下肢课表，如果动作库里还没有 Sled Push 也顺手加上。</div>
+          <div class="msg-status"><i></i><span>已添加 Sled Push · 已保存 Lower &amp; Sled 课表</span></div>
+          <div class="msg-ai">
+            <p>我已经先查了动作库避免重名，补上了 <strong>Sled Push</strong>，并把 <strong>Lower &amp; Sled</strong>（深蹲、罗马尼亚硬拉、推雪橇、行进箭步蹲）存进了你的课表。</p>
+            <p class="muted">文件夹同步后，iPhone 和 Android 上都会直接看到。</p>
+          </div>
+          <div class="chat-actions">
+            <button type="button" class="copy-btn light-btn" data-copy="帮我建一套 Lower & Sled 下肢课表，如果动作库里还没有 Sled Push 也顺手加上。">复制提问</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 底部唯一折叠抽屉：手动配置、CLI 与 15 个 MCP 工具 -->
+    <section class="ref-section" id="manual">
+      <div class="wrap">
+        <details class="ref-drawer">
+          <summary>手动配置、CLI 命令与 15 个 MCP 工具</summary>
+          <div class="ref-body">
+            <p class="ref-subhead">按客户端手动配置</p>
+            <div class="connect-box" data-tab-group="manual-setup">
+              <div class="tab-bar" role="tablist" aria-label="手动客户端配置">
+                <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="m-cc">Claude Code</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-codex">Codex</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-cd">Claude Desktop</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-cursor">Cursor</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-siri">iPhone Siri</button>
+              </div>
+              <div class="tab-panel is-active" data-panel="m-cc">
+                <div class="snippet">
+                  <button type="button" class="copy-btn" data-copy="@prev">复制</button>
 <pre>mkdir -p ~/.claude/skills/syntax
 curl -fsSL https://syntax.fitness/skill/SKILL.md -o ~/.claude/skills/syntax/SKILL.md
 claude mcp add syntax -e SYNTAX_VAULT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Syntax" -- syntax mcp</pre>
-            </div>
-          </div>
-
-          <div class="tab-panel" data-panel="codex">
-            <p class="panel-note">将官方 Skill 放到 <code>~/.agents/skills/syntax/SKILL.md</code>，并在 <code>~/.codex/config.toml</code> 中添加以下配置。</p>
-            <div class="snippet">
-              <button type="button" class="copy-btn" data-copy="@prev">复制</button>
+                </div>
+              </div>
+              <div class="tab-panel" data-panel="m-codex">
+                <div class="snippet">
+                  <button type="button" class="copy-btn" data-copy="@prev">复制</button>
 <pre>[mcp_servers.syntax]
 command = "syntax"
 args = ["mcp"]
 env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
-            </div>
-          </div>
-
-          <div class="tab-panel" data-panel="claude-desktop">
-            <p class="panel-note">将下方配置添加到 <code>claude_desktop_config.json</code>（设置 → 开发者 → 编辑配置），重启 Claude 后即可生效。</p>
-            <div class="snippet">
-              <button type="button" class="copy-btn" data-copy="@prev">复制</button>
+                </div>
+              </div>
+              <div class="tab-panel" data-panel="m-cd">
+                <div class="snippet">
+                  <button type="button" class="copy-btn" data-copy="@prev">复制</button>
 <pre>{
   "mcpServers": {
     "syntax": {
@@ -113,13 +181,11 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
     }
   }
 }</pre>
-            </div>
-          </div>
-
-          <div class="tab-panel" data-panel="cursor">
-            <p class="panel-note">写入 <code>.cursor/mcp.json</code>（或全局 MCP 设置），便可在对话里查阅训练历史并安排课表。</p>
-            <div class="snippet">
-              <button type="button" class="copy-btn" data-copy="@prev">复制</button>
+                </div>
+              </div>
+              <div class="tab-panel" data-panel="m-cursor">
+                <div class="snippet">
+                  <button type="button" class="copy-btn" data-copy="@prev">复制</button>
 <pre>{
   "mcpServers": {
     "syntax": {
@@ -129,189 +195,36 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
     }
   }
 }</pre>
-            </div>
-          </div>
-
-          <div class="tab-panel" data-panel="siri">
-            <p class="panel-note">iPhone 与 iPad 无需额外配置。Syntax 内置了系统级 <strong>快捷指令与 Siri</strong> 动作，全部在设备本地运行。</p>
-            <div class="snippet">
-              <button type="button" class="copy-btn" data-copy="@prev">复制</button>
-<pre>1. 打开 Apple 快捷指令 → 点 + → 搜索 "Syntax"
-2. 选择「获取近期训练」「查询 PR」或「设置 Up Next」
-3. 用 Siri 语音触发，或串联任意 iOS AI 快捷指令</pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 交互式 Prompt 实验室：4 个真实场景（含 HYROX） -->
-    <section class="section tight">
-      <div class="wrap">
-        <div class="section-head" style="margin-bottom:32px">
-          <div class="eyebrow">提问示例</div>
-          <h2 class="title">几个可以<span class="soft">这样问的例子。</span></h2>
-        </div>
-
-        <div class="connect-box" data-tab-group="prompts">
-          <div class="tab-bar" role="tablist" aria-label="示例场景">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="review">复盘与平台期</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tomorrow">排明天课表</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hyrox">HYROX 备赛</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="routine">新建课表</button>
-          </div>
-
-          <div class="tab-panel is-active" data-panel="review">
-            <div class="studio-split">
-              <div class="prompt-bubble">
-                <div class="prompt-label"><span>提问示例</span><button type="button" class="copy-btn light-btn" data-copy="复盘我最近 4 周的卧推，看看有没有进入平台期。">复制提问</button></div>
-                <p class="prompt-text">“复盘我最近 4 周的卧推，看看有没有进入平台期。”</p>
-                <ul class="outcome-list">
-                  <li>找出连续 3 次停留在 80 kg × 5 @RPE9 的停滞迹象。</li>
-                  <li>先读取 <code>coach.md</code> 中的伤病记录，避开容易刺激肩膀的动作。</li>
-                  <li>给出减载 10%，或改为 3 周停顿卧推的调整建议。</li>
-                </ul>
+                </div>
               </div>
-              <div class="snippet">
-                <button type="button" class="copy-btn" data-copy="@prev">复制</button>
-<pre>syntax summary --days 28 --json
-syntax pr --exercise "Bench Press" --json
-syntax history --exercise "Bench Press" --limit 8 --json
-syntax coach show --json</pre>
+              <div class="tab-panel" data-panel="m-siri">
+                <p class="panel-note" style="margin-bottom:0">在 iPhone 或 iPad 上打开 Apple 快捷指令，点 <strong>+</strong> 搜索 <strong>Syntax</strong>，即可本地查询近期训练、PR 或设置 Up Next。</p>
               </div>
             </div>
-          </div>
 
-          <div class="tab-panel" data-panel="tomorrow">
-            <div class="studio-split">
-              <div class="prompt-bubble">
-                <div class="prompt-label"><span>提问示例</span><button type="button" class="copy-btn light-btn" data-copy="最近 3 天 HRV 偏低、昨晚只睡了 5 小时，帮我排明天的推日。">复制提问</button></div>
-                <p class="prompt-text">“最近 3 天 HRV 偏低、昨晚只睡了 5 小时，帮我排明天的推日。”</p>
-                <ul class="outcome-list">
-                  <li>读取上次卧推重量，并自动下调 5%。</li>
-                  <li>将明天的安排写入 <code>next.md</code>，并附上一行简短的减载说明。</li>
-                  <li>手机 <strong>Train 首页</strong>随即显示 <strong>Up Next</strong> 卡片，点开即可开始训练。</li>
-                </ul>
-              </div>
-              <div class="snippet">
-                <button type="button" class="copy-btn" data-copy="@prev">复制</button>
-<pre>syntax next set \
-  --title "Push Day B" \
-  --note "恢复偏低 3 天：卧推降 5%，辅助项 RPE <= 7" \
-  --scheduled 2026-12-04 \
-  --exercise "Bench Press | 3x5 @ 75kg" \
-  --exercise "Incline Dumbbell Press | 3x8-10" \
-  --exercise "Cable Fly | 3x12" --json
-syntax validate --json</pre>
-              </div>
-            </div>
-          </div>
-
-          <div class="tab-panel" data-panel="hyrox">
-            <div class="studio-split">
-              <div class="prompt-bubble">
-                <div class="prompt-label"><span>提问示例</span><button type="button" class="copy-btn light-btn" data-copy="对比我过去一个月推完雪橇后的 1 公里掉速情况，给周六排一场 HYROX 串联课。">复制提问</button></div>
-                <p class="prompt-text">“对比我过去一个月推完雪橇后的 1 公里掉速情况，给周六排一场 HYROX 串联课。”</p>
-                <ul class="outcome-list">
-                  <li>对比平时 1 公里（4:18/km）与推雪橇后疲劳跑（4:49/km）的配速变化。</li>
-                  <li>结合 SkiErg、推雪橇、1 公里跑与药球，排出一场周六串联课。</li>
-                  <li>同步到手机 <strong>Train → Up Next</strong>，每站的配速与负重都清楚列出。</li>
-                </ul>
-              </div>
-              <div class="snippet">
-                <button type="button" class="copy-btn" data-copy="@prev">复制</button>
-<pre>syntax history --exercise "Run" --limit 12 --json
-syntax history --exercise "Sled Push" --limit 8 --json
-syntax next set \
-  --title "HYROX Brick" \
-  --note "推雪橇后 1km 压在 4:35/km 内" \
-  --scheduled 2026-12-06 \
-  --exercise "SkiErg | 1000m @ 1:58/500m" \
-  --exercise "Run | 1km @ 4:30/km" \
-  --exercise "Sled Push | 4x25m @ 152kg" \
-  --exercise "Run | 1km @ 4:35/km" \
-  --exercise "Wall Balls | 5x20 @ 9kg" --json</pre>
-              </div>
-            </div>
-          </div>
-
-          <div class="tab-panel" data-panel="routine">
-            <div class="studio-split">
-              <div class="prompt-bubble">
-                <div class="prompt-label"><span>提问示例</span><button type="button" class="copy-btn light-btn" data-copy="建一套下肢 + 推雪橇课表，库里如果没有 Sled Push 就帮我加上。">复制提问</button></div>
-                <p class="prompt-text">“建一套下肢 + 推雪橇课表，库里如果没有 Sled Push 就帮我加上。”</p>
-                <ul class="outcome-list">
-                  <li>先检查动作库以免重复命名，再规范添加 <code>Sled Push</code>。</li>
-                  <li>生成 <code>Lower &amp; Sled</code> 课表文件，并自动校验格式。</li>
-                  <li>iOS 与 Android 课表列表会同步显示，随时可以开练。</li>
-                </ul>
-              </div>
-              <div class="snippet">
-                <button type="button" class="copy-btn" data-copy="@prev">复制</button>
-<pre>syntax exercises add --name "Sled Push" --type compound \
-  --primary quads,glutes --equipment sled --json
-syntax routine set --title "Lower &amp; Sled" \
-  --exercise "Squat" --exercise "Romanian Deadlift" \
-  --exercise "Sled Push" --exercise "Walking Lunge" --json
-syntax validate --json</pre>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 精简官方 Skill 卡 -->
-    <section class="section tight">
-      <div class="wrap">
-        <div class="skill-card">
-          <div>
-            <div class="eyebrow">可选的说明文件</div>
-            <h2>一份给 AI 的简短约定</h2>
-            <p>如果装上这份 <code>SKILL.md</code>，你的助手在读写训练库时会遵循三条基本约定：</p>
-            <ul class="skill-rules">
-              <li><strong>以真实数据为准：</strong>训练量、估算 1RM 与个人纪录一律交由 Syntax 核心计算，不靠估算或心算。</li>
-              <li><strong>保持动作名一致：</strong>排课前先核对动作库里的名称，避免同一动作出现多种写法。</li>
-              <li><strong>默认保守安全：</strong>不擅自改动过往记录，留意 <code>coach.md</code> 里的伤病限制，并在写入后自动校验格式。</li>
-            </ul>
-            <p class="small" style="margin-top:16px"><a href="../skill/SKILL.md">查看或下载原始 SKILL.md →</a></p>
-          </div>
-          <div class="snippet">
-            <button type="button" class="copy-btn" data-copy="@prev">复制</button>
-<pre>mkdir -p ~/.agents/skills/syntax
-curl -fsSL https://syntax.fitness/skill/SKILL.md \
-  -o ~/.agents/skills/syntax/SKILL.md</pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 折叠式完整参考 -->
-    <section class="section tight">
-      <div class="wrap">
-        <details class="ref-drawer">
-          <summary>查看完整 CLI 命令与 15 个 MCP 工具</summary>
-          <div class="ref-body">
-            <p class="small" style="margin-bottom:16px">所有命令都支持 <code>--vault /path/to/Syntax</code>（或 <code>SYNTAX_VAULT</code>）与 <code>--json</code>。二进制文件可从 <code>syntax-workout-sdk</code> 构建（<code>cargo build --release -p syntax-cli</code>）。</p>
+            <p class="ref-subhead">CLI 命令（均支持 <code>--vault</code> 与 <code>--json</code>）</p>
             <div class="table-scroll">
               <table class="compare" style="min-width:0">
                 <thead><tr><th>命令</th><th>用途</th></tr></thead>
                 <tbody>
                   <tr><th><code>summary [--days N]</code></th><td>近期训练次数、正式组、训练量与 next/coach 状态</td></tr>
-                  <tr><th><code>history [--exercise] [--limit N]</code></th><td>近期训练或单个动作的进步曲线</td></tr>
+                  <tr><th><code>history [--exercise] [--limit N]</code></th><td>近期训练或单个动作的变化趋势</td></tr>
                   <tr><th><code>pr [--exercise]</code></th><td>个人纪录与估算 1RM</td></tr>
                   <tr><th><code>exercises [add | rm]</code></th><td>查看动作库或增删自定义动作</td></tr>
                   <tr><th><code>routine [list | show | set | rm]</code></th><td>管理 <code>programs/</code> 中的课表</td></tr>
                   <tr><th><code>next [show | set | clear]</code></th><td>读取或写入 <code>next.md</code>（首页 Up Next）</td></tr>
                   <tr><th><code>coach show</code></th><td>读取 <code>coach.md</code> 训练档案</td></tr>
-                  <tr><th><code>validate [--strict]</code></th><td>校验整个训练库格式</td></tr>
+                  <tr><th><code>validate [--strict]</code></th><td>校验训练库文件格式</td></tr>
                 </tbody>
               </table>
             </div>
+
+            <p class="ref-subhead">15 个 MCP 工具</p>
             <div class="tool-chips" aria-label="15 个 MCP 工具">
               <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_coach_show</code>
             </div>
-            <p class="small" style="margin-top:18px">想了解完整文件格式？查看<a href="plain-text-fitness.html">纯文本格式说明 →</a></p>
+
+            <p class="small" style="margin-top:20px">CLI 可从 <code>syntax-workout-sdk</code> 构建（<code>cargo build --release -p syntax-cli</code>）。<a href="../skill/SKILL.md">查看 SKILL.md 原文</a> · <a href="plain-text-fitness.html">纯文本格式说明</a></p>
           </div>
         </details>
       </div>
