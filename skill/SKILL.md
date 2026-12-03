@@ -53,6 +53,26 @@ syntax mcp
 3. **Use CLI/MCP for writes, and always validate.** Prefer `syntax next set`, `syntax routine set`, and `syntax exercises add` over hand-editing files. Run `syntax validate --json` after every write.
 4. **Respect `coach.md`.** Read `syntax coach show --json` before recommending loads, progressions, or exercise swaps so injury limits and equipment constraints are always honored.
 
+## Workout & `next.md` Quality Rules
+
+1. **Never invent numbered exercise names.** Do not generate `Run 1`, `Run 2`, etc. (which break history lookup and tracking-mode resolution). Always use canonical names from `syntax exercises --json` (e.g., `Running`, `Sled Push`) and put round or station labels in the target (e.g., `- Running | R1: 400m @ race pace`).
+2. **Use exact formats for all 5 tracking modes:**
+
+   | Mode | `next.md` Target | `.workout.md` set line |
+   | --- | --- | --- |
+   | Strength | `3×5 @ 80kg` | `- 80kg × 5` |
+   | Bodyweight | `3×10 BW` | `- BW × 10` |
+   | Timed | `3×60s` | `- 60s` or `- 1:30` |
+   | Cardio / Pace | `1×400m @ race pace` | `- 400m × 1:45` |
+   | Loaded Distance / Carry (HYROX / sled / carry) | `2×20m @ 100kg` | `- 20m × 0:30 @100kg` |
+
+   - Loaded distance sets must use `<distance> × <duration> @<weight>kg|lbs` (not `- 100kg × 20m`).
+   - Timed sets must use `Ns` or `m:ss` (never bare `Nm`, which parses as meters).
+3. **Strict unit discipline:**
+   - Use `m` for short distances (`20m`, `400m`, `500m`, `1000m`) and `km`/`mi` for long runs (`5km`, `10km`). Never write leading-dot decimals like `.4km` or `.02km`.
+   - Use `m:ss` (`2:30`, `0:30`) or `Ns` (`20s`, `60s`) for durations. Never write `2.30` (dot instead of colon) or bare unitless numbers like `20`.
+4. **Validation gate:** Always run `syntax validate --json` after writing `next.md` or `programs/*.md` and verify every exercise name resolves cleanly.
+
 ## Core Workflows
 
 ### 1. Post-Workout Review & Plateau Detection
@@ -75,4 +95,4 @@ syntax mcp
 ### 4. Hybrid / HYROX Split Review & Brick Programming
 1. Pull recent erg, sled, carry, wall-ball, and run sessions with `syntax history --exercise "<Station>" --json`.
 2. Compare compromised-run splits (e.g., 1 km runs immediately after Sled Push / Burpee Broad Jumps) against fresh 1 km pace, and track station pacing (SkiErg / Row / Wall Balls).
-3. Program targeted brick sessions into `next.md` using `syntax next set` with explicit distance, weight, or pace targets (e.g., `--exercise "Sled Push | 4x25m @ 152kg"` `--exercise "Run | 1km @ 4:30/km"`), then run `syntax validate --json`.
+3. Program targeted brick sessions into `next.md` using `syntax next set` with explicit distance, weight, or pace targets (e.g., `--exercise "Sled Push | 4×25m @ 152kg"` `--exercise "Running | R1: 1km @ 4:30/km"`), then run `syntax validate --json`.
