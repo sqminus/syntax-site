@@ -5,7 +5,7 @@ description: Review and program strength and hybrid (including HYROX) training i
 
 # Syntax Training Vault Skill
 
-Syntax stores workouts as plain Markdown in a local folder (a vault). The `syntax` CLI (and its built-in `syntax mcp` server) is the single source of truth for parsing, metrics, and validation.
+Syntax saves workouts as plain Markdown in a local folder (a “vault”). Always treat the `syntax` CLI (command-line tool) and its built-in `syntax mcp` server (Model Context Protocol) as the single source of truth for parsing, metrics, and validation.
 
 ## Tool-First Rule
 
@@ -51,11 +51,11 @@ syntax mcp
 1. **Never silently rewrite history.** Do not edit or delete files under `workouts/` without showing the exact diff and getting explicit confirmation.
 2. **Never let exercise names drift.** Always run `syntax exercises --json` before writing `next.md` or `programs/*.md`, and use canonical names (avoid inventing near-duplicates like `"DB Bench"` vs `"Dumbbell Bench Press"`).
 3. **Use CLI/MCP for writes, and always validate.** Prefer `syntax next set`, `syntax routine set`, and `syntax exercises add` over hand-editing files. Run `syntax validate --json` after every write.
-4. **Respect `coach.md`.** Read `syntax coach show --json` before recommending loads, progressions, or exercise swaps so injury limits and equipment constraints are always honored.
+4. **Respect `coach.md`.** Run `syntax coach show --json` before recommending loads, progressions, or exercise swaps so you always honor injury limits and equipment constraints.
 
 ## Workout & `next.md` Quality Rules
 
-1. **Never invent numbered exercise names.** Do not generate `Run 1`, `Run 2`, etc. (which break history lookup and tracking-mode resolution). Always use canonical names from `syntax exercises --json` (e.g., `Running`, `Sled Push`) and put round or station labels in the target (e.g., `- Running | R1: 400m @ race pace`).
+1. **Never invent numbered exercise names.** Do not generate `Run 1`, `Run 2`, etc.—they break history lookup and tracking-mode resolution. Use canonical names from `syntax exercises --json` (e.g., `Running`, `Sled Push`) and put round or station labels in the target (e.g., `- Running | R1: 400m @ race pace`).
 2. **Use exact formats for all 5 tracking modes:**
 
    | Mode | `next.md` Target | `.workout.md` set line |
@@ -78,12 +78,12 @@ syntax mcp
 ### 1. Post-Workout Review & Plateau Detection
 1. Run `syntax summary --days 28 --json` and `syntax pr --json`.
 2. For each key lift, run `syntax history --exercise "<Name>" --json`.
-3. Flag **stagnation** when top-set load × reps (or e1RM) has not progressed across 3 consecutive exposures, and **regression** when it drops 2 sessions in a row.
+3. Flag **stagnation** if top-set load × reps (or e1RM) has not progressed across 3 consecutive sessions, and **regression** if it drops 2 sessions in a row.
 4. Check `syntax coach show --json` for injuries before recommending a deload (−10%), rep-range shift, or variation swap.
 
 ### 2. Program the Next Session (`next.md`)
 1. Run `syntax coach show --json` and `syntax next show --json`.
-2. Factor in any readiness context the user provides (sleep, fatigue, HRV, recent hard runs, or a connected wearable skill).
+2. Factor in any readiness context the user shares (sleep, fatigue, HRV, recent hard runs, or a connected wearable skill).
 3. Check progression via `syntax history --exercise "<Name>" --json` and verify canonical names via `syntax exercises --json`.
 4. Write `next.md` via `syntax next set` with a concise one-line `--note` explaining every load or volume adjustment, then run `syntax validate --json`.
 
@@ -94,5 +94,5 @@ syntax mcp
 
 ### 4. Hybrid / HYROX Split Review & Brick Programming
 1. Pull recent erg, sled, carry, wall-ball, and run sessions with `syntax history --exercise "<Station>" --json`.
-2. Compare compromised-run splits (e.g., 1 km runs immediately after Sled Push / Burpee Broad Jumps) against fresh 1 km pace, and track station pacing (SkiErg / Row / Wall Balls).
+2. Compare compromised-run splits (e.g., 1 km right after Sled Push or Burpee Broad Jumps) against fresh 1 km pace, and track station pacing (SkiErg, Row, Wall Balls).
 3. Program targeted brick sessions into `next.md` using `syntax next set` with explicit distance, weight, or pace targets (e.g., `--exercise "Sled Push | 4×25m @ 152kg"` `--exercise "Running | R1: 1km @ 4:30/km"`), then run `syntax validate --json`.

@@ -88,7 +88,7 @@
       <div class="wrap">
         <div class="eyebrow">纯文本记录 · 文件格式</div>
         <h1 class="display">你的训练记录，<span class="soft">就是一个 Markdown 文件夹。</span></h1>
-        <p class="lede">没有私有数据库，没有特殊导出格式，也不依赖服务器。Syntax 把每次训练写成清晰易读的 <code>.workout.md</code> 文件，存放在你指定的文件夹里。今天能用任何文本编辑器打开，二十年后也一样。</p>
+        <p class="lede">Syntax 不用私有数据库，也不靠服务器。每次练完，它就在你的文件夹里写一份普通的 <code>.workout.md</code> 纯文本文件——今天能用任何记事本打开，二十年后也一样。</p>
       </div>
     </section>
 
@@ -108,15 +108,15 @@
         </aside>
         <div class="prose">
           <h2 id="why">为什么是纯文本</h2>
-          <p>软件会更迭，但纯文本格式可以留存很久。用 Markdown 保存的训练日志，你自己能直接阅读，<code>grep</code>、Obsidian、Git 可以读取，现在和将来的 AI 工具也都能直接理解，不需要额外授权，也不必为导出付费。</p>
+          <p>App 会过时，纯文本不会。Markdown（用简单符号排版的纯文本）让你、<code>grep</code>、Obsidian、Git 和任何 AI 都能直接读，不用导出，也不用交费。</p>
           <ul>
-            <li><strong>没有格式锁定：</strong>就算哪天不再使用 Syntax，你的全部历史依然完整地留在文件夹里。</li>
-            <li><strong>便于比对与备份：</strong>把训练库放进 Git，你自己或 AI 所做的每一次修改都一目了然。</li>
-            <li><strong>天然适合 AI 读取：</strong>大语言模型本来就熟悉 Markdown，不必申请 API 密钥，也无需等待专门集成。</li>
+            <li><strong>无锁定：</strong>哪天不用 Syntax，记录仍完整留在文件夹里。</li>
+            <li><strong>好备份：</strong>放进 Git，每次改动一目了然。</li>
+            <li><strong>AI 直读：</strong>大模型天生懂 Markdown，不必折腾 API 密钥。</li>
           </ul>
 
           <h2 id="contract">训练库结构</h2>
-          <p>Syntax 训练库是一个结构清晰、文档完备的普通文件夹。iOS 与 Android App、<code>syntax</code> 命令行工具以及 MCP 服务，都通过同一个 Rust 库来读写它。</p>
+          <p>「训练库」（vault）就是一个普通文件夹。iOS、Android、<code>syntax</code> 命令行工具（CLI）和 MCP 服务（本地 AI 协议）共用同一个 Rust 核心读写它。</p>
           <div class="code">
             <div class="code-bar"><span>Syntax/</span><i></i></div>
 <pre><span class="h">Syntax/</span>
@@ -131,20 +131,20 @@
           </div>
           <div class="table-scroll">
             <table class="compare" style="min-width:560px">
-              <thead><tr><th>文件</th><th>用途</th><th>通常由谁写入</th></tr></thead>
+              <thead><tr><th>文件</th><th>用途</th><th>写入方</th></tr></thead>
               <tbody>
-                <tr><th><code>workouts/*.workout.md</code></th><td>一次已完成的训练：日期、标题、元数据、动作、组与备注。</td><td>App，在你点击 Finish 时</td></tr>
-                <tr><th><code>programs/*.md</code></th><td>例程：标题加有序动作列表。</td><td>“存为例程”、你自己或 AI 工具</td></tr>
-                <tr><th><code>next.md</code></th><td>下一次计划训练，可附带目标重量与次数。</td><td>AI 工具、CLI 或 App Intent</td></tr>
-                <tr><th><code>coach.md</code></th><td>目标、伤病、器械与偏好，自由格式 Markdown。</td><td>你自己或 AI 工具</td></tr>
-                <tr><th><code>body.md</code></th><td>身高、体重等身体数据。</td><td>你自己或 AI 工具</td></tr>
+                <tr><th><code>workouts/*.workout.md</code></th><td>单次训练：日期、元数据、动作、组与备注。</td><td>App（点 Finish）</td></tr>
+                <tr><th><code>programs/*.md</code></th><td>例程：标题加动作清单。</td><td>「存为例程」、你或 AI</td></tr>
+                <tr><th><code>next.md</code></th><td>下次计划，可写目标重量和次数。</td><td>AI、CLI 或快捷指令</td></tr>
+                <tr><th><code>coach.md</code></th><td>目标、伤病、器械和偏好。</td><td>你或 AI</td></tr>
+                <tr><th><code>body.md</code></th><td>身高、体重等身体数据。</td><td>你或 AI</td></tr>
                 <tr><th><code>exercises.json</code></th><td>自定义动作、肌群、器械与别名。</td><td>App 或 <code>syntax exercises add</code></td></tr>
               </tbody>
             </table>
           </div>
 
           <h2 id="anatomy">训练文件格式</h2>
-          <p>每个训练文件以日期和标题组成的一级标题开头，接着是 <code>key: value</code> 元数据，每个动作对应一个二级标题，每一组对应一条列表项。</p>
+          <p>一级标题写日期和名称，接着 <code>key: value</code> 元数据，二级标题写动作，列表项写每一组。</p>
           <div class="code">
             <div class="code-bar"><span>workouts/2026-12-02_174012.workout.md</span><i></i></div>
 <pre><span class="h"># 2026-12-02 chest day</span>
@@ -172,15 +172,15 @@
 *syntax*</span></pre>
           </div>
           <ul>
-            <li><code>60kg × 10</code>：重量 × 次数，支持 kg 或 lbs。</li>
-            <li><code>*warmup*</code>：标记为热身组，不计入正式组、训练量与个人纪录。</li>
-            <li><code>@RPE8</code> 与 <code>"备注"</code>：记录每组的主观强度与说明。</li>
-            <li><code>BW × 12</code>、<code>60s</code>、<code>5km × 25:00</code>：分别表示自重、计时与距离组。</li>
-            <li><code>&gt; …</code>：用引用块写下整次训练的备注。</li>
+            <li><code>60kg × 10</code>：重量 × 次数（kg 或 lbs）。</li>
+            <li><code>*warmup*</code>：热身组，不计正式组、训练量和 PR。</li>
+            <li><code>@RPE8</code>、<code>"备注"</code>：主观强度和短备注。</li>
+            <li><code>BW × 12</code>、<code>60s</code>、<code>5km × 25:00</code>：自重、计时和距离组。</li>
+            <li><code>&gt; …</code>：整次训练备注。</li>
           </ul>
 
           <h2 id="routines">例程与 Up Next</h2>
-          <p>例程文件是最简洁的 Markdown。在“训练已保存”页面点击 <strong>Save as routine</strong>，Syntax 就会替你保存好。</p>
+          <p>例程就是动作清单。练完点 <strong>Save as routine</strong>，自动存进 <code>programs/</code>。</p>
           <div class="code">
             <div class="code-bar"><span>programs/chest-day.md</span><i></i></div>
 <pre><span class="h"># Chest Day</span>
@@ -191,28 +191,27 @@
 - Machine Fly
 - Tricep Pushdown</pre>
           </div>
-          <p><code>next.md</code> 的结构相同，另外支持可选的 <code>note:</code> 与 <code>scheduled:</code> 元数据，每行也可以附上目标，例如 <code>- Squat | 5x5 @ 100kg</code>。它会以 <strong>Up Next</strong> 卡片的形式出现在训练页；练完后会自动归档到 <code>workouts/</code> 并清空 <code>next.md</code>，这样你连接的 AI 总能知道你是否已经练完。</p>
+          <p><code>next.md</code> 格式相同，多支持 <code>note:</code>、<code>scheduled:</code> 和目标（如 <code>- Squat | 5x5 @ 100kg</code>）。它置顶显示在训练页 <strong>Up Next</strong>；练完自动归档进 <code>workouts/</code> 并清空，AI 一看就知道练完了。</p>
 
           <h2 id="safety">原子写入，崩溃安全</h2>
-          <p>Syntax 会先写入临时文件，再以原子方式替换目标文件，即使中途闪退或没电，也不会在磁盘上留下残缺的记录。进行中的训练会标上 <code>status: in-progress</code>，重新打开 App 时可回到原来的动作与组位；在正式结束前，历史列表会先跳过它。</p>
-          <p>已有的 Markdown 训练文件会按原样读取，Syntax 不会在后台擅自改写你的历史记录。</p>
+          <p>闪退或没电也不会写坏文件。Syntax 用「原子写入」：先写临时文件，再一次性替换原文件，绝不留半截文件。进行中的训练标 <code>status: in-progress</code>，重开可接着练，结束前历史先跳过；旧文件按原样读取，从不偷偷改写。</p>
 
           <h2 id="where">存放位置</h2>
+          <p>文件只存在你选的地方，Syntax 从不上传。怎么同步全由你定（iCloud 云盘、Obsidian Sync、Syncthing、Git 或纯本地）。</p>
           <ul>
-            <li><strong>iPhone 与 iPad：</strong>默认保存在 iCloud 云盘的 <code>Syntax/</code> 文件夹中，开箱即可使用；你也可以在设置里换成任意文件夹，包括现有的 Obsidian 库。</li>
-            <li><strong>Android：</strong>默认保存在本地 <code>SyntaxVault/</code>，也可以通过系统存储访问框架选择任意共享文件夹，配合 Obsidian、Syncthing 或 Git 使用。</li>
-            <li><strong>电脑：</strong>同步工具放在哪里，文件就在哪里。用 <code>--vault</code> 或 <code>SYNTAX_VAULT</code> 把 <code>syntax</code> CLI 指向该目录即可。</li>
+            <li><strong>iPhone / iPad：</strong>默认 iCloud 云盘 <code>Syntax/</code>，设置里可换任意目录（含 Obsidian 库）。</li>
+            <li><strong>Android：</strong>默认本地 <code>SyntaxVault/</code>，可用系统存储访问框架（SAF，文件夹授权选择器）选共享目录。</li>
+            <li><strong>电脑：</strong>同步放哪就在哪，用 <code>--vault</code> 或 <code>SYNTAX_VAULT</code> 指过去即可。</li>
           </ul>
-          <p>Syntax 不会将你的训练库上传到任何服务器。是否同步、用什么同步，完全由你决定，比如 iCloud 云盘、Obsidian Sync、Syncthing、Git，或者只留在本地。</p>
 
           <h2 id="sdk">Rust 解析器</h2>
-          <p><code>syntax-workout-sdk</code> 是这套格式的唯一实现，负责解析、编辑与校验 Markdown，并计算训练量、个人纪录与估算 1RM。它通过 UniFFI 编译进两端 App（iOS 使用 Swift，Android 使用 Kotlin），<code>syntax</code> CLI 与 <code>syntax mcp</code> 也都基于同一个库。</p>
+          <p>全平台共用同一个 Rust 库 <code>syntax-workout-sdk</code>：负责解析、编辑、校验 Markdown，算训练量、PR 和估算 1RM，通过 UniFFI 编进 iOS（Swift）和 Android（Kotlin），CLI 和 MCP 也跑在它上面。</p>
           <div class="code">
             <div class="code-bar"><span>终端</span><i></i></div>
 <pre><span class="p">$</span> syntax validate --strict --vault ~/Syntax
 <span class="g">137 file(s) checked, 0 error(s), 0 warning(s)</span></pre>
           </div>
-          <p>因为是纯文本，你随时可以手动修改文件。改完后运行一次 <code>syntax validate</code>，就能确认 App 会按你的预期正确读取。下一步可以看看<a href="ai-coach.html">连接你的 AI</a>。</p>
+          <p>手改文件后跑一次 <code>syntax validate</code>，即可确认 App 读取无误。下一步：<a href="ai-coach.html">连接你的 AI</a>。</p>
         </div>
       </div>
     </section>

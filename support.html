@@ -88,7 +88,7 @@
       <div class="wrap">
         <div class="eyebrow">Support</div>
         <h1 class="display">How can I <span class="soft">help?</span></h1>
-        <p class="lede">Syntax is built and maintained by one person. If you run into a bug or have a suggestion, please write. I read every message.</p>
+        <p class="lede">I build and maintain Syntax myself. If you hit a bug or have an idea, please write—I read every message.</p>
       </div>
     </section>
 
@@ -98,13 +98,13 @@
           <a class="card" href="https://github.com/yuanjiadesu/syntax-site/issues" target="_blank" rel="noopener">
             <span class="no">PUBLIC · GITHUB</span>
             <h3>Open a GitHub issue</h3>
-            <p>A good place for bug reports and feature ideas. If you can, include your device, OS version, and Syntax version (from Settings), along with steps to reproduce. Please do not share private data.</p>
+            <p>Best for bug reports and feature ideas. Please include your device, OS version, Syntax version (from Settings), and steps to reproduce—and leave out any private data.</p>
             <span class="go">github.com/yuanjiadesu/syntax-site/issues →</span>
           </a>
           <a class="card" href="mailto:support@syntax.fitness">
             <span class="no">PRIVATE · EMAIL</span>
             <h3>Send me an email</h3>
-            <p>For anything you would rather discuss privately, or if you simply want to say hello. I reply as soon as I can.</p>
+            <p>Use email for private questions, or just to say hello. I reply as soon as I can.</p>
             <span class="go">support@syntax.fitness →</span>
           </a>
         </div>
@@ -120,19 +120,19 @@
         <div class="faq">
           <details>
             <summary>My workouts aren't showing up on my other device.</summary>
-            <div class="answer"><p>Check that both devices use the same Apple ID and that iCloud Drive is on (Settings › your name › iCloud › iCloud Drive). Open the Files app and confirm the <code>Syntax</code> folder has finished downloading. If you changed the vault folder in Syntax Settings, pick the same folder on both devices.</p></div>
+            <div class="answer"><p>Check that both devices use the same Apple ID with iCloud Drive turned on (Settings › your name › iCloud › iCloud Drive). Then open the Files app to confirm the <code>Syntax</code> folder has finished downloading. If you picked a custom vault folder (your workout folder) in Syntax Settings, select that same folder on both devices.</p></div>
           </details>
           <details>
             <summary>The rest timer doesn't appear on the Lock Screen.</summary>
-            <div class="answer"><p>Make sure Live Activities are allowed: iOS Settings › Syntax › Live Activities. Low Power Mode can delay updates.</p></div>
+            <div class="answer"><p>Turn on Live Activities in iOS Settings › Syntax › Live Activities. Keep in mind that Low Power Mode can delay Lock Screen updates.</p></div>
           </details>
           <details>
             <summary>Workouts aren't appearing in Apple Health.</summary>
-            <div class="answer"><p>Turn on Apple Health in Syntax Settings, then check iOS Settings › Health › Data Access &amp; Devices › Syntax and allow Workouts. Only workouts finished after access is granted are written.</p></div>
+            <div class="answer"><p>Turn on Apple Health in Syntax Settings, then allow Workouts in iOS Settings › Health › Data Access &amp; Devices › Syntax. Syntax only writes workouts you finish after granting permission.</p></div>
           </details>
           <details>
             <summary>I want to use my Obsidian vault.</summary>
-            <div class="answer"><p>In Syntax Settings, choose Vault folder and pick a folder inside your Obsidian vault (it must be reachable from the Files app, for example in iCloud Drive).</p></div>
+            <div class="answer"><p>Open Syntax Settings, tap Vault folder, and pick a folder inside your Obsidian vault. Make sure the Files app can reach that folder (for example, in iCloud Drive).</p></div>
           </details>
         </div>
 
@@ -140,15 +140,15 @@
         <div class="faq">
           <details>
             <summary>How do I move my vault to a shared folder?</summary>
-            <div class="answer"><p>In Settings, choose the vault folder and select any folder through the system picker. Syntax keeps permission for that folder only. If you later move or delete the folder, pick it again.</p></div>
+            <div class="answer"><p>Open Settings, tap Vault folder, and pick any folder with Android’s system picker (Storage Access Framework). Syntax can only access that folder; if you move or delete it later, pick it again.</p></div>
           </details>
           <details>
             <summary>Workouts aren't appearing in Health Connect.</summary>
-            <div class="answer"><p>Open Health Connect › App permissions › Syntax and allow writing exercise data. Only workouts finished after access is granted are written.</p></div>
+            <div class="answer"><p>Allow writing exercise data in Health Connect › App permissions › Syntax. Syntax only writes workouts you finish after granting permission.</p></div>
           </details>
           <details>
             <summary>Syncing with Syncthing, Obsidian or Git.</summary>
-            <div class="answer"><p>Point Syntax at the synced folder. Avoid editing the same workout on two devices at once; Markdown is easy to merge, but your sync tool decides how conflicts are handled.</p></div>
+            <div class="answer"><p>Point Syntax at your synced folder and avoid editing the same workout on two devices at once. Plain text is easy to merge, though your sync tool decides how to handle conflicts.</p></div>
           </details>
         </div>
 
@@ -156,11 +156,11 @@
         <div class="faq">
           <details>
             <summary>An edited file looks wrong in the app.</summary>
-            <div class="answer"><p>Run <code>syntax validate</code> on your vault to see the exact line that doesn't match the format, or compare it with the examples in <a href="plain-text-fitness.html">plain-text fitness</a>.</p></div>
+            <div class="answer"><p>Run <code>syntax validate</code> on your vault to pinpoint the exact line that breaks the format, or compare your file with the examples in <a href="plain-text-fitness.html">Plain-Text Fitness</a>.</p></div>
           </details>
           <details>
             <summary>How do I connect an AI agent?</summary>
-            <div class="answer"><p>See <a href="ai-coach.html">Connect Your AI</a> for the CLI and <code>syntax mcp</code> setup. More answers are in the <a href="faq.html">FAQ</a>.</p></div>
+            <div class="answer"><p>Follow the one-line setup on <a href="ai-coach.html">Connect Your AI</a>, or use the <code>syntax</code> CLI (command-line tool) and <code>syntax mcp</code> server. You can also check the <a href="faq.html">FAQ</a>.</p></div>
           </details>
         </div>
       </div>

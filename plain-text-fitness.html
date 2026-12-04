@@ -88,7 +88,7 @@
       <div class="wrap">
         <div class="eyebrow">For Developers · Plain-text fitness</div>
         <h1 class="display">Your training, kept as <span class="soft">plain Markdown files.</span></h1>
-        <p class="lede">There is no database, no proprietary export, and no remote server. Syntax saves each workout as a readable <code>.workout.md</code> file in a folder you choose, so you can open it in any text editor today or twenty years from now.</p>
+        <p class="lede">Syntax saves each workout as a readable Markdown file (plain text with simple headings and lists) in a folder you choose. There is no database, no lock-in, and no remote server—you can open your history in any text editor today or twenty years from now.</p>
       </div>
     </section>
 
@@ -108,15 +108,15 @@
         </aside>
         <div class="prose">
           <h2 id="why">Why plain text</h2>
-          <p>Apps come and go, but simple file formats last. A workout log stored as Markdown can be read by you, by <code>grep</code>, by Obsidian, by Git, and by any AI assistant you choose, without asking anyone’s permission or paying to export your own notes.</p>
+          <p>Simple file formats outlast apps. Because Syntax saves your workouts as Markdown, you, <code>grep</code>, Obsidian, Git, and any AI assistant can read them directly—without asking permission or paying to export your own data.</p>
           <ul>
-            <li><strong>No lock-in.</strong> If you stop using Syntax tomorrow, your training history remains a neat folder of files on your device.</li>
-            <li><strong>Easy to version.</strong> You can keep your vault in Git and review every change made by you or an assistant.</li>
-            <li><strong>Readable by AI.</strong> Language models understand Markdown directly, with no API key or proprietary integration required.</li>
+            <li><strong>No lock-in.</strong> Stop using Syntax tomorrow and your entire history stays right there as a neat folder of files.</li>
+            <li><strong>Easy to version.</strong> Put your folder in Git to track every edit you or your AI assistant makes.</li>
+            <li><strong>Ready for AI.</strong> Language models read Markdown natively, with no API key or proprietary bridge.</li>
           </ul>
 
           <h2 id="contract">The vault layout</h2>
-          <p>A Syntax vault is an ordinary folder with a small, documented layout. The iOS and Android apps, the <code>syntax</code> CLI, and the MCP server all read and write it through the same shared Rust library.</p>
+          <p>A Syntax “vault” is just an ordinary folder with a small, documented layout. The iOS and Android apps, the <code>syntax</code> CLI (command-line tool), and the MCP server (Model Context Protocol, a local bridge for AI clients) all read and write it through one shared Rust library.</p>
           <div class="code">
             <div class="code-bar"><span>Syntax/</span><i></i></div>
 <pre><span class="h">Syntax/</span>
@@ -133,18 +133,18 @@
             <table class="compare" style="min-width:560px">
               <thead><tr><th>File</th><th>Purpose</th><th>Usually written by</th></tr></thead>
               <tbody>
-                <tr><th><code>workouts/*.workout.md</code></th><td>One finished session: date, title, metadata, exercises, sets, notes.</td><td>The app, when you tap Finish</td></tr>
-                <tr><th><code>programs/*.md</code></th><td>A routine: a title and an ordered exercise list.</td><td>Save as routine, you, or your agent</td></tr>
-                <tr><th><code>next.md</code></th><td>The single upcoming session, with optional targets.</td><td>Your agent, the CLI, or an App Intent</td></tr>
-                <tr><th><code>coach.md</code></th><td>Goals, injuries, equipment and preferences, in free-form Markdown.</td><td>You or your agent</td></tr>
-                <tr><th><code>body.md</code></th><td>Body metrics such as height and bodyweight.</td><td>You or your agent</td></tr>
-                <tr><th><code>exercises.json</code></th><td>Custom exercises, muscles, equipment and aliases.</td><td>The app or <code>syntax exercises add</code></td></tr>
+                <tr><th><code>workouts/*.workout.md</code></th><td>One finished session: date, title, metadata, exercises, sets, and notes.</td><td>The app, when you tap Finish</td></tr>
+                <tr><th><code>programs/*.md</code></th><td>A reusable routine: a title and an ordered exercise list.</td><td>Save as routine, you, or your AI</td></tr>
+                <tr><th><code>next.md</code></th><td>Your single upcoming session, with optional targets.</td><td>Your AI, the CLI, or an App Intent</td></tr>
+                <tr><th><code>coach.md</code></th><td>Your athlete profile—goals, injuries, equipment, and preferences.</td><td>You or your AI</td></tr>
+                <tr><th><code>body.md</code></th><td>Body metrics like height and bodyweight.</td><td>You or your AI</td></tr>
+                <tr><th><code>exercises.json</code></th><td>Custom exercises, muscles, equipment, and aliases.</td><td>The app or <code>syntax exercises add</code></td></tr>
               </tbody>
             </table>
           </div>
 
           <h2 id="anatomy">Anatomy of a workout</h2>
-          <p>Each file starts with an H1 of the date and title, followed by <code>key: value</code> metadata, one H2 per exercise and one list item per set.</p>
+          <p>Each workout file starts with a top-level heading for the date and title, followed by <code>key: value</code> metadata, one subheading per exercise, and one bullet per set.</p>
           <div class="code">
             <div class="code-bar"><span>workouts/2026-12-02_174012.workout.md</span><i></i></div>
 <pre><span class="h"># 2026-12-02 chest day</span>
@@ -173,9 +173,9 @@
           </div>
           <ul>
             <li><code>60kg × 10</code> — weight × reps, in kg or lbs.</li>
-            <li><code>*warmup*</code> — marks a warmup set; excluded from working sets, volume and PRs.</li>
-            <li><code>@RPE8</code> and <code>"note"</code> — per-set effort and comments.</li>
-            <li><code>BW × 12</code>, <code>60s</code>, <code>5km × 25:00</code> — bodyweight, timed and distance sets.</li>
+            <li><code>*warmup*</code> — marks a warmup set so Syntax excludes it from working sets, volume, and PRs.</li>
+            <li><code>@RPE8</code> and <code>"note"</code> — per-set effort and notes.</li>
+            <li><code>BW × 12</code>, <code>60s</code>, <code>5km × 25:00</code> — bodyweight, timed, and distance sets.</li>
             <li><code>&gt; …</code> — session notes as a blockquote.</li>
           </ul>
 
@@ -191,28 +191,28 @@
 - Machine Fly
 - Tricep Pushdown</pre>
           </div>
-          <p><code>next.md</code> follows the same structure, with optional <code>note:</code> and <code>scheduled:</code> fields, and each line can include a target such as <code>- Squat | 5x5 @ 100kg</code>. It appears as the <strong>Up Next</strong> card on the Train tab. Once you finish that session, Syntax archives it to <code>workouts/</code> and clears <code>next.md</code>, so your assistant always knows whether it was completed.</p>
+          <p><code>next.md</code> uses the same format, plus optional <code>note:</code> and <code>scheduled:</code> fields and per-exercise targets like <code>- Squat | 5x5 @ 100kg</code>. Syntax shows it as the <strong>Up Next</strong> card on the Train tab. When you finish that session, Syntax archives it to <code>workouts/</code> and clears <code>next.md</code>, so your AI assistant always knows you completed it.</p>
 
           <h2 id="safety">Atomic writes and crash safety</h2>
-          <p>Syntax writes to a temporary file first and then atomically replaces the target, so a crash or a dead battery will not leave a half-written workout on disk. An active session is marked with <code>status: in-progress</code> and restored set by set when you reopen the app; your history skips it until you finish.</p>
-          <p>Existing workout files are read as you left them. Syntax never silently rewrites your training history.</p>
+          <p>Syntax protects your workouts from crashes and dead batteries with atomic writes—it writes to a temporary file first, then swaps it into place in one step, so you never get a half-written file. While you train, Syntax tags the active file with <code>status: in-progress</code> and restores every set if the app closes; your history hides it until you tap Finish.</p>
+          <p>Syntax reads existing workout files as you left them and never silently rewrites your history.</p>
 
           <h2 id="where">Where it lives</h2>
+          <p>Syntax never uploads your vault anywhere—you pick where the folder lives and how (or whether) to sync it.</p>
           <ul>
-            <li><strong>iPhone &amp; iPad:</strong> a <code>Syntax/</code> folder in iCloud Drive by default, with no setup needed. You can also choose any folder in Settings, including an existing Obsidian vault.</li>
-            <li><strong>Android:</strong> a local <code>SyntaxVault/</code> folder by default, or any shared folder through the Storage Access Framework. It pairs easily with Obsidian, Syncthing, or Git.</li>
-            <li><strong>Desktop:</strong> wherever your sync tool keeps the folder. Point the <code>syntax</code> CLI at it with <code>--vault</code> or <code>SYNTAX_VAULT</code>.</li>
+            <li><strong>iPhone &amp; iPad:</strong> Defaults to a <code>Syntax/</code> folder in iCloud Drive with no setup. Pick any other folder in Settings, including an Obsidian vault.</li>
+            <li><strong>Android:</strong> Defaults to a local <code>SyntaxVault/</code> folder, or any shared folder you pick through Android’s Storage Access Framework (the system folder picker). Pairs cleanly with Obsidian, Syncthing, or Git.</li>
+            <li><strong>Desktop:</strong> Lives wherever your sync tool puts it. Point the <code>syntax</code> CLI at it with <code>--vault</code> or <code>SYNTAX_VAULT</code>.</li>
           </ul>
-          <p>Syntax never uploads your vault anywhere. You can sync it with iCloud Drive, Obsidian Sync, Syncthing, Git, or keep it purely local.</p>
 
           <h2 id="sdk">The Rust parser</h2>
-          <p><code>syntax-workout-sdk</code> is the single implementation of the format. It parses, edits, and validates Markdown, calculates volume, PRs, and estimated 1RM, and compiles into both mobile apps through UniFFI (Swift on iOS, Kotlin on Android). The same library powers the <code>syntax</code> CLI and <code>syntax mcp</code>.</p>
+          <p>One shared Rust library—<code>syntax-workout-sdk</code>—powers every Syntax client, so iOS, Android, the CLI, and MCP always agree on your numbers. It parses, edits, and validates Markdown, computes volume, PRs, and estimated 1RM, and compiles into Swift for iOS and Kotlin for Android via UniFFI.</p>
           <div class="code">
             <div class="code-bar"><span>terminal</span><i></i></div>
 <pre><span class="p">$</span> syntax validate --strict --vault ~/Syntax
 <span class="g">137 file(s) checked, 0 error(s), 0 warning(s)</span></pre>
           </div>
-          <p>Because everything is plain text, you are always welcome to edit a file by hand. Running <code>syntax validate</code> afterwards confirms the apps will read it as expected. Next: <a href="ai-coach.html">connect your AI assistant</a>.</p>
+          <p>You can edit any file by hand whenever you like. Run <code>syntax validate</code> afterward to confirm the apps will read it cleanly. Next: <a href="ai-coach.html">connect your AI assistant</a>.</p>
         </div>
       </div>
     </section>

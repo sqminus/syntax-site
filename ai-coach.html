@@ -67,13 +67,13 @@
     <section class="ai-one">
       <div class="wrap">
         <h1>Let your AI read your training.</h1>
-        <p class="lede">Paste this line into Claude, Codex, or Cursor. Your assistant will read the guide and connect to your Syntax folder on its own.</p>
+        <p class="lede">Paste this line into Claude, Codex, or Cursor. Your assistant reads the guide and connects to your Syntax folder on its own.</p>
 
         <div class="paste-bar">
           <code>Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.</code>
           <button type="button" class="copy-btn" data-copy="Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.">Copy</button>
         </div>
-        <p class="paste-sub">Works locally with your own files. Nothing is sent to Syntax. <a href="#manual">Manual setup &amp; tools ↓</a></p>
+        <p class="paste-sub">Runs locally on your own files—Syntax never sees them. <a href="#manual">Manual setup &amp; tools ↓</a></p>
       </div>
     </section>
 
@@ -91,8 +91,8 @@
           <div class="msg-user">Review my last four weeks of Bench Press and let me know if anything has stalled.</div>
           <div class="msg-status"><i></i><span>Read your Syntax workouts · Checked coach.md</span></div>
           <div class="msg-ai">
-            <p>Your last three sessions all topped out at <strong>80 kg × 5 at RPE 9</strong>, so Bench Press has plateaued. Working volume is flat at 4,880 kg per push day.</p>
-            <p class="muted">Since your notes mention left-shoulder sensitivity, I would skip wide dips and either take a 10% deload next week or switch to Pause Bench Press for three weeks.</p>
+            <p>Your Bench Press has plateaued—your last three sessions all topped out at <strong>80 kg × 5 at RPE 9</strong>, with flat working volume at 4,880 kg per push day.</p>
+            <p class="muted">Since your notes mention left-shoulder sensitivity, skip wide dips and either take a 10% deload next week or switch to Pause Bench Press for three weeks.</p>
           </div>
           <div class="chat-actions">
             <button type="button" class="copy-btn light-btn" data-copy="Review my last four weeks of Bench Press and let me know if anything has stalled.">Copy prompt</button>
@@ -104,7 +104,7 @@
           <div class="msg-status"><i></i><span>Read recent sessions · Updated Up Next on your phone</span></div>
           <div class="msg-ai">
             <p>I put <strong>Push Day B</strong> in your <strong>Up Next</strong> card for tomorrow: Bench Press eased back 5% to <strong>3×5 @ 75 kg</strong>, Incline Dumbbell Press 3×8–10, and Cable Fly 3×12 with accessories capped at RPE 7.</p>
-            <p class="muted">When you open Syntax in the gym, it will be waiting at the top of the Train tab.</p>
+            <p class="muted">Open Syntax in the gym and it will be waiting at the top of the Train tab.</p>
           </div>
           <div class="chat-actions">
             <button type="button" class="copy-btn light-btn" data-copy="My HRV has been low for three days and I only slept five hours. Please plan tomorrow's Push Day.">Copy prompt</button>
@@ -115,7 +115,7 @@
           <div class="msg-user">Compare my post-sled 1 km runs over the past month and put a HYROX brick on Saturday.</div>
           <div class="msg-status"><i></i><span>Analyzed 12 run &amp; sled sessions · Updated Up Next</span></div>
           <div class="msg-ai">
-            <p>Your fresh 1 km averages <strong>4:18/km</strong>, while your 1 km right after Sled Push slows to <strong>4:49/km</strong>. That 31-second drop is your biggest race-day gain.</p>
+            <p>Your post-sled 1 km slows by 31 seconds—<strong>4:49/km</strong> after Sled Push vs <strong>4:18/km</strong> fresh—which is your biggest race-day gain.</p>
             <p class="muted">I added Saturday’s <strong>HYROX Brick</strong> to Up Next: SkiErg 1000m (1:58/500m), 1 km run @ 4:30, Sled Push 4×25m @ 152 kg, 1 km run @ 4:35, and Wall Balls 5×20 @ 9 kg.</p>
           </div>
           <div class="chat-actions">
@@ -127,7 +127,7 @@
           <div class="msg-user">Build a Lower &amp; Sled routine, and add Sled Push if it isn’t in my exercise list yet.</div>
           <div class="msg-status"><i></i><span>Added Sled Push · Saved Lower &amp; Sled routine</span></div>
           <div class="msg-ai">
-            <p>I checked your catalog to avoid duplicates, added <strong>Sled Push</strong>, and saved <strong>Lower &amp; Sled</strong> (Squat, Romanian Deadlift, Sled Push, Walking Lunge) to your routines.</p>
+            <p>I added <strong>Sled Push</strong> (after checking for duplicates) and saved <strong>Lower &amp; Sled</strong> (Squat, Romanian Deadlift, Sled Push, Walking Lunge) to your routines.</p>
             <p class="muted">It will show up on both iPhone and Android as soon as your folder syncs.</p>
           </div>
           <div class="chat-actions">
@@ -198,11 +198,11 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
                 </div>
               </div>
               <div class="tab-panel" data-panel="m-siri">
-                <p class="panel-note" style="margin-bottom:0">Open Apple Shortcuts on iPhone or iPad, tap <strong>+</strong>, and search <strong>Syntax</strong>. Built-in actions let you read recent workouts, check personal records, or set your Up Next session on-device.</p>
+                <p class="panel-note" style="margin-bottom:0">Open Apple Shortcuts on iPhone or iPad, tap <strong>+</strong>, and search <strong>Syntax</strong>. Built-in actions read recent workouts, check PRs, or set your Up Next session right on your device.</p>
               </div>
             </div>
 
-            <p class="ref-subhead">CLI commands (all support <code>--vault</code> and <code>--json</code>)</p>
+            <p class="ref-subhead">CLI (command-line) commands — all support <code>--vault</code> and <code>--json</code></p>
             <div class="table-scroll">
               <table class="compare" style="min-width:0">
                 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -219,7 +219,7 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
               </table>
             </div>
 
-            <p class="ref-subhead">15 MCP tools</p>
+            <p class="ref-subhead">15 MCP (Model Context Protocol) tools</p>
             <div class="tool-chips" aria-label="15 MCP tools">
               <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_coach_show</code>
             </div>

@@ -67,13 +67,13 @@
     <section class="ai-one">
       <div class="wrap">
         <h1>让你的 AI 读懂你的训练。</h1>
-        <p class="lede">把下面这一行粘贴进 Claude、Codex 或 Cursor，你的助手会自己读懂说明并连上你的 Syntax 文件夹。</p>
+        <p class="lede">把这一行粘进 Claude、Codex 或 Cursor，它会自动读懂规则并连上你的 Syntax 训练库（存放纯文本训练记录的文件夹）。</p>
 
         <div class="paste-bar">
           <code>Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.</code>
           <button type="button" class="copy-btn" data-copy="Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.">复制</button>
         </div>
-        <p class="paste-sub">全部在本地读取你自己的文件，不会经过 Syntax 服务器。<a href="#manual">手动配置与工具参考 ↓</a></p>
+        <p class="paste-sub">全程在本地读你的文件，不经过 Syntax 服务器。<a href="#manual">手动配置、CLI 与 MCP 工具 ↓</a></p>
       </div>
     </section>
 
@@ -202,24 +202,24 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
               </div>
             </div>
 
-            <p class="ref-subhead">CLI 命令（均支持 <code>--vault</code> 与 <code>--json</code>）</p>
+            <p class="ref-subhead">CLI 命令（本地命令行工具，均支持 <code>--vault</code> 与 <code>--json</code>）</p>
             <div class="table-scroll">
               <table class="compare" style="min-width:0">
                 <thead><tr><th>命令</th><th>用途</th></tr></thead>
                 <tbody>
-                  <tr><th><code>summary [--days N]</code></th><td>近期训练次数、正式组、训练量与 next/coach 状态</td></tr>
-                  <tr><th><code>history [--exercise] [--limit N]</code></th><td>近期训练或单个动作的变化趋势</td></tr>
+                  <tr><th><code>summary [--days N]</code></th><td>近期次数、正式组、训练量与 next/coach 状态</td></tr>
+                  <tr><th><code>history [--exercise] [--limit N]</code></th><td>近期训练或单个动作趋势</td></tr>
                   <tr><th><code>pr [--exercise]</code></th><td>个人纪录与估算 1RM</td></tr>
                   <tr><th><code>exercises [add | rm]</code></th><td>查看动作库或增删自定义动作</td></tr>
-                  <tr><th><code>routine [list | show | set | rm]</code></th><td>管理 <code>programs/</code> 中的课表</td></tr>
-                  <tr><th><code>next [show | set | clear]</code></th><td>读取或写入 <code>next.md</code>（首页 Up Next）</td></tr>
+                  <tr><th><code>routine [list | show | set | rm]</code></th><td>管理 <code>programs/</code> 里的课表</td></tr>
+                  <tr><th><code>next [show | set | clear]</code></th><td>读写 <code>next.md</code>（首页 Up Next）</td></tr>
                   <tr><th><code>coach show</code></th><td>读取 <code>coach.md</code> 训练档案</td></tr>
-                  <tr><th><code>validate [--strict]</code></th><td>校验训练库文件格式</td></tr>
+                  <tr><th><code>validate [--strict]</code></th><td>检查训练库文件格式</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <p class="ref-subhead">15 个 MCP 工具</p>
+            <p class="ref-subhead">15 个 MCP 工具（让 AI 在本机安全读写训练库的接口）</p>
             <div class="tool-chips" aria-label="15 个 MCP 工具">
               <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_coach_show</code>
             </div>

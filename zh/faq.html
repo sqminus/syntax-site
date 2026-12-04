@@ -45,7 +45,7 @@
       "name": "Syntax 真的免费吗？有 Pro 版吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "是的，完全免费。Syntax 没有 Pro 版，没有订阅，没有内购，也没有广告，所有功能都免费开放。"
+        "text": "完全免费，无 Pro 版、无订阅、无内购、无广告，功能全开放。"
       }
     },
     {
@@ -53,7 +53,7 @@
       "name": "Syntax 支持哪些设备？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "支持 iPhone 与 iPad（原生 SwiftUI 应用，在 App Store 通用下载），以及 Android（原生 Kotlin 与 Jetpack Compose 应用，在 Google Play 下载）。两端共用同一个 Rust 核心，文件在所有设备上表现一致。"
+        "text": "支持 iPhone、iPad（原生 SwiftUI，App Store）和 Android（原生 Kotlin + Jetpack Compose，Google Play）。两端共用同一 Rust 核心，文件互通。"
       }
     },
     {
@@ -61,7 +61,7 @@
       "name": "需要注册账号吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不需要。没有注册和登录环节，也没有 Syntax 服务器，打开应用就能开始记录。"
+        "text": "不需要。没有服务器和登录页，装好就用。"
       }
     },
     {
@@ -69,7 +69,7 @@
       "name": "Syntax 开源吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "是的。源代码以 Apache License 2.0 发布；Syntax 名称与图标属于商标，不包含在该许可范围内。"
+        "text": "开源，源码采用 Apache License 2.0；「Syntax」名称和图标属商标，不在许可内。"
       }
     },
     {
@@ -77,7 +77,7 @@
       "name": "数据存在哪里？可以离线使用吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "每次训练都是你指定文件夹里的一个 Markdown 文件。iPhone 与 iPad 默认保存在 iCloud 云盘的 Syntax/ 文件夹，也可以改到其他文件夹；Android 默认保存在本地 SyntaxVault/，也可以选择任意共享文件夹。因为没有需要连接的服务器，所有记录都可以完全离线使用。"
+        "text": "存在你自己的文件夹里，完全离线可用。每次训练是一份 Markdown（纯文本）文件：iOS / iPadOS 默认存 iCloud 云盘 Syntax/，Android 默认存本地 SyntaxVault/，两端都能改目录。"
       }
     },
     {
@@ -85,7 +85,7 @@
       "name": "可以把训练记录放进 Obsidian 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。在设置里将 Syntax 指向 Obsidian 库中的某个文件夹，训练记录就会以普通 Markdown 笔记的形式出现，支持双向链接、搜索和关系图。Android 上可通过系统文件选择器（存储访问框架）来指定文件夹。"
+        "text": "可以。在设置里把训练库指向 Obsidian 里的子文件夹，记录就成了普通 Markdown 笔记，支持双链、搜索和关系图（Android 通过系统文件选择器 SAF 授权）。"
       }
     },
     {
@@ -93,7 +93,7 @@
       "name": "如何在设备间同步或备份？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "用你平时信任的工具即可。Apple 设备上默认的 iCloud 云盘会自动同步；其他场景可以使用 Obsidian Sync、Syncthing、Git 或任意文件同步工具。因为是纯文本，复制这个文件夹就完成了备份。Syntax 自己从不上传你的数据。"
+        "text": "用你信任的工具就行，Syntax 从不上传数据。Apple 设备默认靠 iCloud 云盘同步；也可用 Obsidian Sync、Syncthing、Git 或网盘。复制文件夹即完成备份。"
       }
     },
     {
@@ -101,7 +101,7 @@
       "name": "Syntax 使用什么文件格式？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "训练记录为 workouts/*.workout.md，例程为 programs/*.md，下一次计划训练为 next.md，训练档案为 coach.md，身体数据为 body.md，自定义动作为 exercises.json。完整说明请看纯文本格式页面。"
+        "text": "纯文本：训练 workouts/*.workout.md，课表 programs/*.md，下次计划 next.md，训练档案 coach.md，身体数据 body.md，自定义动作 exercises.json。详见纯文本格式。"
       }
     },
     {
@@ -109,7 +109,7 @@
       "name": "Syntax 有内置 AI 教练吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "没有，这是有意为之的设计。与其把你绑在某一个模型上并收取月费，我更希望你的训练记录能由你平时惯用的任何 AI 自由读写，比如 Claude、ChatGPT、Codex、Cursor 或任意 MCP 客户端。"
+        "text": "没有，这是有意为之。不把你绑死在单个模型里收月费，而是把记录留成纯文本，让你自选 Claude、ChatGPT、Codex、Cursor 或任意 MCP 客户端。"
       }
     },
     {
@@ -117,7 +117,7 @@
       "name": "如何连接 Claude、ChatGPT、Codex 或 Cursor？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "有三种方式：直接让 AI 访问你的训练库文件夹；使用 syntax 命令行工具，它会为 summary、history、pr、exercises、routine、next 与 validate 输出 JSON；或者运行 syntax mcp，作为本地 stdio MCP 服务接入 Claude Desktop、Cursor、Codex 等客户端。配置示例请看 AI 接入页面。"
+        "text": "三种方式：直接把文件夹交给 AI；用 syntax 命令行工具（CLI）输出 summary、history、pr、exercises、routine、next、validate 的 JSON；或跑 syntax mcp（本地 MCP 服务）接入客户端。配置见 AI 接入指南。"
       }
     },
     {
@@ -125,7 +125,7 @@
       "name": "next.md 和 coach.md 是什么？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "next.md 保存着 AI 或你自己拟定的下一次训练，会作为 Up Next 卡片显示在训练页；练完后会自动归档到 workouts/ 并清空。coach.md 是你的随身训练档案，可以写下目标、伤病、器械与偏好，你使用的每个 AI 工具都可以读取它。"
+        "text": "next.md 存下次计划，置顶显示为 Up Next 卡片，练完自动归档到 workouts/ 并清空；coach.md 存你的目标、伤病、器械和偏好，供每个 AI 读取。"
       }
     },
     {
@@ -133,7 +133,7 @@
       "name": "支持 Siri 与快捷指令吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "在 iPhone 与 iPad 上支持。Syntax 提供了查询近期训练、个人纪录以及写入 next.md 的系统快捷指令动作，全部在设备本地运行。"
+        "text": "iPhone 和 iPad 支持。内置本地快捷指令，可查近期训练、看 PR 或写入 next.md。"
       }
     },
     {
@@ -141,7 +141,7 @@
       "name": "休息计时会显示在锁屏上吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "会的。在 iPhone 上，休息计时会以实时活动（Live Activity）显示在锁屏与灵动岛上，支持增减 15 秒或直接跳过。"
+        "text": "会。iPhone 上通过实时活动（Live Activity）显示在锁屏和灵动岛，支持 ±15 秒或跳过。"
       }
     },
     {
@@ -149,7 +149,7 @@
       "name": "支持 Apple 健康和 Health Connect 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "支持。训练结束后，Syntax 可将记录写入 iPhone 与 iPad 上的 Apple 健康（需在设置中开启），以及 Android 上的 Health Connect。你随时可以在 iOS 设置或 Health Connect 里关闭权限。"
+        "text": "支持，只写不读。练完自动写入 Apple 健康（iOS / iPadOS，需在设置开启）或 Health Connect（Android），随时可在系统设置关闭。"
       }
     },
     {
@@ -157,7 +157,7 @@
       "name": "内置多少动作？可以添加自己的动作吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "内置 1,125 个动作，其中 302 个配有多帧 SVG 动作示意，其余配有肌群图解缩略图。搜索支持常见别名，如果库里没有你需要的动作，随时可以自己添加。"
+        "text": "内置 1,125 个动作，随时可自定义。302 个带多帧 SVG 动作示意，其余配肌群图解；搜索支持常见别名。"
       }
     },
     {
@@ -165,7 +165,7 @@
       "name": "可以用磅代替公斤吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。在设置中可切换 kg 或 lb，也能调整默认休息时长。输入键盘的步进为 ±2.5 kg 或 ±5 lb。"
+        "text": "可以。设置里一键切换 kg / lb 并调整默认休息时长，步进为 ±2.5 kg 或 ±5 lb。"
       }
     },
     {
@@ -173,7 +173,7 @@
       "name": "有 Apple Watch App 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "目前还没有。我现在主要专注在 iPhone、iPad 与 Android 端；在 iPhone 上，锁屏实时活动可以让休息计时一抬眼就看到。"
+        "text": "目前还没有。我先把 iPhone、iPad 和 Android 做好；iPhone 锁屏实时活动一抬眼就能看休息倒计时。"
       }
     }
   ]
@@ -210,19 +210,19 @@
         <div class="faq">
           <details open>
             <summary>Syntax 真的免费吗？有 Pro 版吗？</summary>
-            <div class="answer"><p>是的，完全免费。Syntax 没有 Pro 版，没有订阅，没有内购，也没有广告，所有功能都免费开放。</p></div>
+            <div class="answer"><p>完全免费，无 Pro 版、无订阅、无内购、无广告，功能全开放。</p></div>
           </details>
           <details>
             <summary>Syntax 支持哪些设备？</summary>
-            <div class="answer"><p>支持 iPhone 与 iPad（原生 SwiftUI 应用，在 App Store 通用下载），以及 Android（原生 Kotlin 与 Jetpack Compose 应用，在 Google Play 下载）。两端共用同一个 Rust 核心，文件在所有设备上表现一致。</p></div>
+            <div class="answer"><p>支持 iPhone、iPad（原生 SwiftUI，App Store）和 Android（原生 Kotlin + Jetpack Compose，Google Play）。两端共用同一 Rust 核心，文件互通。</p></div>
           </details>
           <details>
             <summary>需要注册账号吗？</summary>
-            <div class="answer"><p>不需要。没有注册和登录环节，也没有 Syntax 服务器，打开应用就能开始记录。</p></div>
+            <div class="answer"><p>不需要。没有服务器和登录页，装好就用。</p></div>
           </details>
           <details>
             <summary>Syntax 开源吗？</summary>
-            <div class="answer"><p>是的。源代码以 Apache License 2.0 发布；Syntax 名称与图标属于商标，不包含在该许可范围内。</p></div>
+            <div class="answer"><p>开源，源码采用 Apache License 2.0；「Syntax」名称和图标属商标，不在许可内。</p></div>
           </details>
         </div>
 
@@ -230,19 +230,19 @@
         <div class="faq">
           <details>
             <summary>数据存在哪里？可以离线使用吗？</summary>
-            <div class="answer"><p>每次训练都是你指定文件夹里的一个 Markdown 文件。iPhone 与 iPad 默认保存在 iCloud 云盘的 <code>Syntax/</code> 文件夹，也可以改到其他文件夹；Android 默认保存在本地 <code>SyntaxVault/</code>，也可以选择任意共享文件夹。因为没有需要连接的服务器，所有记录都可以完全离线使用。</p></div>
+            <div class="answer"><p>存在你自己的文件夹里，完全离线可用。每次训练是一份 Markdown（纯文本）文件：iOS / iPadOS 默认存 iCloud 云盘 <code>Syntax/</code>，Android 默认存本地 <code>SyntaxVault/</code>，两端都能改目录。</p></div>
           </details>
           <details>
             <summary>可以把训练记录放进 Obsidian 吗？</summary>
-            <div class="answer"><p>可以。在设置里将 Syntax 指向 Obsidian 库中的某个文件夹，训练记录就会以普通 Markdown 笔记的形式出现，支持双向链接、搜索和关系图。Android 上可通过系统文件选择器（存储访问框架）来指定文件夹。</p></div>
+            <div class="answer"><p>可以。在设置里把训练库指向 Obsidian 里的子文件夹，记录就成了普通 Markdown 笔记，支持双链、搜索和关系图（Android 通过系统文件选择器 SAF 授权）。</p></div>
           </details>
           <details>
             <summary>如何在设备间同步或备份？</summary>
-            <div class="answer"><p>用你平时信任的工具即可。Apple 设备上默认的 iCloud 云盘会自动同步；其他场景可以使用 Obsidian Sync、Syncthing、Git 或任意文件同步工具。因为是纯文本，复制这个文件夹就完成了备份。Syntax 自己从不上传你的数据。</p></div>
+            <div class="answer"><p>用你信任的工具就行，Syntax 从不上传数据。Apple 设备默认靠 iCloud 云盘同步；也可用 Obsidian Sync、Syncthing、Git 或网盘。复制文件夹即完成备份。</p></div>
           </details>
           <details>
             <summary>Syntax 使用什么文件格式？</summary>
-            <div class="answer"><p>训练记录为 <code>workouts/*.workout.md</code>，例程为 <code>programs/*.md</code>，下一次计划训练为 <code>next.md</code>，训练档案为 <code>coach.md</code>，身体数据为 <code>body.md</code>，自定义动作为 <code>exercises.json</code>。完整说明请看<a href="plain-text-fitness.html">纯文本格式</a>。</p></div>
+            <div class="answer"><p>纯文本：训练 <code>workouts/*.workout.md</code>，课表 <code>programs/*.md</code>，下次计划 <code>next.md</code>，训练档案 <code>coach.md</code>，身体数据 <code>body.md</code>，自定义动作 <code>exercises.json</code>。详见<a href="plain-text-fitness.html">纯文本格式</a>。</p></div>
           </details>
         </div>
 
@@ -250,19 +250,19 @@
         <div class="faq">
           <details>
             <summary>Syntax 有内置 AI 教练吗？</summary>
-            <div class="answer"><p>没有，这是有意为之的设计。与其把你绑在某一个模型上并收取月费，我更希望你的训练记录能由你平时惯用的任何 AI 自由读写，比如 Claude、ChatGPT、Codex、Cursor 或任意 MCP 客户端。</p></div>
+            <div class="answer"><p>没有，这是有意为之。不把你绑死在单个模型里收月费，而是把记录留成纯文本，让你自选 Claude、ChatGPT、Codex、Cursor 或任意 MCP 客户端。</p></div>
           </details>
           <details>
             <summary>如何连接 Claude、ChatGPT、Codex 或 Cursor？</summary>
-            <div class="answer"><p>有三种方式：直接让 AI 访问你的训练库文件夹；使用 <code>syntax</code> 命令行工具，它会为 <code>summary</code>、<code>history</code>、<code>pr</code>、<code>exercises</code>、<code>routine</code>、<code>next</code> 与 <code>validate</code> 输出 JSON；或者运行 <code>syntax mcp</code>，作为本地 stdio MCP 服务接入 Claude Desktop、Cursor、Codex 等客户端。配置示例请看<a href="ai-coach.html">AI 接入指南</a>。</p></div>
+            <div class="answer"><p>三种方式：直接把文件夹交给 AI；用 <code>syntax</code> 命令行工具（CLI）输出 <code>summary</code>、<code>history</code>、<code>pr</code>、<code>exercises</code>、<code>routine</code>、<code>next</code>、<code>validate</code> 的 JSON；或跑 <code>syntax mcp</code>（本地 MCP 服务）接入客户端。配置见 <a href="ai-coach.html">AI 接入指南</a>。</p></div>
           </details>
           <details>
             <summary>next.md 和 coach.md 是什么？</summary>
-            <div class="answer"><p><code>next.md</code> 保存着 AI 或你自己拟定的下一次训练，会作为 <strong>Up Next</strong> 卡片显示在训练页；练完后会自动归档到 <code>workouts/</code> 并清空。<code>coach.md</code> 是你的随身训练档案，可以写下目标、伤病、器械与偏好，你使用的每个 AI 工具都可以读取它。</p></div>
+            <div class="answer"><p><code>next.md</code> 存下次计划，置顶显示为 <strong>Up Next</strong> 卡片，练完自动归档到 <code>workouts/</code> 并清空；<code>coach.md</code> 存你的目标、伤病、器械和偏好，供每个 AI 读取。</p></div>
           </details>
           <details>
             <summary>支持 Siri 与快捷指令吗？</summary>
-            <div class="answer"><p>在 iPhone 与 iPad 上支持。Syntax 提供了查询近期训练、个人纪录以及写入 <code>next.md</code> 的系统快捷指令动作，全部在设备本地运行。</p></div>
+            <div class="answer"><p>iPhone 和 iPad 支持。内置本地快捷指令，可查近期训练、看 PR 或写入 <code>next.md</code>。</p></div>
           </details>
         </div>
 
@@ -270,23 +270,23 @@
         <div class="faq">
           <details>
             <summary>休息计时会显示在锁屏上吗？</summary>
-            <div class="answer"><p>会的。在 iPhone 上，休息计时会以实时活动（Live Activity）显示在锁屏与灵动岛上，支持增减 15 秒或直接跳过。</p></div>
+            <div class="answer"><p>会。iPhone 上通过实时活动（Live Activity）显示在锁屏和灵动岛，支持 ±15 秒或跳过。</p></div>
           </details>
           <details>
             <summary>支持 Apple 健康和 Health Connect 吗？</summary>
-            <div class="answer"><p>支持。训练结束后，Syntax 可将记录写入 iPhone 与 iPad 上的 Apple 健康（需在设置中开启），以及 Android 上的 Health Connect。你随时可以在 iOS 设置或 Health Connect 里关闭权限。</p></div>
+            <div class="answer"><p>支持，只写不读。练完自动写入 Apple 健康（iOS / iPadOS，需在设置开启）或 Health Connect（Android），随时可在系统设置关闭。</p></div>
           </details>
           <details>
             <summary>内置多少动作？可以添加自己的动作吗？</summary>
-            <div class="answer"><p>内置 1,125 个动作，其中 302 个配有多帧 SVG 动作示意，其余配有肌群图解缩略图。搜索支持常见别名，如果库里没有你需要的动作，随时可以自己添加。</p></div>
+            <div class="answer"><p>内置 1,125 个动作，随时可自定义。302 个带多帧 SVG 动作示意，其余配肌群图解；搜索支持常见别名。</p></div>
           </details>
           <details>
             <summary>可以用磅代替公斤吗？</summary>
-            <div class="answer"><p>可以。在设置中可切换 kg 或 lb，也能调整默认休息时长。输入键盘的步进为 ±2.5 kg 或 ±5 lb。</p></div>
+            <div class="answer"><p>可以。设置里一键切换 kg / lb 并调整默认休息时长，步进为 ±2.5 kg 或 ±5 lb。</p></div>
           </details>
           <details>
             <summary>有 Apple Watch App 吗？</summary>
-            <div class="answer"><p>目前还没有。我现在主要专注在 iPhone、iPad 与 Android 端；在 iPhone 上，锁屏实时活动可以让休息计时一抬眼就看到。</p></div>
+            <div class="answer"><p>目前还没有。我先把 iPhone、iPad 和 Android 做好；iPhone 锁屏实时活动一抬眼就能看休息倒计时。</p></div>
           </details>
         </div>
 </div>
