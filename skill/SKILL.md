@@ -1,6 +1,6 @@
 ---
 name: syntax
-description: Review and program strength and hybrid (including HYROX) training in a Syntax Markdown vault. Use for workout log review, volume and personal records (PRs), progressive overload and plateau checks, programming the next session in next.md, managing routines in programs/, adding custom exercises, and maintaining coach.md.
+description: Review and program strength and hybrid (including HYROX) training in a Syntax Markdown vault. Use for workout log review, volume and personal records (PRs), progressive overload and plateau checks, programming the next session in next.md, managing routines in programs/, adding custom exercises, maintaining coach.md, and importing/exporting workouts (Strong/Hevy CSV import, custom log migration, and CSV/JSON export).
 ---
 
 # Syntax Training Vault Skill
@@ -96,3 +96,8 @@ syntax mcp
 1. Pull recent erg, sled, carry, wall-ball, and run sessions with `syntax history --exercise "<Station>" --json`.
 2. Compare compromised-run splits (e.g., 1 km right after Sled Push or Burpee Broad Jumps) against fresh 1 km pace, and track station pacing (SkiErg, Row, Wall Balls).
 3. Program targeted brick sessions into `next.md` using `syntax next set` with explicit distance, weight, or pace targets (e.g., `--exercise "Sled Push | 4×25m @ 152kg"` `--exercise "Running | R1: 1km @ 4:30/km"`), then run `syntax validate --json`.
+
+## Import & Export
+
+For migrating workout history from other apps or notes (Strong, Hevy, FitNotes, JEFIT, Liftin', Garmin, Apple Health, Notion, Excel) into a Syntax vault—or exporting vault data to CSV, JSON, or backups—load the companion skill at `https://syntax.fitness/skill/import-export/SKILL.md`.
+

@@ -26,6 +26,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://syntax.fitness/build.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://syntax.fitness/privacy.html</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.3</priority>
@@ -68,6 +73,11 @@
   <url>
     <loc>https://syntax.fitness/zh/plain-text-fitness.html</loc>
     <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://syntax.fitness/zh/build.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.7</priority>
   </url>
   <url>

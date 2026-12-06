@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Build on Syntax: SDK, CLI, Skills &amp; Custom UI — Syntax</title>
+  <meta name="description" content="Our iOS and Android app is just one skin over a plain Markdown folder. Use the open-source Syntax SDK, CLI, MCP server, and SKILL.md to build your own UI or AI workflow.">
+  <link rel="canonical" href="https://syntax.fitness/build.html">
+  <link rel="alternate" hreflang="en" href="https://syntax.fitness/build.html">
+  <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/build.html">
+  <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/build.html">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://syntax.fitness/build.html">
+  <meta property="og:title" content="Build on Syntax: SDK, CLI, Skills &amp; Custom UI — Syntax">
+  <meta property="og:description" content="Our iOS and Android app is just one skin over a plain Markdown folder. Use the open-source Syntax SDK, CLI, MCP server, and SKILL.md to build your own UI or AI workflow.">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Build on Syntax: SDK, CLI, Skills &amp; Custom UI — Syntax">
+  <meta name="twitter:description" content="Our iOS and Android app is just one skin over a plain Markdown folder. Use the open-source Syntax SDK, CLI, MCP server, and SKILL.md to build your own UI or AI workflow.">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
+
+  <link rel="icon" type="image/svg+xml" href="images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="site.js?v=3"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Build on Syntax: SDK, CLI, Skills & Custom UI",
+  "description": "Our iOS and Android app is just one skin over a plain Markdown folder. Use the open-source Syntax SDK, CLI, MCP server, and SKILL.md to build your own UI or AI workflow.",
+  "url": "https://syntax.fitness/build.html",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yuanjia"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/"
+  }
+}
+  </script>
+</head>
+<body class="page-build">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="34" height="34" alt="" decoding="async"><span>syntax</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain Text</a><a href="build.html" aria-current="page">Build</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a></nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme"></button>
+        <a class="lang-switch" href="zh/build.html" hreflang="zh" lang="zh-CN" aria-label="切换到中文">中文</a>
+        <a class="nav-cta" href="index.html#download">Download</a>
+        <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head drafting">
+      <div class="wrap">
+        <div class="eyebrow">Open architecture · SDK, CLI &amp; Skills</div>
+        <h1 class="display">Our app is just one skin. <span class="soft">Build your own.</span></h1>
+        <p class="lede">If you want a different dashboard, a terminal client, or your own mobile UI, you can build it directly on the same folder of Markdown files. No export, no migration, no lock-in.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two-col">
+        <aside>
+          <div class="eyebrow">On this page</div>
+          <ul class="toc">
+            <li><a href="#idea">The design idea</a></li>
+            <li><a href="#skills">1. Skills (AI)</a></li>
+            <li><a href="#cli">2. CLI &amp; MCP</a></li>
+            <li><a href="#sdk">3. Open-source SDK</a></li>
+            <li><a href="#skins">4. Build your own UI</a></li>
+          </ul>
+        </aside>
+
+        <div class="prose">
+          <h2 id="idea">The design idea</h2>
+          <p>In the gym, you want silence. Outside the gym, you want intelligence. Most fitness apps cram both into one closed product and lock your history inside a remote database.</p>
+          <p>Syntax splits training into three independent layers:</p>
+          <ul>
+            <li><strong>Memory (Vault):</strong> plain Markdown files in a local folder (<code>workouts/*.workout.md</code>, <code>programs/*.md</code>, <code>next.md</code>, <code>coach.md</code>). Sync with iCloud, Git, Syncthing, or Obsidian.</li>
+            <li><strong>Form (UI):</strong> our iOS and Android apps are simply one quiet skin over that folder.</li>
+            <li><strong>Mind (Tools &amp; AI):</strong> an open-source Rust engine, CLI, MCP server, and Skill file so any script or AI agent can read your history and plan what comes next.</li>
+          </ul>
+
+          <h2 id="skills">1. Skills — teach any AI in one line</h2>
+          <p><code>SKILL.md</code> is a plain instruction sheet that teaches an AI agent your vault layout, all five tracking modes (including HYROX loaded carries), and three safety rules: use deterministic tools instead of mental math, never silently edit history, and validate every write.</p>
+          <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">Copy</button><pre>Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.</pre></div>
+          <p>Paste that into Claude Code, Codex, or any agent that can read a URL. When it writes your next session to <code>next.md</code>, it shows up immediately as <strong>Up Next</strong> in the app. See the <a href="ai-coach.html">AI guide</a> for examples.</p>
+
+          <h2 id="cli">2. CLI &amp; MCP — exact numbers, zero guesswork</h2>
+          <p><code>syntax</code> is a local Rust CLI with a built-in stdio MCP (Model Context Protocol) server. Every command supports <code>--vault</code> and <code>--json</code>.</p>
+          <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">Copy</button><pre># Build from source
+git clone https://github.com/sqminus/syntax-workout-sdk.git
+cd syntax-workout-sdk &amp;&amp; cargo build --release -p syntax-cli
+
+# Query, plan, and validate
+syntax summary --days 28 --json
+syntax history --exercise "Bench Press" --limit 10 --json
+syntax next set --title "HYROX Brick" \
+  --exercise "Sled Push | 4×25m @ 152kg" \
+  --exercise "Running | R1: 1km @ 4:30/km" --json
+syntax validate --strict --json</pre></div>
+          <p>Run <code>syntax mcp</code> to expose 15 tools (<code>syntax_summary</code>, <code>syntax_history</code>, <code>syntax_pr</code>, <code>syntax_next_set</code>, <code>syntax_validate</code>, and more) directly to Claude Desktop, Cursor, Codex, or Claude Code:</p>
+          <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">Copy</button><pre>claude mcp add syntax \
+  -e SYNTAX_VAULT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Syntax" \
+  -- syntax mcp</pre></div>
+
+          <h2 id="sdk">3. Open-source SDK — same core we ship</h2>
+          <p><a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a> is dual-licensed under <code>MIT OR Apache-2.0</code>:</p>
+          <ul>
+            <li><strong><code>syntax-workout-markdown</code></strong> — source-preserving parser and editor for <code>.workout.md</code>, <code>next.md</code>, and routines. Ships with UniFFI bindings for Swift and Kotlin (the exact engine inside our iOS and Android apps).</li>
+            <li><strong><code>syntax-workout-core</code></strong> — recursive workout tree algebra (straight sets, supersets, circuits, AMRAP/EMOM) with validation and stats. Available on <a href="https://crates.io/crates/syntax-workout-core">crates.io</a>, <a href="https://www.npmjs.com/package/@syntax-workout/sdk">npm</a> (<code>@syntax-workout/sdk</code>), and <a href="https://pypi.org/project/syntax-workout-sdk/">PyPI</a> (<code>syntax-workout-sdk</code>).</li>
+            <li><strong><code>syntax-workout-import</code></strong> — converts Strong and Hevy CSV exports into clean <code>.workout.md</code> files.</li>
+          </ul>
+          <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">Copy</button><pre>import { validateWorkout, computeTreeStats } from '@syntax-workout/sdk';
+
+if (validateWorkout(json).length === 0) {
+  console.log(JSON.parse(computeTreeStats(json)));
+}</pre></div>
+
+          <h2 id="skins">4. Build your own skin</h2>
+          <p>Because the folder format and parser are open, you can swap or stack any interface on top of your data:</p>
+          <ul>
+            <li><strong>Web dashboard:</strong> read <code>syntax --json</code> or <code>@syntax-workout/sdk</code> in Next.js or Astro to build muscle heatmaps, HYROX split charts, or a year-in-review page.</li>
+            <li><strong>Terminal or Raycast:</strong> call <code>syntax next show --json</code> and <code>syntax pr --json</code> for an instant desktop check before you head to the gym.</li>
+            <li><strong>Custom mobile UI:</strong> link <code>syntax-workout-uniffi</code> in Swift or Kotlin and point it at the same folder. Your custom app and official Syntax stay in sync file-for-file.</li>
+            <li><strong>Obsidian or headless:</strong> drop the vault inside Obsidian, or use the phone app purely as a quiet gym logger while doing all planning in AI chat.</li>
+          </ul>
+          <p>Good personal software should feel like a paper notebook, not a walled garden. Keep our cover if you like it, or swap it for your own—your training stays yours either way.</p>
+          <p class="small">— Yuanjia · <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a> · <a href="skill/SKILL.md">Raw SKILL.md</a> · <a href="plain-text-fitness.html">Plain-Text Spec</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="Footer"><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain Text</a><a href="build.html" aria-current="page">Build</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
