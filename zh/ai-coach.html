@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>连接你的 AI — Syntax</title>
-  <meta name="description" content="让 Claude、Codex、Cursor 或 Siri 读懂你的 Syntax 训练记录，并帮你排好下一次课表。复制一行就能开始。">
+  <meta name="description" content="连接 Claude、Codex 或 Cursor 来复盘训练和安排课表，也可用 Siri 查询近期训练和个人纪录。">
   <link rel="canonical" href="https://syntax.fitness/zh/ai-coach.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/ai-coach.html">
@@ -14,14 +14,14 @@
   <meta property="og:site_name" content="Syntax">
   <meta property="og:url" content="https://syntax.fitness/zh/ai-coach.html">
   <meta property="og:title" content="连接你的 AI — Syntax">
-  <meta property="og:description" content="让 Claude、Codex、Cursor 或 Siri 读懂你的 Syntax 训练记录，并帮你排好下一次课表。">
+  <meta property="og:description" content="连接 Claude、Codex 或 Cursor 来复盘训练和安排课表，也可用 Siri 查询近期训练和个人纪录。">
   <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="连接你的 AI — Syntax">
-  <meta name="twitter:description" content="让 Claude、Codex、Cursor 或 Siri 读懂你的 Syntax 训练记录，并帮你排好下一次课表。">
+  <meta name="twitter:description" content="连接 Claude、Codex 或 Cursor 来复盘训练和安排课表，也可用 Siri 查询近期训练和个人纪录。">
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="../images/syntax-s-favicon.svg">
@@ -30,15 +30,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=4">
-  <script src="../site.js?v=4"></script>
+  <link rel="stylesheet" href="../style.css?v=5">
+  <script src="../site.js?v=5"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "连接你的 AI — Syntax",
     "url": "https://syntax.fitness/zh/ai-coach.html",
-    "description": "让 Claude、Codex、Cursor 或 Siri 读懂你的 Syntax 训练记录，并帮你排好下一次课表。",
+    "description": "连接 Claude、Codex 或 Cursor 来复盘训练和安排课表，也可用 Siri 查询近期训练和个人纪录。",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Syntax",
@@ -67,13 +67,13 @@
     <section class="ai-one">
       <div class="wrap">
         <h1>让你的 AI 读懂你的训练。</h1>
-        <p class="lede">把这一行粘进 Claude、Codex 或 Cursor，它会自动读懂规则并连上你的 Syntax 训练库（存放纯文本训练记录的文件夹）。</p>
+        <p class="lede">把这段发给 Claude、Codex 或 Cursor，让它读取 Syntax 的使用说明。要复盘或修改训练记录，还需要授权客户端访问训练库文件，或者连接本地 MCP 服务。</p>
 
         <div class="paste-bar">
-          <code>Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.</code>
-          <button type="button" class="copy-btn" data-copy="Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.">复制</button>
+          <code>请阅读 https://syntax.fitness/skill/SKILL.md，帮我复盘 Syntax 里的训练记录。</code>
+          <button type="button" class="copy-btn" data-copy="请阅读 https://syntax.fitness/skill/SKILL.md，帮我复盘 Syntax 里的训练记录。">复制</button>
         </div>
-        <p class="paste-sub">全程在本地读你的文件，不经过 Syntax 服务器。<a href="#manual">手动配置、CLI 与 MCP 工具 ↓</a></p>
+        <p class="paste-sub">Syntax 不会上传你的训练库。你分享给 AI 的数据由所选服务按其隐私政策处理。<a href="#manual">手动配置、CLI 与 MCP 工具 ↓</a></p>
       </div>
     </section>
 
@@ -81,13 +81,13 @@
     <section class="chat-section">
       <div class="wrap" data-tab-group="chat-proof">
         <div class="chat-tabs" role="tablist" aria-label="对话示例">
-          <button type="button" class="chat-tab is-active" role="tab" aria-selected="true" data-tab="plateau">卧推平台期</button>
-          <button type="button" class="chat-tab" role="tab" aria-selected="false" data-tab="recovery">低恢复排课</button>
-          <button type="button" class="chat-tab" role="tab" aria-selected="false" data-tab="hyrox">HYROX 备赛</button>
-          <button type="button" class="chat-tab" role="tab" aria-selected="false" data-tab="routine">新建课表</button>
+          <button type="button" class="chat-tab is-active" role="tab" id="tab-plateau" aria-controls="panel-plateau" aria-selected="true" tabindex="0" data-tab="plateau">卧推平台期</button>
+          <button type="button" class="chat-tab" role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false" tabindex="-1" data-tab="recovery">低恢复排课</button>
+          <button type="button" class="chat-tab" role="tab" id="tab-hyrox" aria-controls="panel-hyrox" aria-selected="false" tabindex="-1" data-tab="hyrox">HYROX 备赛</button>
+          <button type="button" class="chat-tab" role="tab" id="tab-routine" aria-controls="panel-routine" aria-selected="false" tabindex="-1" data-tab="routine">新建课表</button>
         </div>
 
-        <div class="chat-thread is-active" data-panel="plateau">
+        <div class="chat-thread is-active" id="panel-plateau" role="tabpanel" aria-labelledby="tab-plateau" tabindex="0" data-panel="plateau">
           <div class="msg-user">帮我看看最近四周的卧推记录，有没有进入平台期？</div>
           <div class="msg-status"><i></i><span>已读取 Syntax 训练记录 · 已核对 coach.md</span></div>
           <div class="msg-ai">
@@ -99,7 +99,7 @@
           </div>
         </div>
 
-        <div class="chat-thread" data-panel="recovery">
+        <div class="chat-thread" id="panel-recovery" role="tabpanel" aria-labelledby="tab-recovery" tabindex="0" data-panel="recovery" hidden>
           <div class="msg-user">最近三天 HRV 偏低，昨晚只睡了五个小时，麻烦帮我排一下明天的推日。</div>
           <div class="msg-status"><i></i><span>已读取近期记录 · 已更新手机上的 Up Next</span></div>
           <div class="msg-ai">
@@ -111,7 +111,7 @@
           </div>
         </div>
 
-        <div class="chat-thread" data-panel="hyrox">
+        <div class="chat-thread" id="panel-hyrox" role="tabpanel" aria-labelledby="tab-hyrox" tabindex="0" data-panel="hyrox" hidden>
           <div class="msg-user">对比一下我过去一个月推完雪橇后的 1 公里掉速情况，再给周六排一场 HYROX 串联课。</div>
           <div class="msg-status"><i></i><span>已分析 12 次跑步与推雪橇记录 · 已更新 Up Next</span></div>
           <div class="msg-ai">
@@ -123,7 +123,7 @@
           </div>
         </div>
 
-        <div class="chat-thread" data-panel="routine">
+        <div class="chat-thread" id="panel-routine" role="tabpanel" aria-labelledby="tab-routine" tabindex="0" data-panel="routine" hidden>
           <div class="msg-user">帮我建一套 Lower &amp; Sled 下肢课表，如果动作库里还没有 Sled Push 也顺手加上。</div>
           <div class="msg-status"><i></i><span>已添加 Sled Push · 已保存 Lower &amp; Sled 课表</span></div>
           <div class="msg-ai">
@@ -144,23 +144,24 @@
           <summary>手动配置、CLI 命令与 15 个 MCP 工具</summary>
           <div class="ref-body">
             <p class="ref-subhead">按客户端手动配置</p>
+            <p class="panel-note">配置 MCP 前，请将 Syntax CLI 加入 PATH，再把示例中的路径换成这台电脑可访问的训练库路径。有 SDK 仓库权限的用户可以<a href="build.html#cli">从源码构建 CLI</a>。</p>
             <div class="connect-box" data-tab-group="manual-setup">
               <div class="tab-bar" role="tablist" aria-label="手动客户端配置">
-                <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="m-cc">Claude Code</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-codex">Codex</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-cd">Claude Desktop</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-cursor">Cursor</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-siri">iPhone Siri</button>
+                <button type="button" class="tab-btn is-active" role="tab" id="tab-m-cc" aria-controls="panel-m-cc" aria-selected="true" tabindex="0" data-tab="m-cc">Claude Code</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-m-codex" aria-controls="panel-m-codex" aria-selected="false" tabindex="-1" data-tab="m-codex">Codex</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-m-cd" aria-controls="panel-m-cd" aria-selected="false" tabindex="-1" data-tab="m-cd">Claude Desktop</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-m-cursor" aria-controls="panel-m-cursor" aria-selected="false" tabindex="-1" data-tab="m-cursor">Cursor</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-m-siri" aria-controls="panel-m-siri" aria-selected="false" tabindex="-1" data-tab="m-siri">iPhone Siri</button>
               </div>
-              <div class="tab-panel is-active" data-panel="m-cc">
+              <div class="tab-panel is-active" id="panel-m-cc" role="tabpanel" aria-labelledby="tab-m-cc" tabindex="0" data-panel="m-cc">
                 <div class="snippet">
                   <button type="button" class="copy-btn" data-copy="@prev">复制</button>
 <pre>mkdir -p ~/.claude/skills/syntax
 curl -fsSL https://syntax.fitness/skill/SKILL.md -o ~/.claude/skills/syntax/SKILL.md
-claude mcp add syntax -e SYNTAX_VAULT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Syntax" -- syntax mcp</pre>
+claude mcp add syntax -e SYNTAX_VAULT="/path/to/Syntax" -- syntax mcp</pre>
                 </div>
               </div>
-              <div class="tab-panel" data-panel="m-codex">
+              <div class="tab-panel" id="panel-m-codex" role="tabpanel" aria-labelledby="tab-m-codex" tabindex="0" data-panel="m-codex" hidden>
                 <div class="snippet">
                   <button type="button" class="copy-btn" data-copy="@prev">复制</button>
 <pre>[mcp_servers.syntax]
@@ -169,7 +170,7 @@ args = ["mcp"]
 env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
                 </div>
               </div>
-              <div class="tab-panel" data-panel="m-cd">
+              <div class="tab-panel" id="panel-m-cd" role="tabpanel" aria-labelledby="tab-m-cd" tabindex="0" data-panel="m-cd" hidden>
                 <div class="snippet">
                   <button type="button" class="copy-btn" data-copy="@prev">复制</button>
 <pre>{
@@ -183,7 +184,7 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
 }</pre>
                 </div>
               </div>
-              <div class="tab-panel" data-panel="m-cursor">
+              <div class="tab-panel" id="panel-m-cursor" role="tabpanel" aria-labelledby="tab-m-cursor" tabindex="0" data-panel="m-cursor" hidden>
                 <div class="snippet">
                   <button type="button" class="copy-btn" data-copy="@prev">复制</button>
 <pre>{
@@ -197,8 +198,8 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
 }</pre>
                 </div>
               </div>
-              <div class="tab-panel" data-panel="m-siri">
-                <p class="panel-note" style="margin-bottom:0">在 iPhone 或 iPad 上打开 Apple 快捷指令，点 <strong>+</strong> 搜索 <strong>Syntax</strong>，即可本地查询近期训练、PR 或设置 Up Next。</p>
+              <div class="tab-panel" id="panel-m-siri" role="tabpanel" aria-labelledby="tab-m-siri" tabindex="0" data-panel="m-siri" hidden>
+                <p class="panel-note" style="margin-bottom:0">在 iPhone 或 iPad 上打开 Apple 快捷指令，点 <strong>+</strong> 搜索 <strong>Syntax</strong>，即可使用 Syntax 的 App Intents。Siri 可查询近期训练和个人纪录（PR），也能把你口述的动作列表保存到 <code>next.md</code>，显示在 Up Next。</p>
               </div>
             </div>
 
@@ -224,7 +225,7 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
               <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_coach_show</code>
             </div>
 
-            <p class="small" style="margin-top:20px">CLI 可从 <code>syntax-workout-sdk</code> 构建（<code>cargo build --release -p syntax-cli</code>）。<a href="../skill/SKILL.md">查看 SKILL.md 原文</a> · <a href="plain-text-fitness.html">纯文本格式说明</a></p>
+            <p class="small" style="margin-top:20px"><a href="../skill/SKILL.md">查看 SKILL.md 原文</a> · <a href="plain-text-fitness.html">纯文本格式说明</a></p>
           </div>
         </details>
       </div>

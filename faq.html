@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="site.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="site.js?v=5"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +45,7 @@
       "name": "Is Syntax really free? Is there a Pro version?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Syntax is free to download on iPhone, iPad, and Android, with no account or ads."
+        "text": "Every Syntax feature is free, including unlimited logging, full workout history, Stats, progression charts, PRs, and all four palettes (Mono, Paper, Contrast, and Slate). There is no Pro tier, subscription, paywall, or advertising."
       }
     },
     {
@@ -53,7 +53,7 @@
       "name": "Which devices does Syntax run on?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Syntax runs on iPhone, iPad, and Android. The iPhone and iPad app is native SwiftUI on the App Store, and the Android app is native Kotlin and Jetpack Compose on Google Play. Both share one Rust core, so your files work identically across devices."
+        "text": "Syntax is available on the App Store for iPhone and iPad. Android is coming to Google Play, with APK and test builds available. Both apps use the same Markdown format."
       }
     },
     {
@@ -77,7 +77,7 @@
       "name": "Where is my data stored? Does Syntax work offline?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Syntax saves every workout offline as a Markdown file (plain text) in a folder you control. On iPhone and iPad, that defaults to a Syntax/ folder in iCloud Drive, or any folder you pick. On Android, it defaults to a local SyntaxVault/ folder, or any shared folder you choose."
+        "text": "Syntax saves workouts offline as Markdown files. The default iPhone and iPad vault is stored locally in Files › On My iPhone (or On My iPad) › Syntax. Use the system folder picker in Syntax Settings to select any iCloud Drive or Obsidian folder. On Android, the default is a local SyntaxVault/ folder, and you can choose a shared folder."
       }
     },
     {
@@ -93,7 +93,7 @@
       "name": "How do I sync between devices or back up?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Use any sync tool you already trust—Syntax never uploads your data. On Apple devices, the default iCloud Drive folder syncs automatically; elsewhere, Obsidian Sync, Syncthing, Git, or any cloud drive works well. Because everything is plain text, copying the folder is a complete backup."
+        "text": "To sync with iCloud Drive, choose the same iCloud Drive folder using the system folder picker in Syntax Settings on each device. You can also use a sync tool such as Obsidian Sync, Syncthing, or Git. Copying the vault folder makes a backup."
       }
     },
     {
@@ -109,7 +109,7 @@
       "name": "Does Syntax have a built-in AI coach?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, by design. Instead of locking you into one model behind a subscription, Syntax keeps your workouts in plain text so any AI you prefer—Claude, ChatGPT, Codex, Cursor, or any MCP client—can read and plan your training."
+        "text": "Syntax 2.0 keeps workouts in plain text for use with an external AI client such as Claude, ChatGPT, Codex, or Cursor. The app has no built-in coach. Your chosen AI provider may charge separately."
       }
     },
     {
@@ -133,7 +133,7 @@
       "name": "Does Syntax work with Siri and Shortcuts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on iPhone and iPad. Syntax includes on-device App Intents to check recent workouts, look up PRs, and set next.md."
+        "text": "Yes, on iPhone and iPad. Siri and Shortcuts can query recent workouts and personal records. You can dictate an exercise list to save it to next.md for Up Next."
       }
     },
     {
@@ -149,7 +149,7 @@
       "name": "Does Syntax work with Apple Health and Health Connect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, write-only. When you finish a workout, Syntax can save it to Apple Health on iPhone and iPad (turn it on in Settings) and to Health Connect on Android. Syntax never reads your health data, and you can revoke access anytime in iOS Settings or Health Connect."
+        "text": "Yes, both integrations are write-only. Turn on Apple Health (iPhone and iPad) or Health Connect (Android) in Syntax Settings and grant permission to export future finished workouts. You can revoke that permission in system settings."
       }
     },
     {
@@ -210,11 +210,11 @@
         <div class="faq">
           <details open>
             <summary>Is Syntax really free? Is there a Pro version?</summary>
-            <div class="answer"><p>Syntax is free to download on iPhone, iPad, and Android, with no account or ads.</p></div>
+            <div class="answer"><p>Every Syntax feature is free, including unlimited logging, full workout history, Stats, progression charts, PRs, and all four palettes (Mono, Paper, Contrast, and Slate). There is no Pro tier, subscription, paywall, or advertising.</p></div>
           </details>
           <details>
             <summary>Which devices does Syntax run on?</summary>
-            <div class="answer"><p>Syntax runs on iPhone, iPad, and Android. The iPhone and iPad app is native SwiftUI on the App Store, and the Android app is native Kotlin and Jetpack Compose on Google Play. Both share one Rust core, so your files work identically across devices.</p></div>
+            <div class="answer"><p>Syntax is available on the App Store for iPhone and iPad. Android is coming to Google Play, with APK and test builds available. Both apps use the same Markdown format.</p></div>
           </details>
           <details>
             <summary>Do I need an account?</summary>
@@ -230,7 +230,7 @@
         <div class="faq">
           <details>
             <summary>Where is my data stored? Does Syntax work offline?</summary>
-            <div class="answer"><p>Syntax saves every workout offline as a Markdown file (plain text) in a folder you control. On iPhone and iPad, that defaults to a <code>Syntax/</code> folder in iCloud Drive, or any folder you pick. On Android, it defaults to a local <code>SyntaxVault/</code> folder, or any shared folder you choose.</p></div>
+            <div class="answer"><p>Syntax saves workouts offline as Markdown files. The default iPhone and iPad vault is stored locally in Files › On My iPhone (or On My iPad) › Syntax. Use the system folder picker in Syntax Settings to select any iCloud Drive or Obsidian folder. On Android, the default is a local <code>SyntaxVault/</code> folder, and you can choose a shared folder.</p></div>
           </details>
           <details>
             <summary>Can I keep my workouts in Obsidian?</summary>
@@ -238,7 +238,7 @@
           </details>
           <details>
             <summary>How do I sync between devices or back up?</summary>
-            <div class="answer"><p>Use any sync tool you already trust—Syntax never uploads your data. On Apple devices, the default iCloud Drive folder syncs automatically; elsewhere, Obsidian Sync, Syncthing, Git, or any cloud drive works well. Because everything is plain text, copying the folder is a complete backup.</p></div>
+            <div class="answer"><p>To sync with iCloud Drive, choose the same iCloud Drive folder using the system folder picker in Syntax Settings on each device. You can also use a sync tool such as Obsidian Sync, Syncthing, or Git. Copying the vault folder makes a backup.</p></div>
           </details>
           <details>
             <summary>What file formats does Syntax use?</summary>
@@ -250,7 +250,7 @@
         <div class="faq">
           <details>
             <summary>Does Syntax have a built-in AI coach?</summary>
-            <div class="answer"><p>No, by design. Instead of locking you into one model behind a subscription, Syntax keeps your workouts in plain text so any AI you prefer—Claude, ChatGPT, Codex, Cursor, or any MCP client—can read and plan your training.</p></div>
+            <div class="answer"><p>Syntax 2.0 keeps workouts in plain text for use with an external AI client such as Claude, ChatGPT, Codex, or Cursor. The app has no built-in coach. Your chosen AI provider may charge separately.</p></div>
           </details>
           <details>
             <summary>How do I connect Claude, ChatGPT, Codex or Cursor?</summary>
@@ -262,7 +262,7 @@
           </details>
           <details>
             <summary>Does Syntax work with Siri and Shortcuts?</summary>
-            <div class="answer"><p>Yes, on iPhone and iPad. Syntax includes on-device App Intents to check recent workouts, look up PRs, and set <code>next.md</code>.</p></div>
+            <div class="answer"><p>Yes, on iPhone and iPad. Siri and Shortcuts can query recent workouts and personal records. You can dictate an exercise list to save it to <code>next.md</code> for Up Next.</p></div>
           </details>
         </div>
 
@@ -274,7 +274,7 @@
           </details>
           <details>
             <summary>Does Syntax work with Apple Health and Health Connect?</summary>
-            <div class="answer"><p>Yes, write-only. When you finish a workout, Syntax can save it to Apple Health on iPhone and iPad (turn it on in Settings) and to Health Connect on Android. Syntax never reads your health data, and you can revoke access anytime in iOS Settings or Health Connect.</p></div>
+            <div class="answer"><p>Yes, both integrations are write-only. Turn on Apple Health (iPhone and iPad) or Health Connect (Android) in Syntax Settings and grant permission to export future finished workouts. You can revoke that permission in system settings.</p></div>
           </details>
           <details>
             <summary>How many exercises are included? Can I add my own?</summary>
@@ -297,7 +297,7 @@
         <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
         <h2 class="title">Ready whenever you are.</h2>
         <p class="lede">Free to use on iPhone, iPad, and Android.</p>
-        <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
+        <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a><p class="store-status"><strong>Android</strong><br>Coming to Google Play (APK / testing available)</p></div>
       </div>
     </section>
   </main>

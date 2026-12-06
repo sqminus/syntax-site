@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Connect Your AI — Syntax</title>
-  <meta name="description" content="Let Claude, Codex, Cursor, or Siri read your Syntax workouts and plan your next session. One line to paste, nothing locked in.">
+  <meta name="description" content="Connect Claude, Codex, or Cursor to review workouts and plan sessions. Use Siri to look up recent workouts and personal records.">
   <link rel="canonical" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/ai-coach.html">
@@ -14,14 +14,14 @@
   <meta property="og:site_name" content="Syntax">
   <meta property="og:url" content="https://syntax.fitness/ai-coach.html">
   <meta property="og:title" content="Connect Your AI — Syntax">
-  <meta property="og:description" content="Let Claude, Codex, Cursor, or Siri read your Syntax workouts and plan your next session.">
+  <meta property="og:description" content="Connect Claude, Codex, or Cursor to review workouts and plan sessions. Use Siri to look up recent workouts and personal records.">
   <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Connect Your AI — Syntax">
-  <meta name="twitter:description" content="Let Claude, Codex, Cursor, or Siri read your Syntax workouts and plan your next session.">
+  <meta name="twitter:description" content="Connect Claude, Codex, or Cursor to review workouts and plan sessions. Use Siri to look up recent workouts and personal records.">
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="images/syntax-s-favicon.svg">
@@ -30,15 +30,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="site.js?v=4"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="site.js?v=5"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Connect Your AI — Syntax",
     "url": "https://syntax.fitness/ai-coach.html",
-    "description": "Let Claude, Codex, Cursor, or Siri read your Syntax workouts and plan your next session.",
+    "description": "Connect Claude, Codex, or Cursor to review workouts and plan sessions. Use Siri to look up recent workouts and personal records.",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Syntax",
@@ -67,13 +67,13 @@
     <section class="ai-one">
       <div class="wrap">
         <h1>Let your AI read your training.</h1>
-        <p class="lede">Paste this line into Claude, Codex, or Cursor. Your assistant reads the guide and connects to your Syntax folder on its own.</p>
+        <p class="lede">Paste this prompt into Claude, Codex, or Cursor to give it the Syntax instructions. To review or edit workouts, the client also needs access to your vault files or a local MCP connection.</p>
 
         <div class="paste-bar">
           <code>Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.</code>
           <button type="button" class="copy-btn" data-copy="Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.">Copy</button>
         </div>
-        <p class="paste-sub">Runs locally on your own files—Syntax never sees them. <a href="#manual">Manual setup &amp; tools ↓</a></p>
+        <p class="paste-sub">Syntax does not upload your vault. Data you share with an AI is handled under that provider’s privacy policy. <a href="#manual">Manual setup &amp; tools ↓</a></p>
       </div>
     </section>
 
@@ -81,13 +81,13 @@
     <section class="chat-section">
       <div class="wrap" data-tab-group="chat-proof">
         <div class="chat-tabs" role="tablist" aria-label="Example conversations">
-          <button type="button" class="chat-tab is-active" role="tab" aria-selected="true" data-tab="plateau">Bench plateau</button>
-          <button type="button" class="chat-tab" role="tab" aria-selected="false" data-tab="recovery">Low recovery</button>
-          <button type="button" class="chat-tab" role="tab" aria-selected="false" data-tab="hyrox">HYROX prep</button>
-          <button type="button" class="chat-tab" role="tab" aria-selected="false" data-tab="routine">New routine</button>
+          <button type="button" class="chat-tab is-active" role="tab" id="tab-plateau" aria-controls="panel-plateau" aria-selected="true" tabindex="0" data-tab="plateau">Bench plateau</button>
+          <button type="button" class="chat-tab" role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false" tabindex="-1" data-tab="recovery">Low recovery</button>
+          <button type="button" class="chat-tab" role="tab" id="tab-hyrox" aria-controls="panel-hyrox" aria-selected="false" tabindex="-1" data-tab="hyrox">HYROX prep</button>
+          <button type="button" class="chat-tab" role="tab" id="tab-routine" aria-controls="panel-routine" aria-selected="false" tabindex="-1" data-tab="routine">New routine</button>
         </div>
 
-        <div class="chat-thread is-active" data-panel="plateau">
+        <div class="chat-thread is-active" id="panel-plateau" role="tabpanel" aria-labelledby="tab-plateau" tabindex="0" data-panel="plateau">
           <div class="msg-user">Review my last four weeks of Bench Press and let me know if anything has stalled.</div>
           <div class="msg-status"><i></i><span>Read your Syntax workouts · Checked coach.md</span></div>
           <div class="msg-ai">
@@ -99,7 +99,7 @@
           </div>
         </div>
 
-        <div class="chat-thread" data-panel="recovery">
+        <div class="chat-thread" id="panel-recovery" role="tabpanel" aria-labelledby="tab-recovery" tabindex="0" data-panel="recovery" hidden>
           <div class="msg-user">My HRV has been low for three days and I only slept five hours. Please plan tomorrow’s Push Day.</div>
           <div class="msg-status"><i></i><span>Read recent sessions · Updated Up Next on your phone</span></div>
           <div class="msg-ai">
@@ -111,7 +111,7 @@
           </div>
         </div>
 
-        <div class="chat-thread" data-panel="hyrox">
+        <div class="chat-thread" id="panel-hyrox" role="tabpanel" aria-labelledby="tab-hyrox" tabindex="0" data-panel="hyrox" hidden>
           <div class="msg-user">Compare my post-sled 1 km runs over the past month and put a HYROX brick on Saturday.</div>
           <div class="msg-status"><i></i><span>Analyzed 12 run &amp; sled sessions · Updated Up Next</span></div>
           <div class="msg-ai">
@@ -123,7 +123,7 @@
           </div>
         </div>
 
-        <div class="chat-thread" data-panel="routine">
+        <div class="chat-thread" id="panel-routine" role="tabpanel" aria-labelledby="tab-routine" tabindex="0" data-panel="routine" hidden>
           <div class="msg-user">Build a Lower &amp; Sled routine, and add Sled Push if it isn’t in my exercise list yet.</div>
           <div class="msg-status"><i></i><span>Added Sled Push · Saved Lower &amp; Sled routine</span></div>
           <div class="msg-ai">
@@ -144,23 +144,24 @@
           <summary>Manual setup, CLI &amp; 15 MCP tools</summary>
           <div class="ref-body">
             <p class="ref-subhead">Connect a client manually</p>
+            <p class="panel-note">For MCP, add the Syntax CLI to your PATH and replace the example vault path with one your computer can access. If you have access to the SDK repository, you can <a href="build.html#cli">build the CLI from source</a>.</p>
             <div class="connect-box" data-tab-group="manual-setup">
               <div class="tab-bar" role="tablist" aria-label="Manual client setup">
-                <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="m-cc">Claude Code</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-codex">Codex</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-cd">Claude Desktop</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-cursor">Cursor</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="m-siri">iPhone Siri</button>
+                <button type="button" class="tab-btn is-active" role="tab" id="tab-m-cc" aria-controls="panel-m-cc" aria-selected="true" tabindex="0" data-tab="m-cc">Claude Code</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-m-codex" aria-controls="panel-m-codex" aria-selected="false" tabindex="-1" data-tab="m-codex">Codex</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-m-cd" aria-controls="panel-m-cd" aria-selected="false" tabindex="-1" data-tab="m-cd">Claude Desktop</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-m-cursor" aria-controls="panel-m-cursor" aria-selected="false" tabindex="-1" data-tab="m-cursor">Cursor</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-m-siri" aria-controls="panel-m-siri" aria-selected="false" tabindex="-1" data-tab="m-siri">iPhone Siri</button>
               </div>
-              <div class="tab-panel is-active" data-panel="m-cc">
+              <div class="tab-panel is-active" id="panel-m-cc" role="tabpanel" aria-labelledby="tab-m-cc" tabindex="0" data-panel="m-cc">
                 <div class="snippet">
                   <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
 <pre>mkdir -p ~/.claude/skills/syntax
 curl -fsSL https://syntax.fitness/skill/SKILL.md -o ~/.claude/skills/syntax/SKILL.md
-claude mcp add syntax -e SYNTAX_VAULT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Syntax" -- syntax mcp</pre>
+claude mcp add syntax -e SYNTAX_VAULT="/path/to/Syntax" -- syntax mcp</pre>
                 </div>
               </div>
-              <div class="tab-panel" data-panel="m-codex">
+              <div class="tab-panel" id="panel-m-codex" role="tabpanel" aria-labelledby="tab-m-codex" tabindex="0" data-panel="m-codex" hidden>
                 <div class="snippet">
                   <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
 <pre>[mcp_servers.syntax]
@@ -169,7 +170,7 @@ args = ["mcp"]
 env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
                 </div>
               </div>
-              <div class="tab-panel" data-panel="m-cd">
+              <div class="tab-panel" id="panel-m-cd" role="tabpanel" aria-labelledby="tab-m-cd" tabindex="0" data-panel="m-cd" hidden>
                 <div class="snippet">
                   <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
 <pre>{
@@ -183,7 +184,7 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
 }</pre>
                 </div>
               </div>
-              <div class="tab-panel" data-panel="m-cursor">
+              <div class="tab-panel" id="panel-m-cursor" role="tabpanel" aria-labelledby="tab-m-cursor" tabindex="0" data-panel="m-cursor" hidden>
                 <div class="snippet">
                   <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
 <pre>{
@@ -197,8 +198,8 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
 }</pre>
                 </div>
               </div>
-              <div class="tab-panel" data-panel="m-siri">
-                <p class="panel-note" style="margin-bottom:0">Open Apple Shortcuts on iPhone or iPad, tap <strong>+</strong>, and search <strong>Syntax</strong>. Built-in actions read recent workouts, check PRs, or set your Up Next session right on your device.</p>
+              <div class="tab-panel" id="panel-m-siri" role="tabpanel" aria-labelledby="tab-m-siri" tabindex="0" data-panel="m-siri" hidden>
+                <p class="panel-note" style="margin-bottom:0">Open Apple Shortcuts on iPhone or iPad, tap <strong>+</strong>, and search <strong>Syntax</strong>. Syntax’s App Intents let Siri look up recent workouts and personal records (PRs). Dictate the exercise list you want to train, and Syntax saves it to <code>next.md</code> for Up Next.</p>
               </div>
             </div>
 
@@ -224,7 +225,7 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
               <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_coach_show</code>
             </div>
 
-            <p class="small" style="margin-top:20px">Build the CLI from <code>syntax-workout-sdk</code> with <code>cargo build --release -p syntax-cli</code>. <a href="skill/SKILL.md">Raw SKILL.md</a> · <a href="plain-text-fitness.html">Plain-Text Format</a></p>
+            <p class="small" style="margin-top:20px"><a href="skill/SKILL.md">Raw SKILL.md</a> · <a href="plain-text-fitness.html">Plain-Text Format</a></p>
           </div>
         </details>
       </div>

@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=3">
-  <script src="../site.js?v=3"></script>
+  <link rel="stylesheet" href="../style.css?v=5">
+  <script src="../site.js?v=5"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -104,32 +104,36 @@
 
           <h2 id="skills">1. Skills —— 一句话教会任何 AI</h2>
           <p><code>SKILL.md</code> 是一份写给 AI 看的说明书，定义了文件夹结构、五种训练记录模式（含 HYROX 负重推行），以及三条安全底线：用工具算数据不靠心算、绝不静默改写历史、每次写入必须校验。</p>
-          <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">复制</button><pre>Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.</pre></div>
-          <p>把它直接发给 Claude Code、Codex 或任意支持读网页的 AI。它写进 <code>next.md</code> 的课表，会立刻出现在官方 App 首页的 <strong>Up Next</strong>。更多示例见 <a href="ai-coach.html">AI 接入页</a>。</p>
+          <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">复制</button><pre>请阅读 https://syntax.fitness/skill/SKILL.md，帮我复盘 Syntax 里的训练记录。</pre></div>
+          <p>把这段发给能读链接的客户端（如 Claude Code 或 Codex），再授权访问训练库文件夹，或者通过 MCP 接入。它写进 <code>next.md</code> 的课表，会立刻出现在官方 App 首页的 <strong>Up Next</strong>。更多示例见 <a href="ai-coach.html">AI 接入页</a>。</p>
 
           <h2 id="cli">2. CLI 与 MCP —— 精确计算，不靠猜测</h2>
           <p><code>syntax</code> 是本地 Rust 命令行工具，内置 stdio MCP（Model Context Protocol，模型上下文协议）服务，所有命令都支持 <code>--vault</code> 和 <code>--json</code>。</p>
+          <p>从源码构建需要 <a href="https://github.com/login?return_to=%2Fsqminus%2Fsyntax-workout-sdk">GitHub SDK 仓库</a>的访问权限。</p>
           <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">复制</button><pre># 从源码编译
 git clone https://github.com/sqminus/syntax-workout-sdk.git
 cd syntax-workout-sdk &amp;&amp; cargo build --release -p syntax-cli
 
+# 换成你自己的训练库路径
+export SYNTAX_VAULT="/path/to/your/vault"
+
 # 查询、排课与校验
-syntax summary --days 28 --json
-syntax history --exercise "Bench Press" --limit 10 --json
-syntax next set --title "HYROX Brick" \
+./target/release/syntax summary --days 28 --json
+./target/release/syntax history --exercise "Bench Press" --limit 10 --json
+./target/release/syntax next set --title "HYROX Brick" \
   --exercise "Sled Push | 4×25m @ 152kg" \
   --exercise "Running | R1: 1km @ 4:30/km" --json
-syntax validate --strict --json</pre></div>
-          <p>运行 <code>syntax mcp</code> 会直接暴露 15 个工具（<code>syntax_summary</code>、<code>syntax_history</code>、<code>syntax_pr</code>、<code>syntax_next_set</code>、<code>syntax_validate</code> 等）给 Claude Desktop、Cursor、Codex 或 Claude Code：</p>
+./target/release/syntax validate --strict --json</pre></div>
+          <p>在同一目录运行 <code>./target/release/syntax mcp</code>，即可提供 15 个工具（<code>syntax_summary</code>、<code>syntax_history</code>、<code>syntax_pr</code>、<code>syntax_next_set</code>、<code>syntax_validate</code> 等）给 Claude Desktop、Cursor、Codex 或 Claude Code：</p>
           <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">复制</button><pre>claude mcp add syntax \
-  -e SYNTAX_VAULT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Syntax" \
-  -- syntax mcp</pre></div>
+  -e SYNTAX_VAULT="/path/to/your/vault" \
+  -- "$(pwd)/target/release/syntax" mcp</pre></div>
 
           <h2 id="sdk">3. 开源 SDK —— 和官方 App 同一套内核</h2>
-          <p><a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a> 采用 <code>MIT OR Apache-2.0</code> 双协议开源：</p>
+          <p>SDK 采用 <code>MIT OR Apache-2.0</code> 双许可。公开发布的包包括 <a href="https://crates.io/crates/syntax-workout-core">crates.io 上的 Rust 包</a>、<a href="https://registry.npmjs.org/@syntax-workout%2Fsdk">npm 上的 Node.js 包</a>和 <a href="https://pypi.org/project/syntax-workout-sdk/">PyPI 上的 Python 包</a>。查看 <a href="https://github.com/login?return_to=%2Fsqminus%2Fsyntax-workout-sdk">GitHub 上的 SDK 源码</a>需要仓库访问权限。</p>
           <ul>
             <li><strong><code>syntax-workout-markdown</code></strong> —— 保留源码格式的 Markdown 解析与编辑器，自带 Swift / Kotlin 的 UniFFI 绑定，也是我们官方 iOS / Android App 正在运行的同一套内核。</li>
-            <li><strong><code>syntax-workout-core</code></strong> —— 递归训练树模型（常规组、超级组、循环组、AMRAP/EMOM）与校验统计，已发布到 <a href="https://crates.io/crates/syntax-workout-core">crates.io</a>、<a href="https://www.npmjs.com/package/@syntax-workout/sdk">npm</a>（<code>@syntax-workout/sdk</code>）和 <a href="https://pypi.org/project/syntax-workout-sdk/">PyPI</a>（<code>syntax-workout-sdk</code>）。</li>
+            <li><strong><code>syntax-workout-core</code></strong> —— 递归训练树模型（常规组、超级组、循环组、AMRAP/EMOM）与校验统计。</li>
             <li><strong><code>syntax-workout-import</code></strong> —— 将 Strong 或 Hevy 的 CSV 导出转换为干净的 <code>.workout.md</code>。</li>
           </ul>
           <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">复制</button><pre>import { validateWorkout, computeTreeStats } from '@syntax-workout/sdk';
@@ -147,7 +151,7 @@ if (validateWorkout(json).length === 0) {
             <li><strong>Obsidian 或无界面：</strong>直接放进 Obsidian 管理，或者手机只当健身房里的静音记录板，复盘和排课全在 AI 对话里完成。</li>
           </ul>
           <p>好的个人软件应该像一本活页笔记本，而不是带围墙的花园。喜欢我们的封面就继续用，想换一套自己的封面也随时欢迎——里面的记录永远属于你。</p>
-          <p class="small">—— Yuanjia · <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a> · <a href="../skill/SKILL.md">SKILL.md 原文</a> · <a href="plain-text-fitness.html">纯文本格式说明</a></p>
+          <p class="small">—— Yuanjia · <a href="../skill/SKILL.md">SKILL.md 原文</a> · <a href="plain-text-fitness.html">纯文本格式说明</a></p>
         </div>
       </div>
     </section>

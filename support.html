@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="site.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="site.js?v=5"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,11 +95,11 @@
     <section class="section tight">
       <div class="wrap">
         <div class="cards">
-          <a class="card" href="https://github.com/yuanjiadesu/syntax-site/issues" target="_blank" rel="noopener">
+          <a class="card" href="https://github.com/sqminus/syntax-site/issues" target="_blank" rel="noopener">
             <span class="no">PUBLIC · GITHUB</span>
             <h3>Open a GitHub issue</h3>
             <p>Best for bug reports and feature ideas. Please include your device, OS version, Syntax version (from Settings), and steps to reproduce—and leave out any private data.</p>
-            <span class="go">github.com/yuanjiadesu/syntax-site/issues →</span>
+            <span class="go">github.com/sqminus/syntax-site/issues →</span>
           </a>
           <a class="card" href="mailto:support@syntax.fitness">
             <span class="no">PRIVATE · EMAIL</span>
@@ -120,7 +120,7 @@
         <div class="faq">
           <details>
             <summary>My workouts aren't showing up on my other device.</summary>
-            <div class="answer"><p>Check that both devices use the same Apple ID with iCloud Drive turned on (Settings › your name › iCloud › iCloud Drive). Then open the Files app to confirm the <code>Syntax</code> folder has finished downloading. If you picked a custom vault folder (your workout folder) in Syntax Settings, select that same folder on both devices.</p></div>
+            <div class="answer"><p>The default vault is local in Files › On My iPhone (or On My iPad) › Syntax. To sync with iCloud, copy your training files to iCloud Drive and use the system folder picker in Syntax Settings to select that same iCloud folder on each device. Check that both devices use the same Apple ID with iCloud Drive enabled and that the files have finished syncing in Files.</p></div>
           </details>
           <details>
             <summary>The rest timer doesn't appear on the Lock Screen.</summary>
@@ -132,7 +132,7 @@
           </details>
           <details>
             <summary>I want to use my Obsidian vault.</summary>
-            <div class="answer"><p>Open Syntax Settings, tap Vault folder, and pick a folder inside your Obsidian vault. Make sure the Files app can reach that folder (for example, in iCloud Drive).</p></div>
+            <div class="answer"><p>Open Syntax Settings, tap Vault folder, and use the system folder picker to choose any folder in your Obsidian vault that is accessible in Files.</p></div>
           </details>
         </div>
 
@@ -144,7 +144,7 @@
           </details>
           <details>
             <summary>Workouts aren't appearing in Health Connect.</summary>
-            <div class="answer"><p>Allow writing exercise data in Health Connect › App permissions › Syntax. Syntax only writes workouts you finish after granting permission.</p></div>
+            <div class="answer"><p>First check that the Health Connect provider is available. On Android 14 or later, search for Health Connect in system Settings. On older supported versions, install or update the Health Connect app. Turn on Health Connect in Syntax Settings, then allow writing exercise data in Health Connect › App permissions › Syntax. Only workouts you finish after setup are written.</p></div>
           </details>
           <details>
             <summary>Syncing with Syncthing, Obsidian or Git.</summary>
@@ -160,7 +160,7 @@
           </details>
           <details>
             <summary>How do I connect an AI agent?</summary>
-            <div class="answer"><p>Follow the one-line setup on <a href="ai-coach.html">Connect Your AI</a>, or use the <code>syntax</code> CLI (command-line tool) and <code>syntax mcp</code> server. You can also check the <a href="faq.html">FAQ</a>.</p></div>
+            <div class="answer"><p>Start with the prompt on <a href="ai-coach.html">Connect Your AI</a>, then give your client access to the vault folder or connect it through the local <code>syntax mcp</code> server. You can also check the <a href="faq.html">FAQ</a>.</p></div>
           </details>
         </div>
       </div>

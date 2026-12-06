@@ -13,8 +13,9 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Shared Routine — Syntax Fitness">
   <meta name="twitter:description" content="Someone shared a workout routine with you on Syntax. Open to start training.">
-  <link rel="icon" type="image/png" href="/images/favicon.png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -82,6 +83,11 @@
     .exercises div {
       padding: 4px 0;
       color: var(--ink-2);
+    }
+    .store-status {
+      margin: 0 0 12px;
+      color: var(--ink-2);
+      font-size: 14px;
     }
     .btn {
       display: block;
@@ -183,15 +189,7 @@
       // Update page title
       document.title = name + ' — Syntax';
 
-      // App store links
-      var iOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
       var android = /Android/.test(navigator.userAgent);
-      var storeUrl = iOS
-        ? 'https://apps.apple.com/app/syntax-workout-tracker/id6759859329'
-        : android
-          ? 'https://play.google.com/apps/internaltest/4701061349251878084'
-          : 'https://apps.apple.com/app/syntax-workout-tracker/id6759859329';
-      var storeLabel = iOS ? 'Get on App Store' : android ? 'Get on Google Play' : 'Download Syntax';
 
       // Universal Links (iOS) / App Links (Android) handle app-installed case
       // before the page loads. If we reach here, show the card.
@@ -224,11 +222,18 @@
         });
         container.appendChild(exList);
 
-        var btn = document.createElement('a');
-        btn.className = 'btn';
-        btn.href = storeUrl;
-        btn.textContent = storeLabel;
-        container.appendChild(btn);
+        if (android) {
+          var status = document.createElement('p');
+          status.className = 'store-status';
+          status.textContent = 'Android — coming to Google Play (APK / testing available)';
+          container.appendChild(status);
+        } else {
+          var btn = document.createElement('a');
+          btn.className = 'btn';
+          btn.href = 'https://apps.apple.com/app/syntax-fitness/id6759859329';
+          btn.textContent = 'Download on the App Store';
+          container.appendChild(btn);
+        }
 
         var btnSecondary = document.createElement('a');
         btnSecondary.className = 'btn btn-secondary';

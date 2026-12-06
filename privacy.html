@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="site.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="site.js?v=5"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -88,7 +88,7 @@
       <div class="wrap">
         <div class="eyebrow">Legal</div>
         <h1 class="display">Privacy Policy</h1>
-        <p class="lede">Syntax does not collect your data. Your workouts stay on your device or in storage you choose, and I never see them.</p>
+        <p class="lede">Syntax keeps your workouts on your device or in storage you choose. This policy explains what happens when you use optional integrations, open a share link, or email support.</p>
       </div>
     </section>
 
@@ -110,50 +110,43 @@
           </ul>
         </aside>
         <div class="prose">
-          <div class="legal-meta"><span>Effective date: December 2, 2026</span><span>Applies to: Syntax for iOS, iPadOS &amp; Android, and syntax.fitness</span></div>
+          <div class="legal-meta"><span>Effective date: December 6, 2026</span><span>Applies to: Syntax for iOS, iPadOS &amp; Android, and syntax.fitness</span></div>
 
           <h2 id="summary">Summary</h2>
-          <p>Syntax keeps your training data under your control and never sends it to me. This policy covers the Syntax Fitness apps for iOS, iPadOS, and Android (“Syntax”) and this website.</p>
+          <p>Syntax 2.0 keeps your training data under your control. This policy covers the Syntax Fitness apps for iOS, iPadOS, and Android (“Syntax”) and this website.</p>
           <ul>
             <li><strong>No Syntax servers.</strong> I run no servers that receive your workouts or personal data.</li>
             <li><strong>No accounts.</strong> You never sign up or log in.</li>
             <li><strong>No tracking or ads.</strong> Syntax includes no analytics, crash-reporting, or advertising SDKs.</li>
-            <li><strong>No account or ads.</strong> Syntax never asks you to sign up and shows no advertising.</li>
-            <li><strong>No selling or sharing.</strong> I hold no personal data, so I have nothing to sell or share.</li>
+            <li><strong>No selling or sharing for advertising.</strong> I do not sell personal data or share it for advertising.</li>
           </ul>
 
           <h2 id="collect">What I collect</h2>
-          <p>Nothing. Syntax never collects, sends, or saves your personal data on any system I control. I cannot see your workouts, routines, body metrics, health data, or settings.</p>
+          <p>Syntax has no backend that receives your workouts, routines, body metrics, health data, or settings. If you email <a href="mailto:support@syntax.fitness">support@syntax.fitness</a>, I receive your email address, message, and any attachments you send. I keep that correspondence as needed to respond and follow up. You can ask me to delete it at the same address.</p>
 
           <h2 id="storage">Where your data lives</h2>
-          <p>Syntax saves everything you log as plain-text files—Markdown (simple human-readable text) and JSON—inside a folder you choose, called your “vault.” It also saves a few app preferences on your device, like your weight units, default rest time, vault location, and Apple Health setting.</p>
+          <p>Syntax saves what you log as Markdown and JSON files in a folder called your vault. App preferences, including weight units, default rest time, vault location, and health export settings, are stored locally.</p>
           <ul>
-            <li><strong>iOS &amp; iPadOS:</strong> By default, Syntax creates a <code>Syntax</code> folder in your iCloud Drive. Apple runs iCloud Drive under your Apple ID settings and Apple’s privacy policy; I have no access to it. You can pick any other folder in Settings, including one stored only on your device.</li>
-            <li><strong>Android:</strong> By default, Syntax saves your vault locally in the app’s storage. You can pick any other folder using Android’s Storage Access Framework (Android’s system folder picker), which grants Syntax access to that folder alone.</li>
-            <li>If you sync your vault with another service (iCloud Drive, Obsidian Sync, Syncthing, Git, or a cloud drive), that service handles your files under its own terms and privacy policy.</li>
+            <li><strong>iOS &amp; iPadOS:</strong> The default vault is stored locally and accessible in Files under On My iPhone (or On My iPad) › Syntax. In Syntax Settings, use the system folder picker to choose any folder in iCloud Drive or Obsidian.</li>
+            <li><strong>Android:</strong> The default vault is stored locally in the app. Use Android’s system folder picker to choose a shared folder and give Syntax access to it.</li>
+            <li><strong>Optional sync:</strong> Your chosen sync or backup service, such as iCloud Drive or Obsidian Sync, handles copies under its own terms and privacy policy.</li>
           </ul>
-          <p>Delete your files—or delete the app and its local storage—and your data is gone. I keep no copy.</p>
+          <p>Deleting a workout in Syntax can leave a hidden <code>.trash-…</code> file in the vault. To remove it permanently from the vault, delete the corresponding trash file with a file manager that can show hidden files. Uninstalling removes app-local storage. Delete separate copies from your chosen folder, sync service, backups, Apple Health, or Health Connect wherever they were saved. Revoking health permissions stops future writes and leaves existing records in the health app until you delete them there.</p>
 
           <h2 id="healthkit">Apple HealthKit (iOS &amp; iPadOS)</h2>
-          <p>Syntax only writes finished workouts to Apple Health—it never reads your health data. If you turn on Apple Health in Settings, Syntax uses Apple HealthKit (Apple’s on-device health store) to save the workout type, start and end time, and duration when you finish a session.</p>
-          <ul>
-            <li><strong>Write-only access.</strong> Syntax never reads any data from Apple Health.</li>
-            <li><strong>On-device only.</strong> Apple’s Health app keeps this data on your device. Syntax never sends it to me or any third party, and never uses it for ads, marketing, or data mining.</li>
-            <li><strong>Easy to revoke.</strong> Turn it off in Syntax Settings, or revoke access anytime in iOS Settings › Health › Data Access &amp; Devices › Syntax (or Settings › Privacy &amp; Security › Health).</li>
-          </ul>
+          <p>If enabled and authorized, Syntax uses write-only HealthKit access to save completed workouts to Apple Health. It writes workout sessions (activity type, start and end times, and duration) plus eligible distance samples for walking or running, cycling, and rowing where supported.</p>
+          <p>Syntax writes these records on the device and does not read them back or send them to a Syntax server. Apple governs Apple Health iCloud sync and backup under its own privacy policy and your settings.</p>
+          <p>Turn off Apple Health in Syntax Settings or revoke permissions in iOS Settings › Health › Data Access &amp; Devices › Syntax. Use the Health app to delete previously written workouts and distance samples.</p>
 
           <h2 id="health-connect">Health Connect (Android)</h2>
-          <p>Syntax only writes finished workouts to Health Connect—it never reads your health data. If you grant permission, Syntax saves your completed workouts to Android’s Health Connect as exercise sessions.</p>
-          <ul>
-            <li><strong>Write-only access.</strong> Syntax never reads any data from Health Connect.</li>
-            <li><strong>On-device only.</strong> Health Connect keeps this data on your device. Syntax never sends it to me or any third party, and never uses it for ads.</li>
-            <li><strong>Easy to revoke.</strong> Revoke access anytime in Health Connect › App permissions › Syntax.</li>
-          </ul>
+          <p>When enabled and authorized, Syntax uses write-only access to save completed workouts as exercise session records in Android Health Connect. Each record includes the workout title, start and end timestamps and their time-zone offsets, exercise type, device metadata, and a client record ID.</p>
+          <p>Syntax writes the records on the device and does not read them back or send them to a Syntax server. Google governs Health Connect backup and export under its own privacy policy and your settings.</p>
+          <p>Turn off Health Connect in Syntax Settings, or revoke access in Health Connect › App permissions › Syntax. Use Health Connect’s data controls to delete records already written.</p>
           <p>Syntax follows Apple HealthKit and Android Health Connect policies, including their limited-use rules.</p>
 
           <h2 id="intents">App Intents, Siri, Shortcuts &amp; Live Activities</h2>
-          <p>Siri, Shortcuts, and Live Activities all run locally on your device. On iOS and iPadOS, Syntax provides App Intents so you can check recent workouts, look up PRs, or set your next session through Siri and Shortcuts. Apple handles your voice request under Apple’s privacy policy; Syntax only receives the action and its parameters.</p>
-          <p>The rest timer can also appear as a Live Activity on your Lock Screen and Dynamic Island. Syntax updates it locally and runs no push-notification server.</p>
+          <p>On iPhone and iPad, Syntax’s App Intents query recent workouts and personal records (PRs) from the local vault, or save an exercise list you dictate to <code>next.md</code> for Up Next. Apple handles Siri speech and requests under its own privacy policy. Syntax receives the action and its parameters.</p>
+          <p>Syntax updates the rest timer on the Lock Screen and Dynamic Island locally through Live Activities. Syntax runs no push-notification server.</p>
 
           <h2 id="ai">External AI tools, the CLI, and MCP</h2>
           <p>Syntax has no built-in AI and sends nothing to AI providers. If you want AI coaching, you can connect your own tools (like Claude, ChatGPT, Codex, or Cursor) directly to your vault, or use the open-source <code>syntax</code> CLI (command-line tool) and its <code>syntax mcp</code> server (Model Context Protocol, a local bridge that lets AI apps read your vault).</p>
@@ -162,12 +155,16 @@
             <li>Any AI tool you connect handles the files you share under its own terms and privacy policy. Please check those policies before sharing training or health notes.</li>
           </ul>
 
+          <p><strong>Syntax 1.x:</strong> The legacy app offered optional built-in AI through a proxy and subscriptions. Both were removed in Syntax 2.0.</p>
+
           <h2 id="website">This website</h2>
           <p>This website sets no cookies and runs no analytics. I host syntax.fitness as a static site on GitHub Pages and load the IBM Plex Mono font from Google Fonts, so GitHub and Google may see standard technical details like your IP address under their own policies. Your light or dark theme choice stays in your browser’s local storage.</p>
 
+          <p>When you open a routine share link, the browser decodes the routine from the <code>/share/?r=…</code> URL. The <code>r</code> query parameter contains the encoded routine and may appear in the static host’s request logs. GitHub manages those logs and their retention under its own privacy policy. You can remove a link from places you control, such as messages or browser history, and contact the hosting provider about its logs. I do not maintain a routine database.</p>
+
           <h2 id="rights">Your choices and rights</h2>
-          <p>You already control all your data, because I hold none of it. There is nothing for me to access, correct, export, or delete on your behalf. Privacy laws like the GDPR and CCPA give you rights over data companies hold; I do not collect, sell, or share personal information.</p>
-          <p>Syntax is not aimed at children under 13, and I do not knowingly collect data from anyone.</p>
+          <p>You can access, correct, export, or delete your vault files directly. To ask about privacy or request access to, correction of, or deletion of support correspondence, email <a href="mailto:support@syntax.fitness">support@syntax.fitness</a>. For copies held by a provider, use its data controls or contact it directly.</p>
+          <p>Syntax is not aimed at children under 13. I do not knowingly collect personal information from children under 13.</p>
 
           <h2 id="changes">Changes</h2>
           <p>If I update this policy, I will post the new version here and update the effective date. If a future version of Syntax ever handles data differently, I will explain it here before shipping it.</p>

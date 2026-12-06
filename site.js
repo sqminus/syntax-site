@@ -58,6 +58,19 @@
     setShots(resolved(theme));
   }
 
+  function selectTab(selected) {
+    var group = selected.closest('[data-tab-group]');
+    group.querySelectorAll('[data-tab]').forEach(function (tab) {
+      var active = tab === selected;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', active);
+      tab.tabIndex = active ? 0 : -1;
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
+  }
+
   if (stored() !== 'auto') root.setAttribute('data-theme', stored());
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -112,6 +125,7 @@
         img.classList.add('theme-shot');
         var mode = resolved(stored());
         img.setAttribute('src', mode === 'dark' ? dark : light);
+        img.alt = tab.getAttribute('data-alt');
         var tabs = box.querySelectorAll('[data-demo-screen]');
         for (var t = 0; t < tabs.length; t++) {
           var active = tabs[t] === tab;
@@ -136,6 +150,7 @@
         if (shot) {
           targetImg.classList.remove('theme-shot');
           targetImg.setAttribute('src', shot);
+          targetImg.alt = dot.getAttribute('data-alt');
         }
         var allDots = document.querySelectorAll('[data-demo-palette]');
         for (var p = 0; p < allDots.length; p++) {
@@ -166,20 +181,7 @@
     /* generic interactive tabs (AI client switcher & prompt studio) */
     var tabBtn = e.target.closest('[data-tab]');
     if (tabBtn) {
-      var group = tabBtn.closest('[data-tab-group]');
-      var key = tabBtn.getAttribute('data-tab');
-      if (group && key) {
-        var btns = group.querySelectorAll('[data-tab]');
-        for (var b = 0; b < btns.length; b++) {
-          var onBtn = btns[b].getAttribute('data-tab') === key;
-          btns[b].classList.toggle('is-active', onBtn);
-          btns[b].setAttribute('aria-selected', onBtn ? 'true' : 'false');
-        }
-        var panels = group.querySelectorAll('[data-panel]');
-        for (var n = 0; n < panels.length; n++) {
-          panels[n].classList.toggle('is-active', panels[n].getAttribute('data-panel') === key);
-        }
-      }
+      selectTab(tabBtn);
       return;
     }
 
@@ -209,6 +211,24 @@
   });
 
   document.addEventListener('keydown', function (e) {
+    var tab = e.target.closest('[data-tab]');
+    if (tab) {
+      var tabs = Array.from(tab.closest('[role="tablist"]').querySelectorAll('[data-tab]'));
+      var index = tabs.indexOf(tab);
+      var next;
+      switch (e.key) {
+        case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break;
+        case 'ArrowRight': next = (index + 1) % tabs.length; break;
+        case 'Home': next = 0; break;
+        case 'End': next = tabs.length - 1; break;
+      }
+      if (next !== undefined) {
+        e.preventDefault();
+        selectTab(tabs[next]);
+        tabs[next].focus();
+        return;
+      }
+    }
     if (e.key === 'Escape') {
       var navLinks = document.getElementById('nav-links');
       var burger = document.getElementById('nav-burger');
