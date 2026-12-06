@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>隐私政策 — Syntax</title>
-  <meta name="description" content="Syntax Fitness 隐私政策。你的数据留在你的设备上。无服务器、无云同步、无数据分析。AI 教练功能为可选项，通过安全通道传输。">
+  <meta name="description" content="Syntax 2.0 隐私政策。训练记录以本地 Markdown 文件保存。了解健康数据权限，以及连接外部 AI 助手时如何处理数据。">
   <link rel="canonical" href="https://syntax.fitness/zh/privacy.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/privacy.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/privacy.html">
@@ -12,10 +12,10 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syntax.fitness/zh/privacy.html">
   <meta property="og:title" content="隐私政策 — Syntax Fitness">
-  <meta property="og:description" content="你的数据留在你的设备上。无服务器、无云同步、无数据分析。">
+  <meta property="og:description" content="Syntax 2.0 隐私政策。训练记录以本地 Markdown 文件保存。了解健康数据权限，以及连接外部 AI 助手时如何处理数据。">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="隐私政策 — Syntax Fitness">
-  <meta name="twitter:description" content="你的数据留在你的设备上。无服务器、无云同步、无数据分析。">
+  <meta name="twitter:description" content="Syntax 2.0 隐私政策。训练记录以本地 Markdown 文件保存。了解健康数据权限，以及连接外部 AI 助手时如何处理数据。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -86,38 +86,22 @@
 
   <main class="content">
     <h1>隐私政策</h1>
-    <p class="subtitle">生效日期：2026 年 2 月 28 日</p>
+    <p class="subtitle">适用于 Syntax 2.0</p>
 
     <h2>## 概述</h2>
-    <p>Syntax 将所有训练数据存储在你的设备本地。我们不提供云同步、不收集数据分析、不投放广告。如果你启用可选的 AI 教练，消息会通过安全代理发送给 AI 提供商（详见下方 AI 功能部分）。</p>
+    <p>Syntax 2.0 将训练记录保存为设备上的 Markdown 文件。应用免费、无订阅、无账号、无广告、无付费墙。</p>
 
     <h2>## 数据存储</h2>
-    <p>所有训练记录、训练计划、设置和历史数据均存储在你的设备本地。Syntax 不会将任何数据上传到任何云服务。</p>
+    <p>训练记录和例程保存在你的训练库中，应用设置保存在本地。Syntax 没有云端后端。如果你将训练库存放在 iCloud Drive 等同步文件夹中，文件由该服务按其条款同步。</p>
 
-    <h2>## Apple HealthKit</h2>
-    <p>经你授权后，Syntax 可以读取和写入 Apple Health 数据：</p>
-    <ul>
-      <li><strong>读取：</strong>训练历史和心率数据，方便你在一处查看所有训练记录。</li>
-      <li><strong>写入：</strong>你在 Syntax 中记录的力量训练，使其与你的其他运动一起显示在 Apple Health 中。</li>
-    </ul>
-    <p>HealthKit 数据仅在设备上访问，Syntax 不会将其发送到外部服务器。你可以随时在"设置 &gt; 健康 &gt; 数据访问"中撤销 HealthKit 权限。</p>
+    <h2>## Apple HealthKit 和 Health Connect</h2>
+    <p>经你授权后，Syntax 可以将完成的训练写入 iOS 的 Apple Health 或 Android 的 Health Connect。你可以在相应系统设置中撤销授权。</p>
 
-    <h2>## AI 功能</h2>
-    <p>Syntax 包含一个可选的 AI 教练，由 Google Gemini 驱动。当你使用 AI 教练时：</p>
-    <ul>
-      <li>你发送的消息（可能包含训练上下文）会通过我们的安全代理转发给 AI 服务商。</li>
-      <li>我们不会在服务器上存储或记录你的 AI 对话。</li>
-      <li>消息由 Google Gemini 处理。请参阅 <a href="https://ai.google.dev/terms" target="_blank" rel="noopener">Google 的 AI 条款</a>以了解其数据处理方式。</li>
-    </ul>
-
-    <h2>## 订阅与购买</h2>
-    <p>Syntax Pro 订阅完全由 Apple（App Store）或 Google（Play Store）处理。我们不收集或存储你的支付信息。订阅状态通过平台原生 API 在设备上验证。</p>
+    <h2>## 外部 AI 助手</h2>
+    <p>Syntax 没有内置 AI 聊天或云端代理。你可以授权自己选用的外部 AI 助手读取训练记录和 <code>coach.md</code>，并将下次训练写入 <code>next.md</code>。如果你选择分享训练库中的文件，相关 AI 提供商会按自己的条款和隐私政策处理数据。</p>
 
     <h2>## 数据分析与追踪</h2>
     <p>Syntax 不包含任何分析 SDK、追踪像素、广告框架或崩溃报告工具。我们不收集任何使用数据。</p>
-
-    <h2>## 第三方服务</h2>
-    <p>除了你自行配置的可选 AI 服务和 Apple HealthKit 之外，Syntax 不与任何第三方服务集成。</p>
 
     <h2>## 儿童隐私</h2>
     <p>Syntax 不会有意收集任何人的信息，包括 13 岁以下的儿童。</p>

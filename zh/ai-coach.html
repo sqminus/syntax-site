@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI 健身教练 — Syntax 如何用 AI 规划你的训练</title>
-  <meta name="description" content="Syntax 的 AI 教练会阅读你的训练历史，为你编写个性化训练计划。不是模板引擎，而是真正了解你训练的对话式 AI。">
+  <title>连接外部 AI 教练 — Syntax 2.0</title>
+  <meta name="description" content="用开源 Rust SDK、CLI 或 MCP 服务器将外部 AI 助手连接到 Syntax 训练库。通过 coach.md 提供训练背景，通过 next.md 把训练计划带回应用。">
   <link rel="canonical" href="https://syntax.fitness/zh/ai-coach.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/ai-coach.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syntax.fitness/zh/ai-coach.html">
-  <meta property="og:title" content="AI 健身教练 — Syntax 如何用 AI 规划你的训练">
-  <meta property="og:description" content="一个对话式 AI，能读取你的训练历史并编写真正的训练计划——而非模板。">
-  <meta property="og:image" content="https://syntax.fitness/images/screen-ai.png">
+  <meta property="og:title" content="连接外部 AI 教练 — Syntax 2.0">
+  <meta property="og:description" content="用开源 Rust SDK、CLI 或 MCP 服务器将外部 AI 助手连接到 Syntax 训练库。通过 coach.md 提供训练背景，通过 next.md 把训练计划带回应用。">
+  <meta property="og:image" content="https://syntax.fitness/images/screen-workout.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI 健身教练 — Syntax Fitness">
-  <meta name="twitter:description" content="一个对话式 AI，能读取你的训练历史并编写真正的训练计划——而非模板。">
-  <meta name="twitter:image" content="https://syntax.fitness/images/screen-ai.png">
+  <meta name="twitter:title" content="连接外部 AI 教练 — Syntax 2.0">
+  <meta name="twitter:description" content="用开源 Rust SDK、CLI 或 MCP 服务器将外部 AI 助手连接到 Syntax 训练库。通过 coach.md 提供训练背景，通过 next.md 把训练计划带回应用。">
+  <meta name="twitter:image" content="https://syntax.fitness/images/screen-workout.png">
   <link rel="icon" type="image/png" href="../images/favicon.png">
   <link rel="apple-touch-icon" href="../images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,7 +188,8 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "AI 教练如何运作",
+    "name": "连接外部 AI 教练 — Syntax 2.0",
+    "description": "用开源 Rust SDK、CLI 或 MCP 服务器将外部 AI 助手连接到 Syntax 训练库。通过 coach.md 提供训练背景，通过 next.md 把训练计划带回应用。",
     "url": "https://syntax.fitness/zh/ai-coach.html",
     "isPartOf": {
       "@type": "WebSite",
@@ -239,15 +240,16 @@
 
     <!-- page header -->
     <section class="page-header">
-      <h1>AI 教练如何运作</h1>
+      <h1>用你自己的 AI 制定训练计划</h1>
     </section>
 
     <hr class="sep" style="margin-top:40px;">
 
-    <!-- not a template engine -->
+    <!-- external agents -->
     <section class="section">
-      <h2>不是模板引擎</h2>
-      <p>Syntax 的 AI 教练是一个对话式 AI，能读取你真实的训练历史——每一组、每个动作、每次训练。它了解你可用的器械、近期训练量和目标。当它编写训练计划时，写出的是真正属于你的计划。</p>
+      <h2>连接外部 AI 助手</h2>
+      <p>Syntax 2.0 是一款在本地保存 Markdown 文件的原生训练记录工具，没有内置 AI 聊天，也没有云端代理。</p>
+      <p>Claude、ChatGPT、Codex、Gemini、Grok 等外部 AI 助手，只要能访问本地文件，就可以直接使用你的训练库。你也可以通过开源 Rust SDK <code>syntax-workout-sdk</code> 提供的 <code>syntax</code> CLI 或 <code>syntax mcp</code> 服务器连接。</p>
     </section>
 
     <hr class="sep">
@@ -256,74 +258,65 @@
     <section class="section">
       <h2>运作方式</h2>
       <ul class="flow-list">
-        <li>用自然语言告诉它你的需求——"给我安排一个 30 分钟的腿部训练"或"上肢推的动作，今天只有哑铃"</li>
-        <li>它会读取你的训练历史并了解你的器械</li>
-        <li>它用 markdown 格式编写结构化训练计划——热身组、正式组、RPE 目标、休息建议</li>
-        <li>你点击即可立即开始训练</li>
+        <li>将 AI 助手连接到训练库，让它读取 <code>workouts/</code> 中的训练历史。</li>
+        <li>在 <code>coach.md</code> 中写下你的目标、器材、偏好和需要注意的事项。</li>
+        <li>请助手把下次训练的动作和目标写入 <code>next.md</code>。</li>
+        <li>打开 Syntax，点按「Up Next」开始训练。</li>
       </ul>
 
       <div class="phones-row">
         <div class="phone-col">
           <div class="phone-frame">
-            <img src="../images/screen-ai-ask.png" alt="用自然语言向 AI 教练请求训练计划">
+            <img src="../images/screen-ai-ask.png" alt="旧版应用截图 · 提问">
           </div>
-          <div class="phone-caption">用自然语言提问</div>
+          <div class="phone-caption">旧版应用截图 · 提问</div>
         </div>
         <div class="phone-col">
           <div class="phone-frame">
-            <img src="../images/screen-ai.png" alt="AI 教练回复的结构化训练计划">
+            <img src="../images/screen-ai.png" alt="旧版应用截图 · 训练计划">
           </div>
-          <div class="phone-caption">获得结构化训练计划</div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="sep">
-
-    <!-- personas -->
-    <section class="section">
-      <h2>六种教练风格</h2>
-      <p>选择最能激励你训练的风格，随时可以切换。</p>
-      <div class="points" style="margin-top:24px;">
-        <div class="point"><strong>默认教练</strong> <span>均衡、以数据为基础的指导</span></div>
-        <div class="point"><strong>铁血教官</strong> <span>严厉督促，没有借口</span></div>
-        <div class="point"><strong>禅宗大师</strong> <span>平和、专注、重视恢复</span></div>
-        <div class="point"><strong>数据狂人</strong> <span>痴迷数据，精于分析</span></div>
-        <div class="point"><strong>能量炸弹</strong> <span>充满激情，全力鼓舞</span></div>
-        <div class="point"><strong>运动科学家</strong> <span>循证训练，引用研究</span></div>
-      </div>
-      <p style="margin-top:16px;">你也可以直接编辑 <code style="font-size:14px; background:var(--surface-1); padding:2px 6px; border-radius:3px;">coach.md</code> 来完全自定义教练风格——重写系统提示词、改变训练理念，让它完全成为你自己的教练。</p>
-
-      <div class="phones-row">
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="../images/screen-ai-persona.png" alt="六种教练风格选择器">
-          </div>
-          <div class="phone-caption">选择教练风格</div>
-        </div>
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="../images/screen-ai-coach-md.png" alt="可编辑的 coach.md 系统提示词">
-          </div>
-          <div class="phone-caption">或直接编辑 coach.md</div>
+          <div class="phone-caption">旧版应用截图 · 训练计划</div>
         </div>
       </div>
     </section>
 
     <hr class="sep">
 
-    <!-- memory -->
+    <!-- training profile -->
     <section class="section">
-      <h2>教练记忆</h2>
-      <p>AI 教练会跨对话记住你。你的个人资料、训练偏好、伤病情况、目标和训练模式都存储在手机上的 <code style="font-size:14px; background:var(--surface-1); padding:2px 6px; border-radius:3px;">memory.md</code> 文件中——纯文本，完全可编辑。</p>
-      <p>教练会随着时间推移逐渐了解你的情况，无需你反复说明。而且因为它是一个 markdown 文件，你可以阅读、编辑或删除它记住的任何内容。</p>
+      <h2>coach.md 存放训练背景</h2>
+      <p>用文本编辑器维护 <code>coach.md</code>。更换 AI 助手时，可以让新助手读取同一份档案，继续使用你的目标、训练偏好和器材清单。</p>
 
       <div class="phones-row">
         <div class="phone-col">
           <div class="phone-frame">
-            <img src="../images/screen-ai-memory.png" alt="AI 记忆文件，显示用户资料、偏好和目标">
+            <img src="../images/screen-ai-persona.png" alt="旧版应用截图 · 教练设置">
           </div>
-          <div class="phone-caption">memory.md — 完全可编辑</div>
+          <div class="phone-caption">旧版应用截图 · 教练设置</div>
+        </div>
+        <div class="phone-col">
+          <div class="phone-frame">
+            <img src="../images/screen-ai-coach-md.png" alt="旧版应用截图 · 编辑训练背景">
+          </div>
+          <div class="phone-caption">旧版应用截图 · 编辑训练背景</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="sep">
+
+    <!-- next workout -->
+    <section class="section">
+      <h2>next.md 定义下次训练</h2>
+      <p>把文件放在训练库根目录。文件第一行是训练标题，在 <code>## Exercises</code> 标题下每行列一个动作，例如 <code>- Bench Press | 3 × 5</code>。</p>
+      <p>你可以先检查或修改文件，再打开 Syntax 开练。训练结束后，记录会保存到 <code>workouts/</code>。</p>
+
+      <div class="phones-row">
+        <div class="phone-col">
+          <div class="phone-frame">
+            <img src="../images/screen-ai-memory.png" alt="旧版应用截图 · 训练档案">
+          </div>
+          <div class="phone-caption">旧版应用截图 · 训练档案</div>
         </div>
       </div>
     </section>
@@ -332,30 +325,30 @@
 
     <!-- privacy -->
     <section class="section">
-      <h2>你的数据保持私密</h2>
-      <p>AI 教练不等于云存储。当你发送消息时，它通过安全代理路由到 AI 提供商。我们的服务器上不会存储任何内容。你的训练数据永远不会离开你的设备——AI 只能看到你在当次对话中发送的内容。</p>
-      <p>详细信息请阅读我们的<a href="privacy.html">隐私政策</a>。</p>
+      <h2>你决定分享哪些数据</h2>
+      <p>训练文件由 Syntax 保存在你选择的位置。授权外部 AI 助手访问时，对方可能根据自身条款处理你分享的数据。</p>
+      <p>详情请见<a href="privacy.html">隐私政策</a>。</p>
     </section>
 
     <hr class="sep">
 
-    <!-- pricing -->
+    <!-- free app -->
     <section class="section">
-      <h2>价格</h2>
-      <p>AI 教练是 Syntax Pro 的一部分——每月 $3.99 或每年 $29.99。免费版包含无限训练记录且无广告。Pro 版解锁 AI 教练、教练风格等更多功能。</p>
+      <h2>Syntax 免费</h2>
+      <p>无订阅、无账号、无广告、无付费墙。</p>
     </section>
 
     <hr class="sep">
 
     <!-- download CTA -->
     <section class="closing">
-      <p class="closing-text">一个真正了解你训练的教练。</p>
+      <p class="closing-text">与你的 AI 助手一起训练。</p>
       <div class="closing-badges">
         <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" target="_blank" rel="noopener">
           <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" style="height:44px;">
         </a>
         <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" style="height:64px;margin:-10px -12px;">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="在 Google Play 参加 Android 测试" style="height:64px;margin:-10px -12px;">
         </a>
       </div>
     </section>

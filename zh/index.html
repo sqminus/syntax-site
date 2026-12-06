@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Syntax — 纯文本训练记录器</title>
-  <meta name="description" content="一款快速、极简的训练记录器，将你的训练数据以纯文本保存。无需注册账户，无需云端，数据完全留在你的手机上。">
+  <title>Syntax 2.0 — 免费的纯文本训练记录工具</title>
+  <meta name="description" content="Syntax 2.0 是免费、快速、本地优先的 iOS 和 Android 原生训练记录工具。训练以 Markdown 文件保存。无订阅、无账号、无广告、无付费墙。">
   <link rel="canonical" href="https://syntax.fitness/zh/">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/">
@@ -12,14 +12,14 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syntax.fitness/zh/">
-  <meta property="og:title" content="Syntax — 纯文本训练记录器，内置 AI 教练">
-  <meta property="og:description" content="一款快速、极简的训练记录器，每一组都以纯文本保存。内置 AI 教练。无需账户，无需云端，数据留在你的手机上。">
+  <meta property="og:title" content="Syntax 2.0 — 免费的纯文本训练记录工具">
+  <meta property="og:description" content="Syntax 2.0 是免费、快速、本地优先的 iOS 和 Android 原生训练记录工具。训练以 Markdown 文件保存。无订阅、无账号、无广告、无付费墙。">
   <meta property="og:image" content="https://syntax.fitness/images/screen-workout.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Syntax — 纯文本训练记录器，内置 AI 教练">
-  <meta name="twitter:description" content="一款快速、极简的训练记录器，每一组都以纯文本保存。内置 AI 教练。无需账户，无需云端，数据留在你的手机上。">
+  <meta name="twitter:title" content="Syntax 2.0 — 免费的纯文本训练记录工具">
+  <meta name="twitter:description" content="Syntax 2.0 是免费、快速、本地优先的 iOS 和 Android 原生训练记录工具。训练以 Markdown 文件保存。无订阅、无账号、无广告、无付费墙。">
   <meta name="twitter:image" content="https://syntax.fitness/images/screen-workout.png">
 
   <link rel="icon" type="image/png" href="../images/favicon.png">
@@ -353,41 +353,23 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://syntax.fitness/#app",
+    "softwareVersion": "2.0",
     "name": "Syntax Fitness",
     "operatingSystem": ["iOS", "Android"],
     "applicationCategory": "HealthApplication",
-    "description": "一款纯文本训练记录器，内置 AI 教练。每一组都以 markdown 保存。无需账户，无需云端，无追踪。",
-    "url": "https://syntax.fitness",
+    "description": "Syntax 2.0 是免费、快速、本地优先的 iOS 和 Android 原生训练记录工具。训练以 Markdown 文件保存。无订阅、无账号、无广告、无付费墙。",
+    "url": "https://syntax.fitness/",
     "screenshot": [
       "https://syntax.fitness/images/screen-workout.png",
-      "https://syntax.fitness/images/screen-ai-ask.png",
-      "https://syntax.fitness/images/screen-ai.png",
       "https://syntax.fitness/images/screen-train.png",
-      "https://syntax.fitness/images/screen-exercises.png",
-      "https://syntax.fitness/images/screen-exercise-new.png"
+      "https://syntax.fitness/images/screen-exercises.png"
     ],
-    "offers": [
-      {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "免费 — 无限训练记录"
-      },
-      {
-        "@type": "Offer",
-        "price": "3.99",
-        "priceCurrency": "USD",
-        "description": "Pro 月度 — AI 教练及更多功能",
-        "priceValidUntil": "2027-12-31"
-      },
-      {
-        "@type": "Offer",
-        "price": "29.99",
-        "priceCurrency": "USD",
-        "description": "Pro 年度 — AI 教练及更多功能",
-        "priceValidUntil": "2027-12-31"
-      }
-    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
     "downloadUrl": [
       "https://apps.apple.com/gb/app/syntax-fitness/id6759859329",
       "https://play.google.com/apps/internaltest/4701061349251878084"
@@ -450,67 +432,78 @@
       <div class="hero-text">
         <h1>训练。记录。<br><span style="color:var(--green)">掌握你的数据。</span></h1>
         <p class="hero-desc">
-          一款纯文本训练记录器，内置 AI 教练。每一组都以 markdown 保存。无需账户，无需云端，无追踪。
+          Syntax 2.0 是一款快速、本地优先的 iOS 和 Android 原生训练记录工具。每次训练都保存为设备上的纯 Markdown 文件。
         </p>
         <div class="hero-badges">
           <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" target="_blank" rel="noopener">
             <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="在 App Store 下载" style="height:44px;">
           </a>
           <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="在 Google Play 下载" style="height:64px;margin:-10px -12px;">
+            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="在 Google Play 参加 Android 测试" style="height:64px;margin:-10px -12px;">
           </a>
         </div>
-        <p class="hero-sub">免费记录。Pro 解锁 AI 及更多功能。</p>
+        <p class="hero-sub">免费、无订阅、无账号、无广告、无付费墙。</p>
       </div>
       <div class="story-phone">
-        <div class="phone-frame">
-          <img src="../images/screen-workout.png" alt="Syntax 训练界面，快速记录与休息计时">
+        <div>
+          <div class="phone-frame">
+            <img src="../images/screen-workout.png" alt="旧版应用截图：训练记录">
+          </div>
+          <div class="dual-caption">旧版应用截图：训练记录</div>
         </div>
       </div>
     </section>
 
     <hr class="sep" style="margin-top:80px;">
 
-    <!-- narrative 1: ask -->
+    <!-- narrative: connect -->
     <section class="story">
       <div class="story-text">
-        <div class="story-step">01 — 提问</div>
-        <h2>告诉它你需要什么</h2>
-        <p>"给我一个 30 分钟的腿部训练。" AI 教练会阅读你的历史记录，了解你的器材，然后编写一个真正的训练计划——而不是通用模板。</p>
-        <p>选择一种人格。热血型会为你呐喊加油。沉稳型只给你组数，然后闭嘴。</p>
+        <div class="story-step">01 — 连接</div>
+        <h2>连接你常用的 AI</h2>
+        <p>让 Claude、ChatGPT、Codex、Gemini、Grok 或其他可访问本地文件的 AI 助手直接连接你的训练库。<code>coach.md</code> 为助手提供你的目标、器材和训练偏好。</p>
+        <p>开源 Rust SDK <code>syntax-workout-sdk</code> 提供 <code>syntax</code> 命令行工具和 <code>syntax mcp</code> 服务器。Syntax 应用没有内置 AI 聊天，也没有云端代理。</p>
       </div>
       <div class="story-phone">
-        <div class="phone-frame">
-          <img src="../images/screen-ai-ask.png" alt="向 AI 教练提问腿部训练计划">
+        <div>
+          <div class="phone-frame">
+            <img src="../images/screen-ai-ask.png" alt="旧版应用截图：AI 聊天">
+          </div>
+          <div class="dual-caption">旧版应用截图：AI 聊天</div>
         </div>
       </div>
     </section>
 
-    <!-- narrative 2: plan -->
+    <!-- narrative: plan -->
     <section class="story story--flip">
       <div class="story-text">
         <div class="story-step">02 — 计划</div>
-        <h2>获取结构化训练方案</h2>
-        <p>AI 以 markdown 格式回复——与你的训练记录完全相同的格式。热身组、正式组、RPE 目标、休息指导。一键开始训练。</p>
+        <h2>计划写入 next.md</h2>
+        <p>让外部助手读取你的训练历史，并将下次训练写入 <code>next.md</code>。打开 Syntax，在「Up Next」卡片中一键开练。</p>
       </div>
       <div class="story-phone">
-        <div class="phone-frame">
-          <img src="../images/screen-ai.png" alt="AI 教练回复的结构化腿部训练计划">
+        <div>
+          <div class="phone-frame">
+            <img src="../images/screen-ai.png" alt="旧版应用截图：训练计划">
+          </div>
+          <div class="dual-caption">旧版应用截图：训练计划</div>
         </div>
       </div>
     </section>
 
-    <!-- narrative 3: train -->
+    <!-- narrative: train -->
     <section class="story">
       <div class="story-text">
         <div class="story-step">03 — 训练</div>
-        <h2>记录组数，而非操作菜单</h2>
-        <p>训练界面不会打扰你。点击记录一组，或者自然输入——<code>Bench 80 5 5</code> 即记录 80kg 卧推 5 次 5 组。休息计时自动开始。</p>
-        <p>你的计划进度显示在顶部。左右滑动切换动作。</p>
+        <h2>单手快速记组</h2>
+        <p>参考上次的重量和次数，点一下就能记录一组。用休息计时器掌握训练节奏，结束后查看训练历史、统计和个人纪录。</p>
       </div>
       <div class="story-phone">
-        <div class="phone-frame">
-          <img src="../images/screen-train.png" alt="训练中界面，显示计划进度和组数记录">
+        <div>
+          <div class="phone-frame">
+            <img src="../images/screen-train.png" alt="旧版应用截图：训练界面">
+          </div>
+          <div class="dual-caption">旧版应用截图：训练界面</div>
         </div>
       </div>
     </section>
@@ -521,21 +514,21 @@
     <section class="dual">
       <div class="dual-header">
         <div class="dual-step">动作库</div>
-        <h2>内置 200+ 动作，也可自创。</h2>
-        <p>每个动作都有肌群目标、器材标签、演示视频和相似动作。找不到？输入名称，让 AI 填充细节，或自行配置。</p>
+        <h2>从动作库选，也能直接输入名称</h2>
+        <p>搜索动作库并把动作添加到本次训练。找不到时，直接输入动作名称。</p>
       </div>
       <div class="dual-phones">
         <div>
           <div class="phone-frame">
-            <img src="../images/screen-exercises.png" alt="动作详情页面，含演示视频">
+            <img src="../images/screen-exercises.png" alt="旧版动作详情">
           </div>
-          <div class="dual-caption">卧推详情</div>
+          <div class="dual-caption">旧版动作详情</div>
         </div>
         <div>
           <div class="phone-frame">
-            <img src="../images/screen-exercise-new.png" alt="用 AI 创建新动作">
+            <img src="../images/screen-exercise-new.png" alt="旧版新建动作界面">
           </div>
-          <div class="dual-caption">用 AI 创建</div>
+          <div class="dual-caption">旧版新建动作界面</div>
         </div>
       </div>
     </section>
@@ -547,7 +540,7 @@
       <div class="vault-step">你的数据</div>
       <div class="vault-header">纯文本，而非数据库</div>
       <p class="vault-desc">
-        你的训练数据保存在手机上的一个文件夹中。每次训练就是一个 markdown 文件。训练计划、动作——全是纯文本。你可以在"文件"应用中打开它们，随意备份，或者把整个文件夹交给你喜欢的 AI 工具。
+        训练库是你设备上的文件夹。每次训练和每个例程都是独立的 Markdown 文件。你可以用文本编辑器打开、按自己的方式备份，或授权 AI 助手访问。
       </p>
 
       <div class="vault-tree"><span class="dir">syntax-vault/</span><br>
@@ -558,9 +551,8 @@
 ├── <span class="dir">programs/</span><br>
 │   ├── <span class="file">push-day-a.md</span><br>
 │   └── <span class="file">legs-+-core-day.md</span><br>
-├── <span class="file">exercises.json</span><br>
-├── <span class="file">body.md</span><br>
-└── <span class="file">preferences.md</span></div>
+├── <span class="file">coach.md</span><br>
+└── <span class="file">next.md</span></div>
 
       <div class="vault-examples">
         <div>
@@ -580,17 +572,14 @@
           <div class="vault-caption">力量训练</div>
         </div>
         <div>
-          <div class="vault-example"><span class="h1"># 2026-02-27 Run</span><br>
+          <div class="vault-example"><span class="h1"># Lower Body</span><br>
 <br>
-<span class="meta">type: run</span><br>
-<span class="meta">duration: 34min</span><br>
-<span class="meta">distance: 5.12km</span><br>
-<span class="meta">pace: 6:38/km</span><br>
-<span class="meta">calories: 386kcal</span><br>
-<span class="meta">avg_heart_rate: 135bpm</span><br>
+<span class="meta">note: keep two reps in reserve</span><br>
 <br>
-<span class="dim">&gt; imported from Apple Health</span></div>
-          <div class="vault-caption">有氧导入</div>
+<span class="h2">## Exercises</span><br>
+<span class="set">- Back Squat | 3 × 5</span><br>
+<span class="set">- Romanian Deadlift | 3 × 8</span></div>
+          <div class="vault-caption">next.md</div>
         </div>
       </div>
     </section>
@@ -601,20 +590,20 @@
     <section class="features">
       <div class="feature-grid" style="padding-top: 56px;">
         <div class="feature-item">
-          <strong>Apple Health 同步</strong>
-          <span>自动导入跑步、步行和骑行数据。有氧和力量训练，一处管理。</span>
+          <strong>健康平台</strong>
+          <span>授权后，可将完成的训练写入 iOS 的 Apple Health 或 Android 的 Health Connect。</span>
         </div>
         <div class="feature-item">
           <strong>本地优先</strong>
-          <span>一切都在你的手机上。无服务器，无云同步，无数据分析。</span>
+          <span>训练历史以 Markdown 文件保存。Syntax 无云端后端，也不收集使用数据。</span>
         </div>
         <div class="feature-item">
-          <strong>分享训练计划</strong>
-          <span>发送一个链接。你的朋友打开就能开始训练——无需注册。</span>
+          <strong>训练例程</strong>
+          <span>将完成的训练保存为例程，下次可以从例程直接开练。</span>
         </div>
         <div class="feature-item">
-          <strong>诚实定价</strong>
-          <span>无限记录，免费。无广告。Pro 增加 AI 教练及更多功能——$3.99/月 或 $29.99/年。</span>
+          <strong>历史与统计</strong>
+          <span>查看全部训练记录、个人纪录和各动作的进步曲线。</span>
         </div>
       </div>
     </section>
@@ -627,7 +616,7 @@
           <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="在 App Store 下载" style="height:44px;">
         </a>
         <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="在 Google Play 下载" style="height:64px;margin:-10px -12px;">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="在 Google Play 参加 Android 测试" style="height:64px;margin:-10px -12px;">
         </a>
       </div>
     </section>
