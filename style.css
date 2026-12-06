@@ -1,7 +1,7 @@
 /* ==========================================================
    Syntax — syntax.fitness
    Future-classical · monochrome · drafting-grid precision
-   style.css?v=3
+   style.css?v=5
    ========================================================== */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -327,8 +327,8 @@ strong { font-weight: 600; }
 .store span { display: flex; flex-direction: column; line-height: 1.12; text-align: left; }
 .store small { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; opacity: .78; }
 .store b { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
-.store.outline { background: transparent; color: var(--ink-1); border-color: var(--line-strong); }
-.store.outline:hover { background: var(--surface-1); opacity: 1; }
+.store-status { color: var(--ink-2); font-size: 13px; line-height: 1.45; }
+.store-status strong { color: var(--ink-1); font-size: 14px; }
 .store-note { margin-top: 16px; font-family: var(--mono); font-size: 12px; color: var(--ink-3); letter-spacing: 0.02em; }
 
 /* ---------- drafting grid ---------- */
@@ -378,7 +378,7 @@ strong { font-weight: 600; }
 }
 .kicker {
   display: inline-flex; align-items: center; gap: 12px; margin-bottom: 30px;
-  font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3);
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2);
 }
 .axis-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--axis); box-shadow: 0 0 12px var(--axis); flex: none; }
 .monument {
@@ -390,7 +390,7 @@ strong { font-weight: 600; }
 .monument .soft { color: var(--ink-3); }
 :lang(zh) .monument { letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(50px, 6.4vw, 84px); }
 .hero .lede { max-width: 470px; margin-bottom: 40px; font-size: clamp(18px, 1.7vw, 20px); line-height: 1.6; }
-.hero-foot { margin-top: 24px; font-size: 14px; color: var(--ink-3); letter-spacing: .01em; }
+.hero-foot { margin-top: 24px; font-size: 14px; color: var(--ink-2); letter-spacing: .01em; }
 .hero-stage { position: relative; display: grid; place-items: center; min-height: 600px; }
 .hero-stage .emblem {
   position: absolute; z-index: 0; width: 600px; height: 600px;
@@ -595,6 +595,14 @@ a.card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
 
 /* ---------- table ---------- */
 .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-1); }
+.table-scroll-hint { display: none; }
+@media (max-width: 960px) {
+  .table-scroll-hint {
+    display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+    margin-bottom: 8px; color: var(--ink-2); font-size: 13px;
+  }
+  .table-scroll-hint span { font-size: 18px; }
+}
 table.compare { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 14.5px; }
 .compare th, .compare td { text-align: left; padding: 15px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .compare thead th {
@@ -756,7 +764,8 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 860px; font-s
   .vault-grid, .spec-grid, .spec-grid.two, .cards, .cards.three, .cards.four { grid-template-columns: 1fr; }
   .stats b { font-size: 24px; }
   .stats div { padding: 16px; }
-  .store { min-width: 0; flex: 1 1 170px; }
+  .store-status { flex-basis: 100%; }
+  .closing .store-status, .seal .store-status { text-align: center; }
   .duo, .phone-pair { gap: 14px; }
   .duo figure:nth-child(2), .phone-pair .device:nth-child(2) { margin-top: 36px; }
   .dim-line { display: none; }
@@ -1020,7 +1029,7 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 860px; font-s
 }
 .paste-bar code {
   font-family: var(--mono); font-size: 13.5px; color: var(--ink-1);
-  white-space: nowrap; overflow-x: auto; flex: 1; min-width: 0;
+  white-space: normal; overflow-wrap: anywhere; flex: 1; min-width: 0;
   background: none; border: 0; padding: 0;
 }
 .paste-bar .copy-btn {
@@ -1031,8 +1040,7 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 860px; font-s
 }
 .paste-bar .copy-btn:hover { opacity: .88; background: var(--accent); }
 .paste-bar .copy-btn.is-copied { background: var(--green); border-color: var(--green); color: #fff; }
-.paste-sub { margin-top: 14px; font-size: 13.5px; color: var(--ink-3); }
-.paste-sub a { color: var(--ink-2); }
+.paste-sub { margin-top: 14px; font-size: 13.5px; color: var(--ink-2); }
 
 /* Quiet Granola/Mercury conversation proof */
 .chat-section { padding: 48px 0 84px; border-top: 1px solid var(--line); }
@@ -1044,7 +1052,7 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 860px; font-s
 .chat-tab {
   background: none; border: 0; cursor: pointer;
   font: inherit; font-size: 14.5px; font-weight: 500;
-  color: var(--ink-3); padding: 0 0 14px; position: relative;
+  color: var(--ink-2); padding: 0 0 14px; position: relative;
   transition: color .15s;
 }
 .chat-tab:hover, .chat-tab.is-active { color: var(--ink-1); }
@@ -1084,5 +1092,15 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 860px; font-s
   .ai-one { padding: 64px 0 48px; }
   .paste-bar { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; }
   .paste-bar .copy-btn { align-self: flex-end; }
+  .chat-tabs {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    border-bottom: 0; margin-bottom: 24px;
+  }
+  .chat-tab {
+    min-height: 44px; padding: 8px; border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+  .chat-tab.is-active { background: var(--surface-1); border-color: var(--ink-2); }
+  .chat-tab.is-active::after { display: none; }
   .msg-user { max-width: 100%; }
 }

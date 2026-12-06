@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=3">
-  <script src="../site.js?v=3"></script>
+  <link rel="stylesheet" href="../style.css?v=5">
+  <script src="../site.js?v=5"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +45,7 @@
       "name": "Syntax 真的免费吗？有 Pro 版吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Syntax 在 iPhone、iPad 与 Android 上均可免费下载，无需账号，也没有广告。"
+        "text": "Syntax 的所有功能都免费，包括不限次数记录、完整训练历史、统计（Stats）、进步曲线、个人纪录（PR）和全部四套配色（Mono、Paper、Contrast、Slate）。没有 Pro 版、订阅、付费墙或广告。"
       }
     },
     {
@@ -53,7 +53,7 @@
       "name": "Syntax 支持哪些设备？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "支持 iPhone、iPad（原生 SwiftUI，App Store）和 Android（原生 Kotlin + Jetpack Compose，Google Play）。两端共用同一 Rust 核心，文件互通。"
+        "text": "iPhone 和 iPad 版可在 App Store 下载。Android 版即将登陆 Google Play，目前可通过 APK 或测试版体验。两端使用相同的 Markdown 格式。"
       }
     },
     {
@@ -77,7 +77,7 @@
       "name": "数据存在哪里？可以离线使用吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "存在你自己的文件夹里，完全离线可用。每次训练是一份 Markdown（纯文本）文件：iOS / iPadOS 默认存 iCloud 云盘 Syntax/，Android 默认存本地 SyntaxVault/，两端都能改目录。"
+        "text": "Syntax 将训练以 Markdown 文件保存在本机，离线也能使用。iPhone 和 iPad 的默认训练库可在「文件」App 的「我的 iPhone（或 iPad）› Syntax」中打开，也可以在 Syntax 设置里用系统文件夹选择器改选 iCloud 云盘或 Obsidian 中的任意文件夹。Android 默认使用本机的 SyntaxVault/，也可改选共享文件夹。"
       }
     },
     {
@@ -93,7 +93,7 @@
       "name": "如何在设备间同步或备份？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "用你信任的工具就行，Syntax 从不上传数据。Apple 设备默认靠 iCloud 云盘同步；也可用 Obsidian Sync、Syncthing、Git 或网盘。复制文件夹即完成备份。"
+        "text": "如需通过 iCloud 云盘同步，请在每台设备的 Syntax 设置里用系统文件夹选择器选中同一个 iCloud 云盘文件夹。也可以用 Obsidian Sync、Syncthing 或 Git 等工具同步。复制整个训练库文件夹即可备份。"
       }
     },
     {
@@ -109,7 +109,7 @@
       "name": "Syntax 有内置 AI 教练吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "没有，这是有意为之。不把你绑死在单个模型里收月费，而是把记录留成纯文本，让你自选 Claude、ChatGPT、Codex、Cursor 或任意 MCP 客户端。"
+        "text": "Syntax 2.0 不内置 AI 教练。训练记录是纯文本，可以交给 Claude、ChatGPT、Codex 或 Cursor 等外部 AI 工具。所选 AI 服务可能另行收费。"
       }
     },
     {
@@ -133,7 +133,7 @@
       "name": "支持 Siri 与快捷指令吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "iPhone 和 iPad 支持。内置本地快捷指令，可查近期训练、看 PR 或写入 next.md。"
+        "text": "iPhone 和 iPad 支持。Siri 和快捷指令可查询近期训练和个人纪录（PR），也可把你口述的动作列表保存到 next.md，显示在 Up Next。"
       }
     },
     {
@@ -149,7 +149,7 @@
       "name": "支持 Apple 健康和 Health Connect 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "支持，只写不读。练完自动写入 Apple 健康（iOS / iPadOS，需在设置开启）或 Health Connect（Android），随时可在系统设置关闭。"
+        "text": "支持，两个集成都只写不读。在 Syntax 设置中打开 Apple 健康（iPhone 和 iPad）或 Health Connect（Android）并授权，即可导出之后完成的训练。你可以在系统设置中撤销权限。"
       }
     },
     {
@@ -210,11 +210,11 @@
         <div class="faq">
           <details open>
             <summary>Syntax 真的免费吗？有 Pro 版吗？</summary>
-            <div class="answer"><p>Syntax 在 iPhone、iPad 与 Android 上均可免费下载，无需账号，也没有广告。</p></div>
+            <div class="answer"><p>Syntax 的所有功能都免费，包括不限次数记录、完整训练历史、统计（Stats）、进步曲线、个人纪录（PR）和全部四套配色（Mono、Paper、Contrast、Slate）。没有 Pro 版、订阅、付费墙或广告。</p></div>
           </details>
           <details>
             <summary>Syntax 支持哪些设备？</summary>
-            <div class="answer"><p>支持 iPhone、iPad（原生 SwiftUI，App Store）和 Android（原生 Kotlin + Jetpack Compose，Google Play）。两端共用同一 Rust 核心，文件互通。</p></div>
+            <div class="answer"><p>iPhone 和 iPad 版可在 App Store 下载。Android 版即将登陆 Google Play，目前可通过 APK 或测试版体验。两端使用相同的 Markdown 格式。</p></div>
           </details>
           <details>
             <summary>需要注册账号吗？</summary>
@@ -230,7 +230,7 @@
         <div class="faq">
           <details>
             <summary>数据存在哪里？可以离线使用吗？</summary>
-            <div class="answer"><p>存在你自己的文件夹里，完全离线可用。每次训练是一份 Markdown（纯文本）文件：iOS / iPadOS 默认存 iCloud 云盘 <code>Syntax/</code>，Android 默认存本地 <code>SyntaxVault/</code>，两端都能改目录。</p></div>
+            <div class="answer"><p>Syntax 将训练以 Markdown 文件保存在本机，离线也能使用。iPhone 和 iPad 的默认训练库可在「文件」App 的「我的 iPhone（或 iPad）› Syntax」中打开，也可以在 Syntax 设置里用系统文件夹选择器改选 iCloud 云盘或 Obsidian 中的任意文件夹。Android 默认使用本机的 <code>SyntaxVault/</code>，也可改选共享文件夹。</p></div>
           </details>
           <details>
             <summary>可以把训练记录放进 Obsidian 吗？</summary>
@@ -238,7 +238,7 @@
           </details>
           <details>
             <summary>如何在设备间同步或备份？</summary>
-            <div class="answer"><p>用你信任的工具就行，Syntax 从不上传数据。Apple 设备默认靠 iCloud 云盘同步；也可用 Obsidian Sync、Syncthing、Git 或网盘。复制文件夹即完成备份。</p></div>
+            <div class="answer"><p>如需通过 iCloud 云盘同步，请在每台设备的 Syntax 设置里用系统文件夹选择器选中同一个 iCloud 云盘文件夹。也可以用 Obsidian Sync、Syncthing 或 Git 等工具同步。复制整个训练库文件夹即可备份。</p></div>
           </details>
           <details>
             <summary>Syntax 使用什么文件格式？</summary>
@@ -250,7 +250,7 @@
         <div class="faq">
           <details>
             <summary>Syntax 有内置 AI 教练吗？</summary>
-            <div class="answer"><p>没有，这是有意为之。不把你绑死在单个模型里收月费，而是把记录留成纯文本，让你自选 Claude、ChatGPT、Codex、Cursor 或任意 MCP 客户端。</p></div>
+            <div class="answer"><p>Syntax 2.0 不内置 AI 教练。训练记录是纯文本，可以交给 Claude、ChatGPT、Codex 或 Cursor 等外部 AI 工具。所选 AI 服务可能另行收费。</p></div>
           </details>
           <details>
             <summary>如何连接 Claude、ChatGPT、Codex 或 Cursor？</summary>
@@ -262,7 +262,7 @@
           </details>
           <details>
             <summary>支持 Siri 与快捷指令吗？</summary>
-            <div class="answer"><p>iPhone 和 iPad 支持。内置本地快捷指令，可查近期训练、看 PR 或写入 <code>next.md</code>。</p></div>
+            <div class="answer"><p>iPhone 和 iPad 支持。Siri 和快捷指令可查询近期训练和个人纪录（PR），也可把你口述的动作列表保存到 <code>next.md</code>，显示在 Up Next。</p></div>
           </details>
         </div>
 
@@ -274,7 +274,7 @@
           </details>
           <details>
             <summary>支持 Apple 健康和 Health Connect 吗？</summary>
-            <div class="answer"><p>支持，只写不读。练完自动写入 Apple 健康（iOS / iPadOS，需在设置开启）或 Health Connect（Android），随时可在系统设置关闭。</p></div>
+            <div class="answer"><p>支持，两个集成都只写不读。在 Syntax 设置中打开 Apple 健康（iPhone 和 iPad）或 Health Connect（Android）并授权，即可导出之后完成的训练。你可以在系统设置中撤销权限。</p></div>
           </details>
           <details>
             <summary>内置多少动作？可以添加自己的动作吗？</summary>
@@ -297,7 +297,7 @@
         <img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
         <h2 class="title">感谢关注，欢迎试用。</h2>
         <p class="lede">支持 iPhone、iPad 与 Android，免费下载。</p>
-        <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>立即获取</small><b>Google Play</b></span></a></div>
+        <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a><p class="store-status"><strong>Android</strong><br>即将登陆 Google Play（APK / 测试版可用）</p></div>
       </div>
     </section>
   </main>

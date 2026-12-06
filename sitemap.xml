@@ -2,97 +2,92 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://syntax.fitness/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/faq.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/compare.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/ai-coach.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/plain-text-fitness.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/build.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/privacy.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/terms.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/support.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://syntax.fitness/share/</loc>
-    <lastmod>2026-03-12</lastmod>
-    <priority>0.3</priority>
-  </url>
-  <url>
     <loc>https://syntax.fitness/zh/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/zh/faq.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/zh/compare.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/zh/ai-coach.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/zh/plain-text-fitness.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/zh/build.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/zh/privacy.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/zh/terms.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://syntax.fitness/zh/support.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.3</priority>
   </url>
 </urlset>

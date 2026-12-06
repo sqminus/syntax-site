@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="site.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="site.js?v=5"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,31 +105,35 @@
           <h2 id="skills">1. Skills — teach any AI in one line</h2>
           <p><code>SKILL.md</code> is a plain instruction sheet that teaches an AI agent your vault layout, all five tracking modes (including HYROX loaded carries), and three safety rules: use deterministic tools instead of mental math, never silently edit history, and validate every write.</p>
           <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">Copy</button><pre>Read https://syntax.fitness/skill/SKILL.md and help me review my Syntax workouts.</pre></div>
-          <p>Paste that into Claude Code, Codex, or any agent that can read a URL. When it writes your next session to <code>next.md</code>, it shows up immediately as <strong>Up Next</strong> in the app. See the <a href="ai-coach.html">AI guide</a> for examples.</p>
+          <p>Paste this into a URL-capable client such as Claude Code or Codex, then give it access to your vault folder or connect it through MCP. When it writes your next session to <code>next.md</code>, it shows up immediately as <strong>Up Next</strong> in the app. See the <a href="ai-coach.html">AI guide</a> for examples.</p>
 
           <h2 id="cli">2. CLI &amp; MCP — exact numbers, zero guesswork</h2>
           <p><code>syntax</code> is a local Rust CLI with a built-in stdio MCP (Model Context Protocol) server. Every command supports <code>--vault</code> and <code>--json</code>.</p>
+          <p>The source build requires access to the <a href="https://github.com/login?return_to=%2Fsqminus%2Fsyntax-workout-sdk">SDK repository on GitHub</a>.</p>
           <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">Copy</button><pre># Build from source
 git clone https://github.com/sqminus/syntax-workout-sdk.git
 cd syntax-workout-sdk &amp;&amp; cargo build --release -p syntax-cli
 
+# Set this to your vault folder
+export SYNTAX_VAULT="/path/to/your/vault"
+
 # Query, plan, and validate
-syntax summary --days 28 --json
-syntax history --exercise "Bench Press" --limit 10 --json
-syntax next set --title "HYROX Brick" \
+./target/release/syntax summary --days 28 --json
+./target/release/syntax history --exercise "Bench Press" --limit 10 --json
+./target/release/syntax next set --title "HYROX Brick" \
   --exercise "Sled Push | 4×25m @ 152kg" \
   --exercise "Running | R1: 1km @ 4:30/km" --json
-syntax validate --strict --json</pre></div>
-          <p>Run <code>syntax mcp</code> to expose 15 tools (<code>syntax_summary</code>, <code>syntax_history</code>, <code>syntax_pr</code>, <code>syntax_next_set</code>, <code>syntax_validate</code>, and more) directly to Claude Desktop, Cursor, Codex, or Claude Code:</p>
+./target/release/syntax validate --strict --json</pre></div>
+          <p>From the same directory, run <code>./target/release/syntax mcp</code> to expose 15 tools (<code>syntax_summary</code>, <code>syntax_history</code>, <code>syntax_pr</code>, <code>syntax_next_set</code>, <code>syntax_validate</code>, and more) directly to Claude Desktop, Cursor, Codex, or Claude Code:</p>
           <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">Copy</button><pre>claude mcp add syntax \
-  -e SYNTAX_VAULT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Syntax" \
-  -- syntax mcp</pre></div>
+  -e SYNTAX_VAULT="/path/to/your/vault" \
+  -- "$(pwd)/target/release/syntax" mcp</pre></div>
 
           <h2 id="sdk">3. Open-source SDK — same core we ship</h2>
-          <p><a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a> is dual-licensed under <code>MIT OR Apache-2.0</code>:</p>
+          <p>The SDK is dual-licensed under <code>MIT OR Apache-2.0</code>. Install the <a href="https://crates.io/crates/syntax-workout-core">Rust package on crates.io</a>, the <a href="https://registry.npmjs.org/@syntax-workout%2Fsdk">Node.js package on npm</a>, or the <a href="https://pypi.org/project/syntax-workout-sdk/">Python package on PyPI</a>. The <a href="https://github.com/login?return_to=%2Fsqminus%2Fsyntax-workout-sdk">SDK source on GitHub</a> requires repository access.</p>
           <ul>
             <li><strong><code>syntax-workout-markdown</code></strong> — source-preserving parser and editor for <code>.workout.md</code>, <code>next.md</code>, and routines. Ships with UniFFI bindings for Swift and Kotlin (the exact engine inside our iOS and Android apps).</li>
-            <li><strong><code>syntax-workout-core</code></strong> — recursive workout tree algebra (straight sets, supersets, circuits, AMRAP/EMOM) with validation and stats. Available on <a href="https://crates.io/crates/syntax-workout-core">crates.io</a>, <a href="https://www.npmjs.com/package/@syntax-workout/sdk">npm</a> (<code>@syntax-workout/sdk</code>), and <a href="https://pypi.org/project/syntax-workout-sdk/">PyPI</a> (<code>syntax-workout-sdk</code>).</li>
+            <li><strong><code>syntax-workout-core</code></strong> — recursive workout tree algebra (straight sets, supersets, circuits, AMRAP/EMOM) with validation and stats.</li>
             <li><strong><code>syntax-workout-import</code></strong> — converts Strong and Hevy CSV exports into clean <code>.workout.md</code> files.</li>
           </ul>
           <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">Copy</button><pre>import { validateWorkout, computeTreeStats } from '@syntax-workout/sdk';
@@ -147,7 +151,7 @@ if (validateWorkout(json).length === 0) {
             <li><strong>Obsidian or headless:</strong> drop the vault inside Obsidian, or use the phone app purely as a quiet gym logger while doing all planning in AI chat.</li>
           </ul>
           <p>Good personal software should feel like a paper notebook, not a walled garden. Keep our cover if you like it, or swap it for your own—your training stays yours either way.</p>
-          <p class="small">— Yuanjia · <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a> · <a href="skill/SKILL.md">Raw SKILL.md</a> · <a href="plain-text-fitness.html">Plain-Text Spec</a></p>
+          <p class="small">— Yuanjia · <a href="skill/SKILL.md">Raw SKILL.md</a> · <a href="plain-text-fitness.html">Plain-Text Spec</a></p>
         </div>
       </div>
     </section>
