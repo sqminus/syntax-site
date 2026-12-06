@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Syntax — Plain-Text Workout Tracker</title>
-  <meta name="description" content="A fast, minimal workout tracker that treats your training data like plain text. No account. No cloud. Your data stays on your phone.">
+  <title>Syntax 2.0 — Free Plain-Text Workout Tracker</title>
+  <meta name="description" content="Syntax 2.0 is a free, fast, local-first gym logger for iOS and Android. Workouts are saved as Markdown files. No subscription, no account, no ads, no paywall.">
   <link rel="canonical" href="https://syntax.fitness/">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/">
@@ -12,14 +12,14 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syntax.fitness/">
-  <meta property="og:title" content="Syntax — Plain-Text Workout Tracker with AI Coach">
-  <meta property="og:description" content="A fast, minimal workout tracker that saves every set as plain text. Built-in AI coach. No account, no cloud. Your data stays on your phone.">
+  <meta property="og:title" content="Syntax 2.0 — Free Plain-Text Workout Tracker">
+  <meta property="og:description" content="Syntax 2.0 is a free, fast, local-first gym logger for iOS and Android. Workouts are saved as Markdown files. No subscription, no account, no ads, no paywall.">
   <meta property="og:image" content="https://syntax.fitness/images/screen-workout.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Syntax — Plain-Text Workout Tracker with AI Coach">
-  <meta name="twitter:description" content="A fast, minimal workout tracker that saves every set as plain text. Built-in AI coach. No account, no cloud. Your data stays on your phone.">
+  <meta name="twitter:title" content="Syntax 2.0 — Free Plain-Text Workout Tracker">
+  <meta name="twitter:description" content="Syntax 2.0 is a free, fast, local-first gym logger for iOS and Android. Workouts are saved as Markdown files. No subscription, no account, no ads, no paywall.">
   <meta name="twitter:image" content="https://syntax.fitness/images/screen-workout.png">
 
   <link rel="icon" type="image/png" href="images/favicon.png">
@@ -353,41 +353,23 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://syntax.fitness/#app",
+    "softwareVersion": "2.0",
     "name": "Syntax Fitness",
     "operatingSystem": ["iOS", "Android"],
     "applicationCategory": "HealthApplication",
-    "description": "A plain-text workout tracker with a built-in AI coach. Every set saved as markdown. No account, no cloud, no tracking.",
-    "url": "https://syntax.fitness",
+    "description": "Syntax 2.0 is a free, fast, local-first gym logger for iOS and Android. Workouts are saved as Markdown files. No subscription, no account, no ads, no paywall.",
+    "url": "https://syntax.fitness/",
     "screenshot": [
       "https://syntax.fitness/images/screen-workout.png",
-      "https://syntax.fitness/images/screen-ai-ask.png",
-      "https://syntax.fitness/images/screen-ai.png",
       "https://syntax.fitness/images/screen-train.png",
-      "https://syntax.fitness/images/screen-exercises.png",
-      "https://syntax.fitness/images/screen-exercise-new.png"
+      "https://syntax.fitness/images/screen-exercises.png"
     ],
-    "offers": [
-      {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "Free — unlimited workout logging"
-      },
-      {
-        "@type": "Offer",
-        "price": "3.99",
-        "priceCurrency": "USD",
-        "description": "Pro Monthly — AI coaching and more",
-        "priceValidUntil": "2027-12-31"
-      },
-      {
-        "@type": "Offer",
-        "price": "29.99",
-        "priceCurrency": "USD",
-        "description": "Pro Yearly — AI coaching and more",
-        "priceValidUntil": "2027-12-31"
-      }
-    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
     "downloadUrl": [
       "https://apps.apple.com/gb/app/syntax-fitness/id6759859329",
       "https://play.google.com/apps/internaltest/4701061349251878084"
@@ -450,67 +432,78 @@
       <div class="hero-text">
         <h1>train. log.<br><span style="color:var(--green)">own your data.</span></h1>
         <p class="hero-desc">
-          a plain-text workout tracker with a built-in ai coach. every set saved as markdown. no account, no cloud, no tracking.
+          Syntax 2.0 is a fast, local-first gym logger built natively for iOS and Android. Each workout is saved as a plain Markdown file on your device.
         </p>
         <div class="hero-badges">
           <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" target="_blank" rel="noopener">
             <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" style="height:44px;">
           </a>
           <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" style="height:64px;margin:-10px -12px;">
+            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Join the Android test on Google Play" style="height:64px;margin:-10px -12px;">
           </a>
         </div>
-        <p class="hero-sub">free to log. pro unlocks ai + more.</p>
+        <p class="hero-sub">Free. No subscription, no account, no ads, no paywall.</p>
       </div>
       <div class="story-phone">
-        <div class="phone-frame">
-          <img src="images/screen-workout.png" alt="Syntax workout session with quick log and rest timer">
+        <div>
+          <div class="phone-frame">
+            <img src="images/screen-workout.png" alt="Earlier app screenshot · workout logging">
+          </div>
+          <div class="dual-caption">Earlier app screenshot · workout logging</div>
         </div>
       </div>
     </section>
 
     <hr class="sep" style="margin-top:80px;">
 
-    <!-- narrative 1: ask -->
+    <!-- narrative: connect -->
     <section class="story">
       <div class="story-text">
-        <div class="story-step">01 — ask</div>
-        <h2>tell it what you need</h2>
-        <p>"give me a leg day for 30 minutes." the ai coach reads your history, knows your equipment, and writes a real program — not a generic template.</p>
-        <p>choose a persona. the hype-beast screams encouragement. the stoic gives you sets and shuts up.</p>
+        <div class="story-step">01 — connect</div>
+        <h2>bring your own AI</h2>
+        <p>Connect Claude, ChatGPT, Codex, Gemini, Grok, or any agent with file access directly to your vault. Your <code>coach.md</code> gives it your goals, equipment, and training preferences.</p>
+        <p>The open-source Rust SDK <code>syntax-workout-sdk</code> powers the <code>syntax</code> CLI and <code>syntax mcp</code> server. The Syntax app has no built-in AI chat or cloud proxy.</p>
       </div>
       <div class="story-phone">
-        <div class="phone-frame">
-          <img src="images/screen-ai-ask.png" alt="Asking the AI coach for a leg day workout">
+        <div>
+          <div class="phone-frame">
+            <img src="images/screen-ai-ask.png" alt="Earlier app screenshot · AI chat">
+          </div>
+          <div class="dual-caption">Earlier app screenshot · AI chat</div>
         </div>
       </div>
     </section>
 
-    <!-- narrative 2: plan -->
+    <!-- narrative: plan -->
     <section class="story story--flip">
       <div class="story-text">
         <div class="story-step">02 — plan</div>
-        <h2>get a structured workout</h2>
-        <p>the ai responds in markdown — the same format your workouts are saved in. warmup sets, working sets, RPE targets, rest guidance. tap to start training immediately.</p>
+        <h2>plan your next session in Markdown</h2>
+        <p>Ask your external agent to review your history and write your next session to <code>next.md</code>. Open Syntax and tap Up Next to start the workout.</p>
       </div>
       <div class="story-phone">
-        <div class="phone-frame">
-          <img src="images/screen-ai.png" alt="AI coach response with structured leg day plan">
+        <div>
+          <div class="phone-frame">
+            <img src="images/screen-ai.png" alt="Earlier app screenshot · workout plan">
+          </div>
+          <div class="dual-caption">Earlier app screenshot · workout plan</div>
         </div>
       </div>
     </section>
 
-    <!-- narrative 3: train -->
+    <!-- narrative: train -->
     <section class="story">
       <div class="story-text">
         <div class="story-step">03 — train</div>
-        <h2>log sets, not menus</h2>
-        <p>the workout screen stays out of your way. tap to log a set, or type naturally — <code>Bench 80 5 5</code> logs bench press at 80kg for 5 reps across 5 sets. the rest timer starts automatically.</p>
-        <p>your plan shows progress at the top. navigate between exercises with a swipe.</p>
+        <h2>log sets with one hand</h2>
+        <p>See your previous weights and reps, log each set with a tap, and use the rest timer between sets. Review your history, stats, and personal records after training.</p>
       </div>
       <div class="story-phone">
-        <div class="phone-frame">
-          <img src="images/screen-train.png" alt="Active workout with plan progress and set logging">
+        <div>
+          <div class="phone-frame">
+            <img src="images/screen-train.png" alt="Earlier app screenshot · workout logging">
+          </div>
+          <div class="dual-caption">Earlier app screenshot · workout logging</div>
         </div>
       </div>
     </section>
@@ -521,21 +514,21 @@
     <section class="dual">
       <div class="dual-header">
         <div class="dual-step">exercises</div>
-        <h2>200+ built in. create your own.</h2>
-        <p>every exercise has muscle targets, equipment tags, demo videos, and similar movements. can't find one? type a name and let ai fill the details, or configure it yourself.</p>
+        <h2>find your next exercise</h2>
+        <p>Search the exercise library and add a movement to your session. If it’s missing, enter the movement name and start logging.</p>
       </div>
       <div class="dual-phones">
         <div>
           <div class="phone-frame">
-            <img src="images/screen-exercises.png" alt="Exercise detail page with demo video">
+            <img src="images/screen-exercises.png" alt="Earlier app screenshot · exercise detail">
           </div>
-          <div class="dual-caption">bench press detail</div>
+          <div class="dual-caption">Earlier app screenshot · exercise detail</div>
         </div>
         <div>
           <div class="phone-frame">
-            <img src="images/screen-exercise-new.png" alt="Creating a new exercise with AI fill">
+            <img src="images/screen-exercise-new.png" alt="Earlier app screenshot · adding an exercise">
           </div>
-          <div class="dual-caption">create with ai</div>
+          <div class="dual-caption">Earlier app screenshot · adding an exercise</div>
         </div>
       </div>
     </section>
@@ -547,7 +540,7 @@
       <div class="vault-step">your data</div>
       <div class="vault-header">plain text, not a database</div>
       <p class="vault-desc">
-        your training data lives in a folder on your phone. each workout is a markdown file. routines, exercises — all plain text. open them in the Files app, back them up however you want, or hand the whole folder to your favourite ai agent.
+        Your vault is a folder on your device. Workouts and routines are Markdown files you can open in a text editor, back up yourself, or share with an agent you choose.
       </p>
 
       <div class="vault-tree"><span class="dir">syntax-vault/</span><br>
@@ -558,9 +551,8 @@
 ├── <span class="dir">programs/</span><br>
 │   ├── <span class="file">push-day-a.md</span><br>
 │   └── <span class="file">legs-+-core-day.md</span><br>
-├── <span class="file">exercises.json</span><br>
-├── <span class="file">body.md</span><br>
-└── <span class="file">preferences.md</span></div>
+├── <span class="file">coach.md</span><br>
+└── <span class="file">next.md</span></div>
 
       <div class="vault-examples">
         <div>
@@ -580,17 +572,14 @@
           <div class="vault-caption">strength workout</div>
         </div>
         <div>
-          <div class="vault-example"><span class="h1"># 2026-02-27 Run</span><br>
+          <div class="vault-example"><span class="h1"># Lower Body</span><br>
 <br>
-<span class="meta">type: run</span><br>
-<span class="meta">duration: 34min</span><br>
-<span class="meta">distance: 5.12km</span><br>
-<span class="meta">pace: 6:38/km</span><br>
-<span class="meta">calories: 386kcal</span><br>
-<span class="meta">avg_heart_rate: 135bpm</span><br>
+<span class="meta">note: keep two reps in reserve</span><br>
 <br>
-<span class="dim">&gt; imported from Apple Health</span></div>
-          <div class="vault-caption">cardio import</div>
+<span class="h2">## Exercises</span><br>
+<span class="set">- Back Squat | 3 × 5</span><br>
+<span class="set">- Romanian Deadlift | 3 × 8</span></div>
+          <div class="vault-caption">next.md</div>
         </div>
       </div>
     </section>
@@ -601,20 +590,20 @@
     <section class="features">
       <div class="feature-grid" style="padding-top: 56px;">
         <div class="feature-item">
-          <strong>apple health sync</strong>
-          <span>imports runs, walks, and cycling automatically. cardio and strength in one place.</span>
+          <strong>health integrations</strong>
+          <span>With permission, write completed workouts to Apple Health on iOS or Health Connect on Android.</span>
         </div>
         <div class="feature-item">
           <strong>local-first</strong>
-          <span>everything on your phone. no servers, no cloud sync, no analytics.</span>
+          <span>Your history is saved as Markdown. Syntax has no cloud backend or usage analytics.</span>
         </div>
         <div class="feature-item">
-          <strong>share routines</strong>
-          <span>send a link. your friend opens it and starts training — no sign-up needed.</span>
+          <strong>reusable routines</strong>
+          <span>Save a completed workout as a routine and use it to start another session.</span>
         </div>
         <div class="feature-item">
-          <strong>honest pricing</strong>
-          <span>unlimited logging is free. no ads. pro adds ai coaching and more — $3.99/mo or $29.99/yr.</span>
+          <strong>history &amp; stats</strong>
+          <span>Browse your full workout history, personal records, and progress charts for individual exercises.</span>
         </div>
       </div>
     </section>
@@ -627,7 +616,7 @@
           <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" style="height:44px;">
         </a>
         <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" style="height:64px;margin:-10px -12px;">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Join the Android test on Google Play" style="height:64px;margin:-10px -12px;">
         </a>
       </div>
     </section>

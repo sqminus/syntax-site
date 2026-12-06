@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FAQ — Syntax Fitness</title>
-  <meta name="description" content="Frequently asked questions about Syntax Fitness. Free plain-text workout tracker with AI coaching. No account, offline-first, your data stays on your phone.">
+  <meta name="description" content="Find out why Syntax 2.0 is free, how it logs workouts offline in Markdown, and how to connect an external AI agent to your vault.">
   <link rel="canonical" href="https://syntax.fitness/faq.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/faq.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/faq.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syntax.fitness/faq.html">
   <meta property="og:title" content="FAQ — Syntax Fitness | Plain-Text Workout Tracker">
-  <meta property="og:description" content="Everything you need to know about Syntax — pricing, privacy, data format, AI coaching, and more.">
+  <meta property="og:description" content="Find out why Syntax 2.0 is free, how it logs workouts offline in Markdown, and how to connect an external AI agent to your vault.">
   <meta property="og:image" content="https://syntax.fitness/images/screen-workout.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FAQ — Syntax Fitness">
-  <meta name="twitter:description" content="Everything you need to know about Syntax — pricing, privacy, data format, AI coaching, and more.">
+  <meta name="twitter:description" content="Find out why Syntax 2.0 is free, how it logs workouts offline in Markdown, and how to connect an external AI agent to your vault.">
   <meta name="twitter:image" content="https://syntax.fitness/images/screen-workout.png">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/favicon.png">
@@ -140,10 +140,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is Syntax?",
+        "name": "What is Syntax 2.0?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Syntax is a plain-text workout tracker with a built-in AI coach. Every set is saved as a markdown file on your phone. No account needed, no cloud sync, no tracking."
+          "text": "Syntax 2.0 is a fast, local-first gym logger built natively for iOS and Android. Each workout is a plain Markdown file on your device."
         }
       },
       {
@@ -151,7 +151,7 @@
         "name": "Is Syntax free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Unlimited workout logging is free with no ads. Syntax Pro ($3.99/mo or $29.99/yr) adds AI coaching, Apple Health sync, and more."
+          "text": "Yes. Syntax is free, with no ads, no account, no subscription, and no paywalled features. Your workouts live as local Markdown files on your device, so there is no cloud backend to pay for."
         }
       },
       {
@@ -159,7 +159,7 @@
         "name": "Does it work offline?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Syntax works entirely offline. All data is stored on your device. The only feature that needs internet is the AI coach."
+          "text": "Yes. You can start workouts, log sets, and review your history offline. Any external AI agent you choose may have its own network requirements."
         }
       },
       {
@@ -175,7 +175,7 @@
         "name": "What format are workouts saved in?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Plain markdown (.md) files. Each workout is a human-readable text file you can open in any text editor, back up however you want, or feed to an AI agent."
+          "text": "Each workout is a plain Markdown (.md) file you can open in any text editor, back up yourself, or give an AI agent access to."
         }
       },
       {
@@ -183,23 +183,23 @@
         "name": "Can I export my data?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Your workouts are files in a folder on your phone. Access them via the Files app (iOS) or file manager (Android). No export button needed — the files are already yours."
+          "text": "Yes. Your workouts are Markdown files in your vault. On iOS, open the vault with the Files app. On Android, choose a shared folder in Syntax settings to access it with a file manager."
         }
       },
       {
         "@type": "Question",
-        "name": "Does it sync with Apple Health?",
+        "name": "Does Syntax work with Apple Health or Health Connect?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Syntax imports runs, walks, and cycling from Apple Health and writes strength workouts back. All your training in one place."
+          "text": "Yes. With your permission, Syntax can write completed workouts to Apple Health on iOS or Health Connect on Android."
         }
       },
       {
         "@type": "Question",
-        "name": "How does the AI coach work?",
+        "name": "How do I connect an external AI agent?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Tell it what you need and it reads your history, knows your equipment, and writes a structured program. Choose a persona — the hype-beast or the stoic."
+          "text": "Syntax has no built-in AI chat or cloud proxy. Connect Claude, ChatGPT, Codex, Gemini, Grok, or any agent with file access directly to your vault. The open-source Rust SDK syntax-workout-sdk also provides the syntax CLI and MCP server. Your agent can read coach.md for context and write your next workout to next.md."
         }
       },
       {
@@ -207,7 +207,7 @@
         "name": "Is my data private?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Syntax has no servers, no analytics, no tracking. Your data never leaves your device unless you use the optional AI coach, which routes messages securely."
+          "text": "Syntax saves workouts in your vault and runs without a cloud backend, analytics, or tracking. If you share files with an external agent or use your device’s file sync, that service handles the data you share under its own terms."
         }
       },
       {
@@ -215,15 +215,15 @@
         "name": "How is Syntax different from Strong, Hevy, or Fitbod?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Syntax stores data as plain text you own, not in a proprietary database. It's local-first with no account needed. And the AI coach writes conversational programs, not algorithm-generated templates."
+          "text": "Syntax works directly with local Markdown files and requires no account. You can open your vault in a text editor or give an external AI agent access to your history and plans."
         }
       },
       {
         "@type": "Question",
-        "name": "Is it available on Android?",
+        "name": "Which platforms does Syntax 2.0 support?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Syntax is available on both iOS (App Store) and Android (Google Play)."
+          "text": "Syntax 2.0 is built natively for iOS and Android. The iOS link goes to the App Store, and the Android link goes to Google Play testing."
         }
       },
       {
@@ -231,10 +231,27 @@
         "name": "Can I share routines with friends?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Send a link. Your friend opens it and starts training — no sign-up needed."
+          "text": "Yes. Send the routine’s Markdown file from your vault’s programs/ folder. Your friend can put it in their own programs/ folder and open it in Syntax."
         }
       }
     ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://syntax.fitness/#app",
+    "name": "Syntax Fitness",
+    "softwareVersion": "2.0",
+    "operatingSystem": ["iOS", "Android"],
+    "applicationCategory": "HealthApplication",
+    "url": "https://syntax.fitness/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
   </script>
 </head>
@@ -279,23 +296,23 @@
 
     <section class="page-header">
       <h1>frequently asked questions</h1>
-      <p>everything you need to know about syntax — pricing, privacy, data format, ai coaching, and more.</p>
+      <p>Answers about the free app, offline logging, data privacy, and connecting external AI agents.</p>
     </section>
 
     <div class="faq-list">
       <details>
-        <summary>What is Syntax?</summary>
-        <p>Syntax is a plain-text workout tracker with a built-in AI coach. Every set is saved as a markdown file on your phone. No account needed, no cloud sync, no tracking.</p>
+        <summary>What is Syntax 2.0?</summary>
+        <p>Syntax 2.0 is a fast, local-first gym logger built natively for iOS and Android. Each workout is a plain Markdown file on your device.</p>
       </details>
 
       <details>
         <summary>Is Syntax free?</summary>
-        <p>Yes. Unlimited workout logging is free with no ads. Syntax Pro ($3.99/mo or $29.99/yr) adds AI coaching, Apple Health sync, and more.</p>
+        <p>Yes. Syntax is free, with no ads, no account, no subscription, and no paywalled features. Your workouts live as local Markdown files on your device, so there is no cloud backend to pay for.</p>
       </details>
 
       <details>
         <summary>Does it work offline?</summary>
-        <p>Yes. Syntax works entirely offline. All data is stored on your device. The only feature that needs internet is the AI coach.</p>
+        <p>Yes. You can start workouts, log sets, and review your history offline. Any external AI agent you choose may have its own network requirements.</p>
       </details>
 
       <details>
@@ -305,42 +322,42 @@
 
       <details>
         <summary>What format are workouts saved in?</summary>
-        <p>Plain markdown (.md) files. Each workout is a human-readable text file you can open in any text editor, back up however you want, or feed to an AI agent.</p>
+        <p>Each workout is a plain Markdown (.md) file you can open in any text editor, back up yourself, or give an AI agent access to.</p>
       </details>
 
       <details>
         <summary>Can I export my data?</summary>
-        <p>Yes. Your workouts are files in a folder on your phone. Access them via the Files app (iOS) or file manager (Android). No export button needed — the files are already yours.</p>
+        <p>Yes. Your workouts are Markdown files in your vault. On iOS, open the vault with the Files app. On Android, choose a shared folder in Syntax settings to access it with a file manager.</p>
       </details>
 
       <details>
-        <summary>Does it sync with Apple Health?</summary>
-        <p>Yes. Syntax imports runs, walks, and cycling from Apple Health and writes strength workouts back. All your training in one place.</p>
+        <summary>Does Syntax work with Apple Health or Health Connect?</summary>
+        <p>Yes. With your permission, Syntax can write completed workouts to Apple Health on iOS or Health Connect on Android.</p>
       </details>
 
       <details>
-        <summary>How does the AI coach work?</summary>
-        <p>Tell it what you need and it reads your history, knows your equipment, and writes a structured program. Choose a persona — the hype-beast or the stoic. <a href="ai-coach.html">learn more</a></p>
+        <summary>How do I connect an external AI agent?</summary>
+        <p>Syntax has no built-in AI chat or cloud proxy. Connect Claude, ChatGPT, Codex, Gemini, Grok, or any agent with file access directly to your vault. The open-source Rust SDK <code>syntax-workout-sdk</code> also provides the syntax CLI and MCP server. Your agent can read <code>coach.md</code> for context and write your next workout to <code>next.md</code>. <a href="ai-coach.html">learn more</a></p>
       </details>
 
       <details>
         <summary>Is my data private?</summary>
-        <p>Yes. Syntax has no servers, no analytics, no tracking. Your data never leaves your device unless you use the optional AI coach, which routes messages securely. <a href="privacy.html">read our privacy policy</a></p>
+        <p>Syntax saves workouts in your vault and runs without a cloud backend, analytics, or tracking. If you share files with an external agent or use your device’s file sync, that service handles the data you share under its own terms. <a href="privacy.html">read our privacy policy</a></p>
       </details>
 
       <details>
         <summary>How is Syntax different from Strong, Hevy, or Fitbod?</summary>
-        <p>Syntax stores data as plain text you own, not in a proprietary database. It's local-first with no account needed. And the AI coach writes conversational programs, not algorithm-generated templates. <a href="compare.html">see the comparison</a></p>
+        <p>Syntax works directly with local Markdown files and requires no account. You can open your vault in a text editor or give an external AI agent access to your history and plans. <a href="compare.html">see the comparison</a></p>
       </details>
 
       <details>
-        <summary>Is it available on Android?</summary>
-        <p>Yes. Syntax is available on both iOS (App Store) and Android (Google Play).</p>
+        <summary>Which platforms does Syntax 2.0 support?</summary>
+        <p>Syntax 2.0 is built natively for iOS and Android. The iOS link goes to the App Store, and the Android link goes to Google Play testing.</p>
       </details>
 
       <details>
         <summary>Can I share routines with friends?</summary>
-        <p>Yes. Send a link. Your friend opens it and starts training — no sign-up needed.</p>
+        <p>Yes. Send the routine’s Markdown file from your vault’s <code>programs/</code> folder. Your friend can put it in their own <code>programs/</code> folder and open it in Syntax.</p>
       </details>
     </div>
 
@@ -353,7 +370,7 @@
           <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" style="height:44px;">
         </a>
         <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" style="height:64px;margin:-10px -12px;">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Join the Android test on Google Play" style="height:64px;margin:-10px -12px;">
         </a>
       </div>
     </section>

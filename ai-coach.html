@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Workout Coach — How Syntax Uses AI to Plan Your Training</title>
-  <meta name="description" content="Syntax's AI coach reads your workout history and writes personalized programs in plain text. Not a template engine — a conversational AI that knows your training.">
+  <title>Connect an External AI Workout Coach — Syntax 2.0</title>
+  <meta name="description" content="Connect an external AI agent to your Syntax vault with the open-source Rust SDK, CLI, or MCP server. Share coaching context in coach.md and load plans from next.md.">
   <link rel="canonical" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/ai-coach.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/ai-coach.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syntax.fitness/ai-coach.html">
-  <meta property="og:title" content="AI Workout Coach — How Syntax Uses AI to Plan Your Training">
-  <meta property="og:description" content="A conversational AI that reads your workout history and writes real programs — not templates.">
-  <meta property="og:image" content="https://syntax.fitness/images/screen-ai.png">
+  <meta property="og:title" content="Connect an External AI Workout Coach — Syntax 2.0">
+  <meta property="og:description" content="Connect an external AI agent to your Syntax vault with the open-source Rust SDK, CLI, or MCP server. Share coaching context in coach.md and load plans from next.md.">
+  <meta property="og:image" content="https://syntax.fitness/images/screen-workout.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Workout Coach — Syntax Fitness">
-  <meta name="twitter:description" content="A conversational AI that reads your workout history and writes real programs — not templates.">
-  <meta name="twitter:image" content="https://syntax.fitness/images/screen-ai.png">
+  <meta name="twitter:title" content="Connect an External AI Workout Coach — Syntax 2.0">
+  <meta name="twitter:description" content="Connect an external AI agent to your Syntax vault with the open-source Rust SDK, CLI, or MCP server. Share coaching context in coach.md and load plans from next.md.">
+  <meta name="twitter:image" content="https://syntax.fitness/images/screen-workout.png">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,7 +188,8 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "How the AI Coach Works",
+    "name": "Connect an External AI Workout Coach — Syntax 2.0",
+    "description": "Connect an external AI agent to your Syntax vault with the open-source Rust SDK, CLI, or MCP server. Share coaching context in coach.md and load plans from next.md.",
     "url": "https://syntax.fitness/ai-coach.html",
     "isPartOf": {
       "@type": "WebSite",
@@ -239,15 +240,16 @@
 
     <!-- page header -->
     <section class="page-header">
-      <h1>how the ai coach works</h1>
+      <h1>plan workouts with your own AI</h1>
     </section>
 
     <hr class="sep" style="margin-top:40px;">
 
-    <!-- not a template engine -->
+    <!-- external agents -->
     <section class="section">
-      <h2>not a template engine</h2>
-      <p>Syntax's AI coach is a conversational AI that reads your actual training history — every set, every exercise, every session. It understands your available equipment, your recent volume, and your goals. When it writes a program, it writes one that is genuinely yours.</p>
+      <h2>connect an external agent</h2>
+      <p>Syntax 2.0 is a native gym logger that saves Markdown files locally. The app has no built-in AI chat or cloud proxy.</p>
+      <p>Connect Claude, ChatGPT, Codex, Gemini, Grok, or any agent that can access your vault. Use direct file access, the <code>syntax</code> CLI, or the <code>syntax mcp</code> server from the open-source Rust <code>syntax-workout-sdk</code>.</p>
     </section>
 
     <hr class="sep">
@@ -256,74 +258,65 @@
     <section class="section">
       <h2>how it works</h2>
       <ul class="flow-list">
-        <li>You tell it what you need in natural language — "give me a leg day for 30 minutes" or "upper body push, I only have dumbbells today"</li>
-        <li>It reads your workout history and knows your equipment</li>
-        <li>It writes a structured program in markdown — warmup sets, working sets, RPE targets, rest guidance</li>
-        <li>You tap to start training immediately</li>
+        <li>Give your agent access to your vault so it can read the training history in <code>workouts/</code>.</li>
+        <li>Put your goals, equipment, preferences, and constraints in <code>coach.md</code>.</li>
+        <li>Ask the agent to write your next workout to <code>next.md</code>, with exercises and targets.</li>
+        <li>Open Syntax and tap Up Next to start the workout.</li>
       </ul>
 
       <div class="phones-row">
         <div class="phone-col">
           <div class="phone-frame">
-            <img src="images/screen-ai-ask.png" alt="Asking the AI coach for a workout">
+            <img src="images/screen-ai-ask.png" alt="Earlier app screenshot · prompt">
           </div>
-          <div class="phone-caption">ask in natural language</div>
+          <div class="phone-caption">Earlier app screenshot · prompt</div>
         </div>
         <div class="phone-col">
           <div class="phone-frame">
-            <img src="images/screen-ai.png" alt="AI coach response with structured workout plan">
+            <img src="images/screen-ai.png" alt="Earlier app screenshot · workout plan">
           </div>
-          <div class="phone-caption">get a structured program</div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="sep">
-
-    <!-- personas -->
-    <section class="section">
-      <h2>six coaching personas</h2>
-      <p>Pick the voice that keeps you training. Switch anytime.</p>
-      <div class="points" style="margin-top:24px;">
-        <div class="point"><strong>default</strong> <span>balanced, data-grounded coach</span></div>
-        <div class="point"><strong>drill sergeant</strong> <span>tough love, no excuses</span></div>
-        <div class="point"><strong>zen master</strong> <span>calm, mindful, recovery-focused</span></div>
-        <div class="point"><strong>data nerd</strong> <span>stats-obsessed, analytical</span></div>
-        <div class="point"><strong>hype beast</strong> <span>high energy, motivational</span></div>
-        <div class="point"><strong>scientist</strong> <span>evidence-based, cites research</span></div>
-      </div>
-      <p style="margin-top:16px;">Or edit <code style="font-size:14px; background:var(--surface-1); padding:2px 6px; border-radius:3px;">coach.md</code> directly for a fully custom persona — rewrite the system prompt, change the coaching philosophy, make it entirely yours.</p>
-
-      <div class="phones-row">
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="images/screen-ai-persona.png" alt="Coach persona selector with six options">
-          </div>
-          <div class="phone-caption">pick a persona</div>
-        </div>
-        <div class="phone-col">
-          <div class="phone-frame">
-            <img src="images/screen-ai-coach-md.png" alt="Editable coach.md system prompt">
-          </div>
-          <div class="phone-caption">or edit coach.md directly</div>
+          <div class="phone-caption">Earlier app screenshot · workout plan</div>
         </div>
       </div>
     </section>
 
     <hr class="sep">
 
-    <!-- memory -->
+    <!-- training profile -->
     <section class="section">
-      <h2>coach memory</h2>
-      <p>The AI coach remembers you across conversations. Your profile, training preferences, injuries, goals, and patterns are stored in a <code style="font-size:14px; background:var(--surface-1); padding:2px 6px; border-radius:3px;">memory.md</code> file on your phone — plain text, fully editable.</p>
-      <p>The coach learns your context over time so you don't have to repeat yourself. And because it's a markdown file, you can read, edit, or delete anything it remembers.</p>
+      <h2>keep your training profile in coach.md</h2>
+      <p>Edit <code>coach.md</code> in any text editor. When you switch agents, give the new agent access to the same file so it can pick up your goals, training preferences, and equipment.</p>
 
       <div class="phones-row">
         <div class="phone-col">
           <div class="phone-frame">
-            <img src="images/screen-ai-memory.png" alt="AI memory file showing user profile, preferences, and goals">
+            <img src="images/screen-ai-persona.png" alt="Earlier app screenshot · coach settings">
           </div>
-          <div class="phone-caption">memory.md — fully editable</div>
+          <div class="phone-caption">Earlier app screenshot · coach settings</div>
+        </div>
+        <div class="phone-col">
+          <div class="phone-frame">
+            <img src="images/screen-ai-coach-md.png" alt="Earlier app screenshot · editing context">
+          </div>
+          <div class="phone-caption">Earlier app screenshot · editing context</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="sep">
+
+    <!-- next workout -->
+    <section class="section">
+      <h2>load your next session from next.md</h2>
+      <p>Save the file at the root of the vault. Start with a workout title, then list one exercise per line under <code>## Exercises</code>, such as <code>- Bench Press | 3 × 5</code>.</p>
+      <p>Review or edit the plan before starting. Once you finish the workout in Syntax, the log is saved in <code>workouts/</code>.</p>
+
+      <div class="phones-row">
+        <div class="phone-col">
+          <div class="phone-frame">
+            <img src="images/screen-ai-memory.png" alt="Earlier app screenshot · training profile">
+          </div>
+          <div class="phone-caption">Earlier app screenshot · training profile</div>
         </div>
       </div>
     </section>
@@ -332,30 +325,30 @@
 
     <!-- privacy -->
     <section class="section">
-      <h2>your data stays private</h2>
-      <p>AI coaching does not mean cloud storage. When you send a message, it is routed through a secure proxy to the AI provider. Nothing is stored on our servers. Your workout data never leaves your device — the AI sees only what you send in that conversation.</p>
-      <p>Read the full details in our <a href="privacy.html">privacy policy</a>.</p>
+      <h2>choose what your agent can read</h2>
+      <p>Syntax saves workouts in the vault you choose. If you give an external agent access, its provider may process the files you share under its own terms.</p>
+      <p>Read the <a href="privacy.html">privacy policy</a>.</p>
     </section>
 
     <hr class="sep">
 
-    <!-- pricing -->
+    <!-- free app -->
     <section class="section">
-      <h2>pricing</h2>
-      <p>The AI coach is part of Syntax Pro — $3.99/mo or $29.99/yr. The free tier includes unlimited workout logging with no ads. Pro unlocks AI coaching, personas, and more.</p>
+      <h2>Syntax is free</h2>
+      <p>No subscription, no account, no ads, no paywall.</p>
     </section>
 
     <hr class="sep">
 
     <!-- download CTA -->
     <section class="closing">
-      <p class="closing-text">a coach that actually knows your training.</p>
+      <p class="closing-text">take your next session to the gym.</p>
       <div class="closing-badges">
         <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" target="_blank" rel="noopener">
           <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" style="height:44px;">
         </a>
         <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" style="height:64px;margin:-10px -12px;">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Join the Android test on Google Play" style="height:64px;margin:-10px -12px;">
         </a>
       </div>
     </section>
