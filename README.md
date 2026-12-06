@@ -1,9 +1,49 @@
-# Syntax Fitness
+# syntax.fitness
 
-Syntax 2.0 is a fast, local-first native gym logger for iOS and Android. Workouts are saved as plain Markdown files in a vault on your device.
+Marketing site for **Syntax**: a fast, free, open-source workout logger for iOS, iPadOS and Android. Every workout is saved as plain Markdown, so you can bring your own AI agent (Claude, ChatGPT, Codex, Cursor or any MCP client) as your coach.
 
-Syntax is free. No subscription, no account, no ads, no paywall.
+Live at [syntax.fitness](https://syntax.fitness) (GitHub Pages).
 
-The app has no built-in AI chat or cloud proxy. Connect Claude, ChatGPT, Codex, Gemini, Grok, or another external agent directly to your vault through file access, the `syntax` CLI, or the `syntax mcp` server from the open-source Rust `syntax-workout-sdk`. Keep your training profile in `coach.md` and write your next session to `next.md` to start it in the app.
+## Structure
 
-[syntax.fitness](https://syntax.fitness)
+| Path | Purpose |
+|---|---|
+| `index.html`, `zh/index.html` | Home (English / 简体中文): hero + three quiet acts. No engineering jargon here; technical detail lives on the For Developers pages |
+| `ai-coach.html` | For Developers · Bring Your Own AI Agent: vault, `syntax` CLI, `syntax mcp`, App Intents |
+| `plain-text-fitness.html` | For Developers · The Markdown vault contract |
+| `compare.html` | Syntax vs Strong, Hevy, Liftin', Fitbod, Notes |
+| `faq.html` | FAQ with `FAQPage` JSON-LD |
+| `support.html`, `privacy.html`, `terms.html` | Support and legal pages |
+| `style.css` | Design tokens and components: Mono Light/Dark, Warm Paper, High Contrast |
+| `site.js` | Theme cycle (auto → light → dark → paper → high-contrast), theme-aware images (`img.theme-shot` with `data-light` / `data-dark`, used for screenshots and the bionic-arm emblem) |
+| `images/` | Da Vinci bionic-arm emblem (`davinci-bionic-arm-{light,dark}.png`, 760px; `syntax-bionic-arm-mark.svg`), favicons, optimized app screenshots, `og-image.png` |
+| `sitemap.xml`, `robots.txt` | SEO |
+
+Every page has an English version at the root and a Chinese version in `zh/` with the same filename. Both are linked with `hreflang` alternates.
+
+## Do not modify
+
+These files back app deep links, OAuth and the custom domain:
+
+- `CNAME`, `.nojekyll`, `robots.txt`
+- `.well-known/apple-app-site-association`, `.well-known/assetlinks.json`
+- `strava/callback/index.html`, `share/index.html`
+
+## Local preview
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+## Brand emblem
+
+The bionic-arm PNGs sit on a paper background. Always render them with the `.emblem` class: `mix-blend-mode: multiply` (light) or `screen` (dark), `filter: contrast(1.1)`, and a radial edge mask, so no square edge shows. The parent must not be an isolated group with a transparent background, or the blend has nothing to blend against.
+
+## Screenshots
+
+App screenshots come from `syntax-marketing-assets/snapshots`. They are resized with `sips --resampleWidth 720` (iPhone) or `1200` (iPad) before being committed.
+
+## License
+
+Site content © 2026 Syntax. The Syntax apps are open source under Apache-2.0; the Syntax name and marks are trademarks.

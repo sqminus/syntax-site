@@ -2,337 +2,236 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>What Is Plain-Text Workout Tracking? — Syntax Fitness</title>
-  <meta name="description" content="Syntax 2.0 saves each workout as a plain Markdown file on your device. Open it with a text editor, back it up, or use it with an external AI agent.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Plain-Text Fitness: the Syntax Markdown Vault — Syntax</title>
+  <meta name="description" content="How Syntax stores your training as plain Markdown files: workouts/*.workout.md, programs/*.md, next.md, coach.md, body.md, and exercises.json. Atomic writes with no lock-in, ready for Obsidian, iCloud Drive, Git, or Syncthing.">
   <link rel="canonical" href="https://syntax.fitness/plain-text-fitness.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/plain-text-fitness.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/plain-text-fitness.html">
+  <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/plain-text-fitness.html">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://syntax.fitness/plain-text-fitness.html">
-  <meta property="og:title" content="What Is Plain-Text Workout Tracking?">
-  <meta property="og:description" content="Syntax 2.0 saves each workout as a plain Markdown file on your device. Open it with a text editor, back it up, or use it with an external AI agent.">
-  <meta property="og:image" content="https://syntax.fitness/images/screen-workout.png">
+  <meta property="og:title" content="Plain-Text Fitness: the Syntax Markdown Vault — Syntax">
+  <meta property="og:description" content="How Syntax stores your training as plain Markdown files: workouts/*.workout.md, programs/*.md, next.md, coach.md, body.md, and exercises.json. Atomic writes with no lock-in, ready for Obsidian, iCloud Drive, Git, or Syncthing.">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="What Is Plain-Text Workout Tracking?">
-  <meta name="twitter:description" content="Syntax 2.0 saves each workout as a plain Markdown file on your device. Open it with a text editor, back it up, or use it with an external AI agent.">
-  <meta name="twitter:image" content="https://syntax.fitness/images/screen-workout.png">
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="apple-touch-icon" href="images/favicon.png">
+  <meta name="twitter:title" content="Plain-Text Fitness: the Syntax Markdown Vault — Syntax">
+  <meta name="twitter:description" content="How Syntax stores your training as plain Markdown files: workouts/*.workout.md, programs/*.md, next.md, coach.md, body.md, and exercises.json. Atomic writes with no lock-in, ready for Obsidian, iCloud Drive, Git, or Syncthing.">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
+
+  <link rel="icon" type="image/svg+xml" href="images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1">
-  <script src="site.js" defer></script>
-  <style>
-    /* --- main --- */
-    .main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    /* --- page header --- */
-    .page-header {
-      padding: 64px 0 0;
-    }
-    .page-header h1 {
-      font-family: var(--serif);
-      font-size: clamp(32px, 4.5vw, 48px);
-      font-weight: 400;
-      line-height: 1.15;
-      color: var(--ink-1);
-      letter-spacing: -0.02em;
-    }
-
-    /* --- sections --- */
-    .section {
-      padding: 56px 0 0;
-    }
-    .section h2 {
-      font-family: var(--serif);
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink-1);
-      letter-spacing: -0.01em;
-      margin-bottom: 16px;
-    }
-    .section p {
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--ink-2);
-      max-width: 640px;
-    }
-    .section p + p {
-      margin-top: 12px;
-    }
-
-    /* --- code examples --- */
-    .examples-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 32px;
-    }
-    .code-block {
-      --code-bg: #1c1c1c;
-      --code-ink: #d4d0c8;
-      --code-dim: #6b6560;
-      --code-green: #22c55e;
-      --code-line: #2e2e2e;
-      background: var(--code-bg);
-      border: 1px solid var(--code-line);
-      border-radius: 6px;
-      padding: 20px 24px;
-      font-size: 13px;
-      line-height: 1.8;
-      color: var(--code-ink);
-      overflow-x: auto;
-    }
-    .code-block .h1 { color: #fff; font-weight: 500; }
-    .code-block .h2 { color: var(--code-green); font-weight: 500; }
-    .code-block .meta { color: var(--code-dim); }
-    .code-block .set { color: var(--code-ink); }
-    .code-caption {
-      font-size: 12px;
-      color: var(--ink-3);
-      margin-top: 8px;
-    }
-
-    /* --- why it matters --- */
-    .points {
-      margin-top: 24px;
-    }
-    .point {
-      margin-bottom: 16px;
-    }
-    .point strong {
-      display: block;
-      font-size: 14px;
-      color: var(--ink-1);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .point span {
-      font-size: 14px;
-      color: var(--ink-3);
-      line-height: 1.6;
-    }
-
-    /* --- divider --- */
-    .sep {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 56px 0 0;
-    }
-
-    /* --- cta --- */
-    .cta {
-      padding: 56px 0;
-      text-align: center;
-    }
-    .cta-text {
-      font-family: var(--serif);
-      font-size: 24px;
-      color: var(--ink-1);
-      margin-bottom: 12px;
-      font-weight: 400;
-    }
-    .cta-desc {
-      font-size: 15px;
-      color: var(--ink-2);
-      line-height: 1.8;
-      max-width: 520px;
-      margin: 0 auto 24px;
-    }
-    .cta-badges {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-    }
-    .cta-badges a {
-      display: inline-block;
-      border-radius: 8px;
-      overflow: hidden;
-      line-height: 0;
-    }
-
-    /* --- responsive --- */
-    @media (max-width: 700px) {
-      .main { padding-left: 20px; padding-right: 20px; }
-      .page-header { padding-top: 40px; }
-      .examples-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="site.js?v=3"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "What Is Plain-Text Workout Tracking?",
-    "url": "https://syntax.fitness/plain-text-fitness.html",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Syntax Fitness",
-      "url": "https://syntax.fitness"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Plain-Text Fitness: the Syntax Markdown Vault — Syntax",
+  "description": "How Syntax stores your training as plain Markdown files: workouts/*.workout.md, programs/*.md, next.md, coach.md, body.md, and exercises.json. Atomic writes with no lock-in, ready for Obsidian, iCloud Drive, Git, or Syncthing.",
+  "url": "https://syntax.fitness/plain-text-fitness.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Syntax",
+        "item": "https://syntax.fitness/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Plain-Text Fitness: the Syntax Markdown Vault",
+        "item": "https://syntax.fitness/plain-text-fitness.html"
+      }
+    ]
   }
+}
   </script>
 </head>
-<body>
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">syntax</a>
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">features</button>
-        <div class="nav-dropdown">
-          <a href="ai-coach.html">ai coach</a>
-          <a href="plain-text-fitness.html" class="active">plain-text fitness</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">resources</button>
-        <div class="nav-dropdown">
-          <a href="faq.html">faq</a>
-          <a href="compare.html">compare</a>
-          <a href="support.html">support</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">legal</button>
-        <div class="nav-dropdown">
-          <a href="privacy.html">privacy</a>
-          <a href="terms.html">terms</a>
-        </div>
+<body class="page-plain-text-fitness">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="34" height="34" alt="" decoding="async"><span>syntax</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html" aria-current="page">Plain Text</a><a href="build.html">Build</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a></nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme"></button>
+        <a class="lang-switch" href="zh/plain-text-fitness.html" hreflang="zh" lang="zh-CN" aria-label="切换到中文">中文</a>
+        <a class="nav-cta" href="index.html#download">Download</a>
+        <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button>
       </div>
     </div>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
-      <div class="nav-lang"><span>EN</span> / <a href="zh/plain-text-fitness.html">中文</a></div>
-      <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" class="nav-cta" target="_blank" rel="noopener">download</a>
-    </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  </header>
 
-  <main class="main">
-
-    <!-- header -->
-    <section class="page-header">
-      <h1>what is plain-text workout tracking?</h1>
+  <main id="main">
+    <section class="page-head drafting">
+      <div class="wrap">
+        <div class="eyebrow">For Developers · Plain-text fitness</div>
+        <h1 class="display">Your training, kept as <span class="soft">plain Markdown files.</span></h1>
+        <p class="lede">Syntax saves each workout as a readable Markdown file (plain text with simple headings and lists) in a folder you choose. There is no database, no lock-in, and no remote server—you can open your history in any text editor today or twenty years from now.</p>
+      </div>
     </section>
 
-    <!-- the problem -->
     <section class="section">
-      <h2>the problem</h2>
-      <p>most fitness apps lock your data in proprietary databases. years of training history — sets, reps, PRs, programs — trapped in a format only that app can read. if the company shuts down, pivots, or gets acquired, your data disappears with it.</p>
-      <p>you can't export it in a useful way. you can't search it with your own tools. you can't feed it to an AI agent or a spreadsheet without scraping and guessing. your training history is held hostage by whichever app you happened to start with.</p>
-    </section>
+      <div class="wrap two-col">
+        <aside>
+          <div class="eyebrow">On this page</div>
+          <ul class="toc">
+            <li><a href="#why">Why plain text</a></li>
+            <li><a href="#contract">The vault layout</a></li>
+            <li><a href="#anatomy">Anatomy of a workout</a></li>
+            <li><a href="#routines">Routines &amp; Up Next</a></li>
+            <li><a href="#safety">Atomic writes</a></li>
+            <li><a href="#where">Where it lives</a></li>
+            <li><a href="#sdk">The Rust parser</a></li>
+          </ul>
+        </aside>
+        <div class="prose">
+          <h2 id="why">Why plain text</h2>
+          <p>Simple file formats outlast apps. Because Syntax saves your workouts as Markdown, you, <code>grep</code>, Obsidian, Git, and any AI assistant can read them directly—without asking permission or paying to export your own data.</p>
+          <ul>
+            <li><strong>No lock-in.</strong> Stop using Syntax tomorrow and your entire history stays right there as a neat folder of files.</li>
+            <li><strong>Easy to version.</strong> Put your folder in Git to track every edit you or your AI assistant makes.</li>
+            <li><strong>Ready for AI.</strong> Language models read Markdown natively, with no API key or proprietary bridge.</li>
+          </ul>
 
-    <!-- the idea -->
-    <section class="section">
-      <h2>the idea</h2>
-      <p>every workout is a markdown file. human-readable. machine-parseable. future-proof. your training data is just text files in a folder — the same format developers have used for decades to store notes, docs, and knowledge bases.</p>
-      <p>open a workout file in any text editor and you can read it instantly. no special software required. no proprietary viewer. no API key. just text.</p>
-    </section>
+          <h2 id="contract">The vault layout</h2>
+          <p>A Syntax “vault” is just an ordinary folder with a small, documented layout. The iOS and Android apps, the <code>syntax</code> CLI (command-line tool), and the MCP server (Model Context Protocol, a local bridge for AI clients) all read and write it through one shared Rust library.</p>
+          <div class="code">
+            <div class="code-bar"><span>Syntax/</span><i></i></div>
+<pre><span class="h">Syntax/</span>
+├── <span class="h">workouts/</span>
+│   └── 2026-12-02_174012.workout.md   <span class="d"># one file per session</span>
+├── <span class="h">programs/</span>
+│   └── chest-day.md                   <span class="d"># routines</span>
+├── next.md                            <span class="d"># the next session → Up Next</span>
+├── coach.md                           <span class="d"># your athlete profile</span>
+├── body.md                            <span class="d"># body metrics</span>
+└── exercises.json                     <span class="d"># custom exercises &amp; aliases</span></pre>
+          </div>
+          <div class="table-scroll">
+            <table class="compare" style="min-width:560px">
+              <thead><tr><th>File</th><th>Purpose</th><th>Usually written by</th></tr></thead>
+              <tbody>
+                <tr><th><code>workouts/*.workout.md</code></th><td>One finished session: date, title, metadata, exercises, sets, and notes.</td><td>The app, when you tap Finish</td></tr>
+                <tr><th><code>programs/*.md</code></th><td>A reusable routine: a title and an ordered exercise list.</td><td>Save as routine, you, or your AI</td></tr>
+                <tr><th><code>next.md</code></th><td>Your single upcoming session, with optional targets.</td><td>Your AI, the CLI, or an App Intent</td></tr>
+                <tr><th><code>coach.md</code></th><td>Your athlete profile—goals, injuries, equipment, and preferences.</td><td>You or your AI</td></tr>
+                <tr><th><code>body.md</code></th><td>Body metrics like height and bodyweight.</td><td>You or your AI</td></tr>
+                <tr><th><code>exercises.json</code></th><td>Custom exercises, muscles, equipment, and aliases.</td><td>The app or <code>syntax exercises add</code></td></tr>
+              </tbody>
+            </table>
+          </div>
 
-    <!-- the format -->
-    <section class="section">
-      <h2>the format</h2>
-      <p>Syntax uses Markdown for workout logs and routines. Workout logs use headings for exercises and list items for sets. A <code>next.md</code> file can define the next session.</p>
+          <h2 id="anatomy">Anatomy of a workout</h2>
+          <p>Each workout file starts with a top-level heading for the date and title, followed by <code>key: value</code> metadata, one subheading per exercise, and one bullet per set.</p>
+          <div class="code">
+            <div class="code-bar"><span>workouts/2026-12-02_174012.workout.md</span><i></i></div>
+<pre><span class="h"># 2026-12-02 chest day</span>
 
-      <div class="examples-grid">
-        <div>
-          <div class="code-block"><span class="h1"># 2026-02-26 chest + arms day</span><br>
-<br>
-<span class="meta">duration: 57min</span><br>
-<span class="meta">source: syntax</span><br>
-<br>
-<span class="h2">## Barbell Row</span><br>
-<span class="set">- 60kg × 10</span><br>
-<span class="set">- 80kg × 5</span><br>
-<span class="set">- 80kg × 4</span><br>
-<br>
-<span class="h2">## Machine Fly</span><br>
-<span class="set">- 13.75kg × 12</span><br>
-<span class="set">- 13.75kg × 10</span></div>
-          <div class="code-caption">strength workout</div>
-        </div>
-        <div>
-          <div class="code-block"><span class="h1"># Lower Body</span><br>
-<br>
-<span class="meta">note: keep two reps in reserve</span><br>
-<br>
-<span class="h2">## Exercises</span><br>
-<span class="set">- Back Squat | 3 × 5</span><br>
-<span class="set">- Romanian Deadlift | 3 × 8</span></div>
-          <div class="code-caption">next.md</div>
-        </div>
-        <div>
-          <div class="code-block"><span class="h1"># Push Day A</span><br>
-<br>
-<span class="h2">## Bench Press</span><br>
-<span class="meta">sets: 4</span><br>
-<span class="meta">reps: 8-10</span><br>
-<br>
-<span class="h2">## Overhead Press</span><br>
-<span class="meta">sets: 3</span><br>
-<span class="meta">reps: 8-12</span><br>
-<br>
-<span class="h2">## Cable Fly</span><br>
-<span class="meta">sets: 3</span><br>
-<span class="meta">reps: 12-15</span></div>
-          <div class="code-caption">routine file</div>
+<span class="k">duration:</span> 42min
+<span class="k">source:</span> syntax
+
+<span class="h">## Bench Press</span>
+- 20kg × 10 <span class="d">*warmup*</span>
+- 60kg × 10
+- 60kg × 10 <span class="g">@RPE8</span> <span class="s">"felt strong"</span>
+
+<span class="h">## Pull-ups</span>
+- BW × 12
+
+<span class="h">## Plank</span>
+- 60s
+
+<span class="h">## Running</span>
+- 5km × 25:00
+
+<span class="d">&gt; Short session, shoulder felt fine.</span>
+
+<span class="d">---
+*syntax*</span></pre>
+          </div>
+          <ul>
+            <li><code>60kg × 10</code> — weight × reps, in kg or lbs.</li>
+            <li><code>*warmup*</code> — marks a warmup set so Syntax excludes it from working sets, volume, and PRs.</li>
+            <li><code>@RPE8</code> and <code>"note"</code> — per-set effort and notes.</li>
+            <li><code>BW × 12</code>, <code>60s</code>, <code>5km × 25:00</code> — bodyweight, timed, and distance sets.</li>
+            <li><code>&gt; …</code> — session notes as a blockquote.</li>
+          </ul>
+
+          <h2 id="routines">Routines &amp; Up Next</h2>
+          <p>Routines use a minimal Markdown list. Tap <strong>Save as routine</strong> after finishing a session and Syntax creates the file for you.</p>
+          <div class="code">
+            <div class="code-bar"><span>programs/chest-day.md</span><i></i></div>
+<pre><span class="h"># Chest Day</span>
+
+<span class="h">## Exercises</span>
+- Bench Press
+- Incline Bench Press
+- Machine Fly
+- Tricep Pushdown</pre>
+          </div>
+          <p><code>next.md</code> uses the same format, plus optional <code>note:</code> and <code>scheduled:</code> fields and per-exercise targets like <code>- Squat | 5x5 @ 100kg</code>. Syntax shows it as the <strong>Up Next</strong> card on the Train tab. When you finish that session, Syntax archives it to <code>workouts/</code> and clears <code>next.md</code>, so your AI assistant always knows you completed it.</p>
+
+          <h2 id="safety">Atomic writes and crash safety</h2>
+          <p>Syntax protects your workouts from crashes and dead batteries with atomic writes—it writes to a temporary file first, then swaps it into place in one step, so you never get a half-written file. While you train, Syntax tags the active file with <code>status: in-progress</code> and restores every set if the app closes; your history hides it until you tap Finish.</p>
+          <p>Syntax reads existing workout files as you left them and never silently rewrites your history.</p>
+
+          <h2 id="where">Where it lives</h2>
+          <p>Syntax never uploads your vault anywhere—you pick where the folder lives and how (or whether) to sync it.</p>
+          <ul>
+            <li><strong>iPhone &amp; iPad:</strong> Defaults to a <code>Syntax/</code> folder in iCloud Drive with no setup. Pick any other folder in Settings, including an Obsidian vault.</li>
+            <li><strong>Android:</strong> Defaults to a local <code>SyntaxVault/</code> folder, or any shared folder you pick through Android’s Storage Access Framework (the system folder picker). Pairs cleanly with Obsidian, Syncthing, or Git.</li>
+            <li><strong>Desktop:</strong> Lives wherever your sync tool puts it. Point the <code>syntax</code> CLI at it with <code>--vault</code> or <code>SYNTAX_VAULT</code>.</li>
+          </ul>
+
+          <h2 id="sdk">The Rust parser</h2>
+          <p>One shared Rust library—<code>syntax-workout-sdk</code>—powers every Syntax client, so iOS, Android, the CLI, and MCP always agree on your numbers. It parses, edits, and validates Markdown, computes volume, PRs, and estimated 1RM, and compiles into Swift for iOS and Kotlin for Android via UniFFI.</p>
+          <div class="code">
+            <div class="code-bar"><span>terminal</span><i></i></div>
+<pre><span class="p">$</span> syntax validate --strict --vault ~/Syntax
+<span class="g">137 file(s) checked, 0 error(s), 0 warning(s)</span></pre>
+          </div>
+          <p>You can edit any file by hand whenever you like. Run <code>syntax validate</code> afterward to confirm the apps will read it cleanly. Next: <a href="ai-coach.html">connect your AI assistant</a>.</p>
         </div>
       </div>
     </section>
 
-    <!-- why it matters -->
-    <section class="section">
-      <h2>why it matters</h2>
-      <div class="points">
-        <div class="point">
-          <strong>portability</strong>
-          <span>move to any app, or no app at all. your data is files in a folder — drag, copy, sync however you want.</span>
-        </div>
-        <div class="point">
-          <strong>ai-readability</strong>
-          <span>Give an external AI agent access to your vault to analyze your training and write your next session to <code>next.md</code>.</span>
-        </div>
-        <div class="point">
-          <strong>longevity</strong>
-          <span>plain text outlives any app or company. markdown files written today will be readable in 50 years.</span>
-        </div>
-        <div class="point">
-          <strong>no vendor lock-in</strong>
-          <span>your data is yours, not the app's. if you leave, you take everything with you — no export button needed.</span>
-        </div>
+    <section class="closing drafting" id="download">
+      <div class="wrap">
+        <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
+        <h2 class="title">Keep every rep in your own hands.</h2>
+        <p class="lede">Free to use on iPhone, iPad, and Android. Thank you for reading.</p>
+        <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
       </div>
     </section>
-
-    <hr class="sep">
-
-    <!-- cta -->
-    <section class="cta">
-      <div class="cta-text">try it.</div>
-      <p class="cta-desc">Syntax 2.0 is a free, local-first gym logger for iOS and Android. No subscription, no account, no ads, no paywall.</p>
-      <div class="cta-badges">
-        <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" target="_blank" rel="noopener">
-          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" style="height:44px;">
-        </a>
-        <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Join the Android test on Google Play" style="height:64px;margin:-10px -12px;">
-        </a>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="footer">&copy; 2026 Syntax</footer>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="Footer"><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html" aria-current="page">Plain-Text Format</a><a href="build.html">Build</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

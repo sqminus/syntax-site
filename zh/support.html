@@ -1,181 +1,177 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>支持 — Syntax</title>
-  <meta name="description" content="获取 Syntax 2.0 帮助。报告问题、联系支持，或了解如何访问训练文件和连接外部 AI 助手。">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>支持与联系 — Syntax</title>
+  <meta name="description" content="需要 Syntax（iOS、iPadOS、Android）的帮助？欢迎提交 GitHub Issue，或直接发邮件到 support@syntax.fitness，每封信我都会认真阅读。">
   <link rel="canonical" href="https://syntax.fitness/zh/support.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/support.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/support.html">
   <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/support.html">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://syntax.fitness/zh/support.html">
-  <meta property="og:title" content="支持 — Syntax Fitness">
-  <meta property="og:description" content="获取 Syntax 2.0 帮助。报告问题、联系支持，或了解如何访问训练文件和连接外部 AI 助手。">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="支持 — Syntax Fitness">
-  <meta name="twitter:description" content="获取 Syntax 2.0 帮助。报告问题、联系支持，或了解如何访问训练文件和连接外部 AI 助手。">
+  <meta property="og:title" content="支持与联系 — Syntax">
+  <meta property="og:description" content="需要 Syntax（iOS、iPadOS、Android）的帮助？欢迎提交 GitHub Issue，或直接发邮件到 support@syntax.fitness，每封信我都会认真阅读。">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="支持与联系 — Syntax">
+  <meta name="twitter:description" content="需要 Syntax（iOS、iPadOS、Android）的帮助？欢迎提交 GitHub Issue，或直接发邮件到 support@syntax.fitness，每封信我都会认真阅读。">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
+
+  <link rel="icon" type="image/svg+xml" href="../images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=1">
-  <script src="../site.js" defer></script>
-  <style>
-    .content { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; }
-    h1 { font-family: var(--serif); font-size: 24px; font-weight: 400; margin-bottom: 4px; }
-    .subtitle { font-size: 12px; color: var(--ink-3); margin-bottom: 40px; }
-    h2 { font-size: 14px; font-weight: 600; color: var(--accent); margin-top: 32px; margin-bottom: 10px; }
-    p, li { font-size: 13px; color: var(--ink-2); margin-bottom: 10px; line-height: 1.8; }
-    ul { padding-left: 20px; margin-bottom: 10px; }
-    li { margin-bottom: 6px; }
-    strong { color: var(--ink-1); font-weight: 600; }
-    hr { border: none; border-top: 1px solid var(--line); margin: 40px 0 24px; }
-    .support-card {
-      background: var(--surface-1);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 24px;
-      margin-bottom: 16px;
-    }
-    .support-card h2 {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-1);
-      margin-bottom: 8px;
-      margin-top: 0;
-    }
-    .support-card p {
-      font-size: 13px;
-      color: var(--ink-2);
-      margin-bottom: 14px;
-      line-height: 1.7;
-    }
-    .support-link {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent);
-      background: var(--accent-wash);
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-family: var(--mono);
-      transition: opacity 0.15s;
-    }
-    .support-link:hover { opacity: 0.8; text-decoration: none; }
-    .faq { margin-top: 48px; }
-    .faq h2 {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 24px;
-    }
-    .faq-item { margin-bottom: 24px; }
-    .faq-item h3 {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-1);
-      margin-bottom: 6px;
-    }
-    .faq-item p {
-      font-size: 12px;
-      color: var(--ink-2);
-      line-height: 1.8;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <script src="../site.js?v=3"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "支持",
-    "url": "https://syntax.fitness/zh/support.html",
-    "inLanguage": "zh",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Syntax Fitness",
-      "url": "https://syntax.fitness"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "支持与联系 — Syntax",
+  "description": "需要 Syntax（iOS、iPadOS、Android）的帮助？欢迎提交 GitHub Issue，或直接发邮件到 support@syntax.fitness，每封信我都会认真阅读。",
+  "url": "https://syntax.fitness/zh/support.html",
+  "inLanguage": "zh-CN",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Syntax",
+        "item": "https://syntax.fitness/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "支持",
+        "item": "https://syntax.fitness/zh/support.html"
+      }
+    ]
   }
+}
   </script>
 </head>
-<body>
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">syntax</a>
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">功能</button>
-        <div class="nav-dropdown">
-          <a href="ai-coach.html">AI 教练</a>
-          <a href="plain-text-fitness.html">纯文本健身</a>
+<body class="page-support">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="34" height="34" alt="" decoding="async"><span>syntax</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="主导航"><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">纯文本</a><a href="build.html">构建</a><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html" aria-current="page">支持</a></nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="主题"></button>
+        <a class="lang-switch" href="../support.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        <a class="nav-cta" href="index.html#download">下载</a>
+        <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav-links"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head drafting">
+      <div class="wrap">
+        <div class="eyebrow">支持与联系</div>
+        <h1 class="display">遇到问题，<span class="soft">随时告诉我。</span></h1>
+        <p class="lede">Syntax 是我独立维护的免费开源项目。遇到 Bug 或有想法，提 Issue 或发邮件，每条我都看。</p>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap">
+        <div class="cards">
+          <a class="card" href="https://github.com/yuanjiadesu/syntax-site/issues" target="_blank" rel="noopener">
+            <span class="no">公开 · GITHUB</span>
+            <h3>提交 Issue</h3>
+            <p>公开问题或建议提在这里。附上设备型号、系统版本、Syntax 版本（设置页可见）和复现步骤；别贴私人数据。</p>
+            <span class="go">github.com/yuanjiadesu/syntax-site/issues →</span>
+          </a>
+          <a class="card" href="mailto:support@syntax.fitness">
+            <span class="no">私密 · 邮件</span>
+            <h3>给我写信</h3>
+            <p>不方便公开的内容，或想聊聊使用感受，直接发邮件，我会尽快回。</p>
+            <span class="go">support@syntax.fitness →</span>
+          </a>
         </div>
       </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">资源</button>
-        <div class="nav-dropdown">
-          <a href="faq.html">常见问题</a>
-          <a href="compare.html">对比</a>
-          <a href="support.html" class="active">支持</a>
+    </section>
+
+    <section class="section">
+      <div class="wrap-narrow">
+        <div class="eyebrow">快速排查</div>
+        <h2 class="title" style="font-size:clamp(26px,3vw,36px)">常见问题排查</h2>
+
+        <h3 class="faq-group">iPhone 与 iPad</h3>
+        <div class="faq">
+          <details>
+            <summary>另一台设备上看不到我的训练。</summary>
+            <div class="answer"><p>确认两台设备是同一 Apple ID 且开启 iCloud 云盘（设置 › 你的姓名 › iCloud › iCloud 云盘），并在「文件」App 看 <code>Syntax</code> 是否同步完；改过目录的话，两端需选同一文件夹。</p></div>
+          </details>
+          <details>
+            <summary>休息计时没有出现在锁屏上。</summary>
+            <div class="answer"><p>在 iOS 设置 › Syntax › 实时活动确认已开启。低电量模式可能会延迟刷新。</p></div>
+          </details>
+          <details>
+            <summary>训练没有出现在 Apple 健康里。</summary>
+            <div class="answer"><p>先在 Syntax 设置打开 Apple 健康，再到 iOS 设置 › 健康 › 数据访问与设备 › Syntax 允许写入「体能训练」。之后完成的训练会自动写入。</p></div>
+          </details>
+          <details>
+            <summary>我想使用自己的 Obsidian 库。</summary>
+            <div class="answer"><p>在 Syntax 设置里重新选择训练库，指向 Obsidian 库里的子文件夹即可（需在「文件」App 可见，如 iCloud 云盘）。</p></div>
+          </details>
+        </div>
+
+        <h3 class="faq-group">Android</h3>
+        <div class="faq">
+          <details>
+            <summary>如何把训练库移到共享文件夹？</summary>
+            <div class="answer"><p>在设置里重选训练库，用 Android 系统文件选择器（SAF）指定目录。Syntax 只访问该目录；若移动或删了它，重选一次就行。</p></div>
+          </details>
+          <details>
+            <summary>训练没有出现在 Health Connect 里。</summary>
+            <div class="answer"><p>在 Health Connect › 应用权限 › Syntax 允许写入锻炼数据，之后完成的训练就会写入。</p></div>
+          </details>
+          <details>
+            <summary>搭配 Syncthing、Obsidian 或 Git 同步。</summary>
+            <div class="answer"><p>把 Syntax 指到同步目录就行。别在两台设备同时改同一场训练；冲突处理取决于你的同步工具。</p></div>
+          </details>
+        </div>
+
+        <h3 class="faq-group">通用</h3>
+        <div class="faq">
+          <details>
+            <summary>手动编辑过的文件在 App 里显示不对。</summary>
+            <div class="answer"><p>跑一次 <code>syntax validate</code>，它会报出出错行号；也可对照<a href="plain-text-fitness.html">纯文本格式</a>核对。</p></div>
+          </details>
+          <details>
+            <summary>如何连接 AI 工具？</summary>
+            <div class="answer"><p>CLI 与 <code>syntax mcp</code> 配置都在<a href="ai-coach.html">AI 接入指南</a>，更多见<a href="faq.html">常见问题</a>。</p></div>
+          </details>
         </div>
       </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">法律</button>
-        <div class="nav-dropdown">
-          <a href="privacy.html">隐私</a>
-          <a href="terms.html">条款</a>
-        </div>
-      </div>
-    </div>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
-      <div class="nav-lang"><a href="../support.html">EN</a> / <span>中文</span></div>
-      <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" class="nav-cta" target="_blank" rel="noopener">下载</a>
-    </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <main class="content">
-    <h1>支持</h1>
-    <p class="subtitle">使用 Syntax 遇到问题？以下是联系我们的方式。</p>
-
-    <div class="support-card">
-      <h2>报告问题或提出功能建议</h2>
-      <p>在 GitHub 上提交 issue。请包含复现步骤、iOS 或 Android 版本以及相关截图。</p>
-      <a class="support-link" href="https://github.com/yuanjiadesu/syntax-site/issues" target="_blank" rel="noopener">&gt; 提交 issue</a>
-    </div>
-
-    <div class="support-card">
-      <h2>发送邮件</h2>
-      <p>其他问题 — 咨询、反馈，或者只是打个招呼。</p>
-      <a class="support-link" href="mailto:support@syntax.fitness">&gt; support@syntax.fitness</a>
-    </div>
-
-    <div class="faq">
-      <h2>## 常见问题</h2>
-
-      <div class="faq-item">
-        <h3>我的数据存储在哪里？</h3>
-        <p>训练记录以 Markdown 文件保存在你的训练库中。Syntax 没有云端后端。如果你选择了同步文件夹，文件由相应的同步服务处理。</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>需要 AI API 密钥吗？</h3>
-        <p>Syntax 记录训练无需 API 密钥，也没有内置 AI 聊天或云端代理。如果你连接外部助手，所需凭据取决于该工具。<a href="ai-coach.html">了解连接方式</a>。</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>可以导出训练记录吗？</h3>
-        <p>可以直接复制训练库中的 Markdown 文件。iOS 可通过「文件」App 打开训练库。Android 可在 Syntax 设置中选择共享文件夹，再用文件管理器打开。</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>支持 Apple Watch 吗？</h3>
-        <p>Syntax 没有独立的 Apple Watch 应用。经你授权，iOS 应用可以将完成的训练写入 Apple Health。</p>
-      </div>
-    </div>
+    </section>
   </main>
 
-  <footer class="footer">&copy; 2026 Syntax</footer>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="页脚"><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html" aria-current="page">支持</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">纯文本格式</a><a href="build.html">构建</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

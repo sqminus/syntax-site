@@ -1,118 +1,175 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>隐私政策 — Syntax</title>
-  <meta name="description" content="Syntax 2.0 隐私政策。训练记录以本地 Markdown 文件保存。了解健康数据权限，以及连接外部 AI 助手时如何处理数据。">
+  <meta name="description" content="Syntax 不收集你的数据。所有训练记录都存在你的设备或你选的文件夹里，没有服务器、账号、统计或广告。含 Apple HealthKit、Health Connect 与 App Intents 说明。">
   <link rel="canonical" href="https://syntax.fitness/zh/privacy.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/privacy.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/privacy.html">
   <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/privacy.html">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://syntax.fitness/zh/privacy.html">
-  <meta property="og:title" content="隐私政策 — Syntax Fitness">
-  <meta property="og:description" content="Syntax 2.0 隐私政策。训练记录以本地 Markdown 文件保存。了解健康数据权限，以及连接外部 AI 助手时如何处理数据。">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="隐私政策 — Syntax Fitness">
-  <meta name="twitter:description" content="Syntax 2.0 隐私政策。训练记录以本地 Markdown 文件保存。了解健康数据权限，以及连接外部 AI 助手时如何处理数据。">
+  <meta property="og:title" content="隐私政策 — Syntax">
+  <meta property="og:description" content="Syntax 不收集你的数据。所有训练记录都存在你的设备或你选的文件夹里，没有服务器、账号、统计或广告。含 Apple HealthKit、Health Connect 与 App Intents 说明。">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="隐私政策 — Syntax">
+  <meta name="twitter:description" content="Syntax 不收集你的数据。所有训练记录都存在你的设备或你选的文件夹里，没有服务器、账号、统计或广告。含 Apple HealthKit、Health Connect 与 App Intents 说明。">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
+
+  <link rel="icon" type="image/svg+xml" href="../images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=1">
-  <script src="../site.js" defer></script>
-  <style>
-    .content { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; }
-    h1 { font-family: var(--serif); font-size: 24px; font-weight: 400; margin-bottom: 4px; }
-    .subtitle { font-size: 12px; color: var(--ink-3); margin-bottom: 40px; }
-    h2 { font-size: 14px; font-weight: 600; color: var(--accent); margin-top: 32px; margin-bottom: 10px; }
-    p, li { font-size: 13px; color: var(--ink-2); margin-bottom: 10px; line-height: 1.8; }
-    ul { padding-left: 20px; margin-bottom: 10px; }
-    li { margin-bottom: 6px; }
-    strong { color: var(--ink-1); font-weight: 600; }
-    hr { border: none; border-top: 1px solid var(--line); margin: 40px 0 24px; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <script src="../site.js?v=3"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "隐私政策",
-    "url": "https://syntax.fitness/zh/privacy.html",
-    "inLanguage": "zh",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Syntax Fitness",
-      "url": "https://syntax.fitness"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "隐私政策 — Syntax",
+  "description": "Syntax 不收集你的数据。所有训练记录都存在你的设备或你选的文件夹里，没有服务器、账号、统计或广告。含 Apple HealthKit、Health Connect 与 App Intents 说明。",
+  "url": "https://syntax.fitness/zh/privacy.html",
+  "inLanguage": "zh-CN",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Syntax",
+        "item": "https://syntax.fitness/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "隐私政策",
+        "item": "https://syntax.fitness/zh/privacy.html"
+      }
+    ]
   }
+}
   </script>
 </head>
-<body>
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">syntax</a>
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">功能</button>
-        <div class="nav-dropdown">
-          <a href="ai-coach.html">AI 教练</a>
-          <a href="plain-text-fitness.html">纯文本健身</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">资源</button>
-        <div class="nav-dropdown">
-          <a href="faq.html">常见问题</a>
-          <a href="compare.html">对比</a>
-          <a href="support.html">支持</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">法律</button>
-        <div class="nav-dropdown">
-          <a href="privacy.html" class="active">隐私</a>
-          <a href="terms.html">条款</a>
-        </div>
+<body class="page-privacy">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="34" height="34" alt="" decoding="async"><span>syntax</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="主导航"><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">纯文本</a><a href="build.html">构建</a><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a></nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="主题"></button>
+        <a class="lang-switch" href="../privacy.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        <a class="nav-cta" href="index.html#download">下载</a>
+        <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav-links"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button>
       </div>
     </div>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
-      <div class="nav-lang"><a href="../privacy.html">EN</a> / <span>中文</span></div>
-      <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" class="nav-cta" target="_blank" rel="noopener">下载</a>
-    </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  </header>
 
-  <main class="content">
-    <h1>隐私政策</h1>
-    <p class="subtitle">适用于 Syntax 2.0</p>
+  <main id="main">
+    <section class="page-head drafting">
+      <div class="wrap">
+        <div class="eyebrow">法律</div>
+        <h1 class="display">隐私政策</h1>
+        <p class="lede">一句话：Syntax 不收集你的数据。所有训练记录都存在你的设备或你选的文件夹里，我永远看不到。</p>
+      </div>
+    </section>
 
-    <h2>## 概述</h2>
-    <p>Syntax 2.0 将训练记录保存为设备上的 Markdown 文件。应用免费、无订阅、无账号、无广告、无付费墙。</p>
+    <section class="section tight">
+      <div class="wrap two-col">
+        <aside>
+          <div class="eyebrow">目录</div>
+          <ul class="toc">
+            <li><a href="#summary">概述</a></li>
+            <li><a href="#collect">信息收集说明</a></li>
+            <li><a href="#storage">数据存放位置</a></li>
+            <li><a href="#healthkit">Apple HealthKit</a></li>
+            <li><a href="#health-connect">Health Connect</a></li>
+            <li><a href="#intents">App Intents 与实时活动</a></li>
+            <li><a href="#ai">外部 AI 工具</a></li>
+            <li><a href="#website">本网站</a></li>
+            <li><a href="#rights">你的选择</a></li>
+            <li><a href="#contact">联系方式</a></li>
+          </ul>
+        </aside>
+        <div class="prose">
+          <div class="legal-meta"><span>生效日期：2026 年 12 月 2 日</span><span>适用范围：Syntax iOS、iPadOS 与 Android 版，以及 syntax.fitness</span></div>
 
-    <h2>## 数据存储</h2>
-    <p>训练记录和例程保存在你的训练库中，应用设置保存在本地。Syntax 没有云端后端。如果你将训练库存放在 iCloud Drive 等同步文件夹中，文件由该服务按其条款同步。</p>
+          <h2 id="summary">概述</h2>
+          <p>Syntax 不收集、不上传、不出售任何数据。本政策适用于 iOS、iPadOS、Android 应用和本网站。</p>
+          <ul>
+            <li><strong>无服务器、无账号：</strong>我不运营后端，不用注册登录。</li>
+            <li><strong>无追踪、无广告：</strong>不接统计分析、崩溃上报或广告 SDK。</li>
+            <li><strong>无账号，无广告：</strong>不需要注册，也不展示任何广告。</li>
+          </ul>
 
-    <h2>## Apple HealthKit 和 Health Connect</h2>
-    <p>经你授权后，Syntax 可以将完成的训练写入 iOS 的 Apple Health 或 Android 的 Health Connect。你可以在相应系统设置中撤销授权。</p>
+          <h2 id="collect">信息收集说明</h2>
+          <p>我什么都不收集，也看不到你的训练记录、课表、身体数据、健康数据或应用设置。</p>
 
-    <h2>## 外部 AI 助手</h2>
-    <p>Syntax 没有内置 AI 聊天或云端代理。你可以授权自己选用的外部 AI 助手读取训练记录和 <code>coach.md</code>，并将下次训练写入 <code>next.md</code>。如果你选择分享训练库中的文件，相关 AI 提供商会按自己的条款和隐私政策处理数据。</p>
+          <h2 id="storage">数据存放位置</h2>
+          <p>所有记录都以 Markdown 和 JSON 纯文本存在你选的「训练库」文件夹里；本机只留重量单位、默认休息时长、目录位置和 Apple 健康开关四项设置。</p>
+          <ul>
+            <li><strong>iOS / iPadOS：</strong>默认存在 iCloud 云盘的 <code>Syntax</code> 文件夹（由 Apple 按其隐私政策管理，我看不到），也可在设置里改到本地或其他目录。</li>
+            <li><strong>Android：</strong>默认存在应用本地存储，可用系统存储访问框架（SAF，系统文件夹授权选择器）另选目录，Syntax 只访问该目录。</li>
+            <li><strong>其他同步：</strong>若使用 iCloud 云盘、Obsidian Sync、Syncthing、Git 或网盘，由对应服务按其条款处理。</li>
+          </ul>
+          <p>删掉文件或连同本地数据卸载 App，记录即彻底清除，我不留副本。</p>
 
-    <h2>## 数据分析与追踪</h2>
-    <p>Syntax 不包含任何分析 SDK、追踪像素、广告框架或崩溃报告工具。我们不收集任何使用数据。</p>
+          <h2 id="healthkit">Apple HealthKit（iOS 与 iPadOS）</h2>
+          <p>Syntax 对 Apple 健康（HealthKit，Apple 健康数据接口）<strong>只写不读</strong>。开启后，每次练完会写入体能训练（类型、起止时间、时长）。</p>
+          <ul>
+            <li>数据只留在设备「健康」应用中，绝不发给我或第三方，也不用于广告、营销或数据挖掘。</li>
+            <li>可在 Syntax 设置中关闭，或在 iOS 设置 › 健康 › 数据访问与设备 › Syntax（或 设置 › 隐私与安全性 › 健康）撤销权限。</li>
+          </ul>
 
-    <h2>## 儿童隐私</h2>
-    <p>Syntax 不会有意收集任何人的信息，包括 13 岁以下的儿童。</p>
+          <h2 id="health-connect">Health Connect（Android）</h2>
+          <p>Syntax 对 Health Connect 同样<strong>只写不读</strong>。授权后，已完成的训练会写入本机 Health Connect，绝不外传或用于广告。随时可在 Health Connect › 应用权限 › Syntax 撤销。</p>
+          <p>Syntax 遵守 HealthKit 与 Health Connect 的平台政策及有限使用要求。</p>
 
-    <h2>## 政策变更</h2>
-    <p>如果我们更新此政策，修订版将发布在此网址，并附有更新后的生效日期。</p>
+          <h2 id="intents">App Intents、Siri、快捷指令与实时活动</h2>
+          <p>一切都在本机运行。iOS / iPadOS 上，Syntax 通过 App Intents（系统快捷指令接口）读写本地训练库，供 Siri 和快捷指令查记录、看 PR 或设下次训练；语音由 Apple 处理，Syntax 只收解析后的指令和参数。锁屏与灵动岛休息倒计时（实时活动）本地更新，无推送服务器。</p>
 
-    <hr>
-    <p>有疑问？请联系 <strong><a href="mailto:support@syntax.fitness">support@syntax.fitness</a></strong></p>
+          <h2 id="ai">外部 AI 工具、CLI 与 MCP</h2>
+          <p>Syntax 不内置 AI，也不向 AI 服务商发数据。你可自行让外部工具（Claude、ChatGPT、Codex、Cursor 或任意 MCP 客户端）读训练库，或用本地的 <code>syntax</code> 命令行工具（CLI）和 <code>syntax mcp</code>（本地 AI 协议服务）。两者只在你电脑上运行；第三方 AI 按各自政策处理你授权的文件。</p>
+
+          <h2 id="website">本网站</h2>
+          <p>无 Cookie，无统计分析。本网站托管在 GitHub Pages，从 Google Fonts 加载 IBM Plex Mono 字体（两家服务商可能按其政策处理 IP 等信息）。深浅色主题只存在浏览器本地存储。</p>
+
+          <h2 id="rights">你的选择与权利</h2>
+          <p>我不持有你的任何个人数据，文件始终归你掌控。按 GDPR、CCPA 等法律，Syntax 不出售也不共享个人信息；不面向 13 岁以下儿童，也不会有意收集任何人信息。</p>
+
+          <h2 id="changes">政策变更</h2>
+          <p>如有更新，我会在此发布新版并注明生效日期；若未来改变数据处理方式，会在发布前说明。</p>
+
+          <h2 id="contact">联系方式</h2>
+          <p>疑问请写信至 <a href="mailto:support@syntax.fitness">support@syntax.fitness</a>。中英文有出入时以英文版为准。</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">&copy; 2026 Syntax</footer>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="页脚"><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a><a href="privacy.html" aria-current="page">隐私</a><a href="terms.html">条款</a><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">纯文本格式</a><a href="build.html">构建</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

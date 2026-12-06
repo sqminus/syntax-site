@@ -1,382 +1,312 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>常见问题 — Syntax Fitness</title>
-  <meta name="description" content="了解 Syntax 2.0 如何免费提供本地 Markdown 训练记录，以及离线使用、隐私、健康平台和外部 AI 助手连接方式。">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>常见问题 — Syntax</title>
+  <meta name="description" content="关于 Syntax 的常见问题解答：免费开源、支持 iOS / iPadOS / Android、离线纯文本存储、iCloud 云盘与 Obsidian、连接你惯用的 AI、Apple 健康、Health Connect 与实时活动。">
   <link rel="canonical" href="https://syntax.fitness/zh/faq.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/faq.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/faq.html">
+  <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/faq.html">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://syntax.fitness/zh/faq.html">
-  <meta property="og:title" content="常见问题 — Syntax Fitness | 纯文本训练记录器">
-  <meta property="og:description" content="了解 Syntax 2.0 如何免费提供本地 Markdown 训练记录，以及离线使用、隐私、健康平台和外部 AI 助手连接方式。">
-  <meta property="og:image" content="https://syntax.fitness/images/screen-workout.png">
+  <meta property="og:title" content="常见问题 — Syntax">
+  <meta property="og:description" content="关于 Syntax 的常见问题解答：免费开源、支持 iOS / iPadOS / Android、离线纯文本存储、iCloud 云盘与 Obsidian、连接你惯用的 AI、Apple 健康、Health Connect 与实时活动。">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="常见问题 — Syntax Fitness">
-  <meta name="twitter:description" content="了解 Syntax 2.0 如何免费提供本地 Markdown 训练记录，以及离线使用、隐私、健康平台和外部 AI 助手连接方式。">
-  <meta name="twitter:image" content="https://syntax.fitness/images/screen-workout.png">
-  <link rel="icon" type="image/png" href="../images/favicon.png">
-  <link rel="apple-touch-icon" href="../images/favicon.png">
+  <meta name="twitter:title" content="常见问题 — Syntax">
+  <meta name="twitter:description" content="关于 Syntax 的常见问题解答：免费开源、支持 iOS / iPadOS / Android、离线纯文本存储、iCloud 云盘与 Obsidian、连接你惯用的 AI、Apple 健康、Health Connect 与实时活动。">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
+
+  <link rel="icon" type="image/svg+xml" href="../images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=1">
-  <script src="../site.js" defer></script>
-  <style>
-    /* --- main --- */
-    .main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    /* --- page header --- */
-    .page-header {
-      padding: 64px 0 48px;
-    }
-    .page-header h1 {
-      font-family: var(--serif);
-      font-size: clamp(32px, 4.5vw, 48px);
-      font-weight: 400;
-      line-height: 1.15;
-      color: var(--ink-1);
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-    .page-header p {
-      font-size: 16px;
-      line-height: 1.8;
-      color: var(--ink-2);
-      max-width: 640px;
-    }
-
-    /* --- faq --- */
-    .faq-list {
-      padding-bottom: 40px;
-    }
-    .faq-list details {
-      border-bottom: 1px solid var(--line);
-    }
-    .faq-list details:first-child {
-      border-top: 1px solid var(--line);
-    }
-    .faq-list summary {
-      padding: 20px 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink-1);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .faq-list summary::-webkit-details-marker { display: none; }
-    .faq-list summary::after {
-      content: '+';
-      font-size: 18px;
-      font-weight: 400;
-      color: var(--ink-3);
-      flex-shrink: 0;
-      transition: transform 0.2s;
-    }
-    .faq-list details[open] summary::after {
-      content: '\2212';
-    }
-    .faq-list details p {
-      padding: 0 0 20px;
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--ink-2);
-      max-width: 720px;
-    }
-
-    /* --- closing --- */
-    .closing {
-      padding: 40px 0 56px;
-      text-align: center;
-    }
-    .closing-text {
-      font-family: var(--serif);
-      font-size: 20px;
-      color: var(--ink-2);
-      margin-bottom: 24px;
-      font-style: italic;
-    }
-    .closing-badges {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-    }
-    .closing-badges a {
-      display: inline-block;
-      border-radius: 8px;
-      overflow: hidden;
-      line-height: 0;
-    }
-
-    /* --- divider --- */
-    .sep {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 0;
-    }
-
-    /* --- responsive --- */
-    @media (max-width: 700px) {
-      .main { padding-left: 20px; padding-right: 20px; }
-      .page-header { padding: 40px 0 32px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <script src="../site.js?v=3"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Syntax 2.0 是什么？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Syntax 2.0 是一款快速、本地优先的 iOS 和 Android 原生训练记录工具。每次训练都保存为设备上的纯 Markdown 文件。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Syntax 免费吗？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "是的。Syntax 免费、无订阅、无账号、无广告、无付费墙。训练记录以 Markdown 文件保存在你的设备上，因此无需承担云端后端的运营成本。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "可以离线使用吗？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "可以。你可以离线开始训练、记录每组数据并查看历史记录。外部 AI 助手是否需要联网，取决于你选用的工具。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "需要注册账号吗？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "不需要。没有账号、没有注册流程、不需要邮箱。打开应用即可开始记录。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "训练数据以什么格式保存？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "每次训练保存为一个纯 Markdown（.md）文本文件。你可以用文本编辑器打开、自行备份，或授权 AI 助手读取。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "可以导出数据吗？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "可以。你的训练记录是训练库中的 Markdown 文件。iOS 可在「文件」App 中访问训练库。Android 可在 Syntax 设置中选择共享文件夹，再用文件管理器打开。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "支持 Apple Health 和 Health Connect 吗？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "支持。经你授权，Syntax 可以把完成的训练写入 iOS 的 Apple Health 或 Android 的 Health Connect。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "如何连接外部 AI 助手？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Syntax 没有内置 AI 聊天或云端代理。你可以让 Claude、ChatGPT、Codex、Gemini、Grok 或其他支持文件访问的 AI 助手直接连接训练库，也可以使用由开源 Rust SDK syntax-workout-sdk 提供的 syntax CLI 或 MCP 服务器。助手可以读取 coach.md 获取训练背景，并将下次训练写入 next.md。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "我的数据隐私有保障吗？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Syntax 将训练记录保存在你的训练库中，无云端后端、无数据分析、无追踪。如果你授权外部 AI 助手访问文件，或通过设备自带的服务同步文件，数据处理方式取决于相应服务。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Syntax 和 Strong、Hevy、Fitbod 有什么不同？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Syntax 原生使用本地 Markdown 文件保存训练记录，无需账号。你可以直接用文本编辑器打开训练库，也可以让外部 AI 助手读取记录并制定计划。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Syntax 2.0 支持哪些平台？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Syntax 2.0 支持 iOS 和 Android 原生应用。网站的 iOS 下载链接指向 App Store，Android 链接指向 Google Play 测试。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "可以和朋友分享训练计划吗？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "可以。把训练库 programs/ 文件夹中的例程 Markdown 文件发给对方，对方可将文件放进自己的 programs/ 文件夹，在 Syntax 中打开。"
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Syntax 真的免费吗？有 Pro 版吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Syntax 在 iPhone、iPad 与 Android 上均可免费下载，无需账号，也没有广告。"
       }
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": "https://syntax.fitness/#app",
-    "name": "Syntax Fitness",
-    "softwareVersion": "2.0",
-    "operatingSystem": ["iOS", "Android"],
-    "applicationCategory": "HealthApplication",
-    "url": "https://syntax.fitness/",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Question",
+      "name": "Syntax 支持哪些设备？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持 iPhone、iPad（原生 SwiftUI，App Store）和 Android（原生 Kotlin + Jetpack Compose，Google Play）。两端共用同一 Rust 核心，文件互通。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "需要注册账号吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不需要。没有服务器和登录页，装好就用。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Syntax 开源吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "开源，源码采用 Apache License 2.0；「Syntax」名称和图标属商标，不在许可内。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "数据存在哪里？可以离线使用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "存在你自己的文件夹里，完全离线可用。每次训练是一份 Markdown（纯文本）文件：iOS / iPadOS 默认存 iCloud 云盘 Syntax/，Android 默认存本地 SyntaxVault/，两端都能改目录。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以把训练记录放进 Obsidian 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。在设置里把训练库指向 Obsidian 里的子文件夹，记录就成了普通 Markdown 笔记，支持双链、搜索和关系图（Android 通过系统文件选择器 SAF 授权）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何在设备间同步或备份？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "用你信任的工具就行，Syntax 从不上传数据。Apple 设备默认靠 iCloud 云盘同步；也可用 Obsidian Sync、Syncthing、Git 或网盘。复制文件夹即完成备份。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Syntax 使用什么文件格式？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "纯文本：训练 workouts/*.workout.md，课表 programs/*.md，下次计划 next.md，训练档案 coach.md，身体数据 body.md，自定义动作 exercises.json。详见纯文本格式。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Syntax 有内置 AI 教练吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "没有，这是有意为之。不把你绑死在单个模型里收月费，而是把记录留成纯文本，让你自选 Claude、ChatGPT、Codex、Cursor 或任意 MCP 客户端。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何连接 Claude、ChatGPT、Codex 或 Cursor？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三种方式：直接把文件夹交给 AI；用 syntax 命令行工具（CLI）输出 summary、history、pr、exercises、routine、next、validate 的 JSON；或跑 syntax mcp（本地 MCP 服务）接入客户端。配置见 AI 接入指南。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "next.md 和 coach.md 是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "next.md 存下次计划，置顶显示为 Up Next 卡片，练完自动归档到 workouts/ 并清空；coach.md 存你的目标、伤病、器械和偏好，供每个 AI 读取。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持 Siri 与快捷指令吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "iPhone 和 iPad 支持。内置本地快捷指令，可查近期训练、看 PR 或写入 next.md。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "休息计时会显示在锁屏上吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "会。iPhone 上通过实时活动（Live Activity）显示在锁屏和灵动岛，支持 ±15 秒或跳过。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持 Apple 健康和 Health Connect 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持，只写不读。练完自动写入 Apple 健康（iOS / iPadOS，需在设置开启）或 Health Connect（Android），随时可在系统设置关闭。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "内置多少动作？可以添加自己的动作吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "内置 1,125 个动作，随时可自定义。302 个带多帧 SVG 动作示意，其余配肌群图解；搜索支持常见别名。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以用磅代替公斤吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。设置里一键切换 kg / lb 并调整默认休息时长，步进为 ±2.5 kg 或 ±5 lb。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "有 Apple Watch App 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "目前还没有。我先把 iPhone、iPad 和 Android 做好；iPhone 锁屏实时活动一抬眼就能看休息倒计时。"
+      }
     }
-  }
+  ]
+}
   </script>
 </head>
-<body>
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">syntax</a>
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">功能</button>
-        <div class="nav-dropdown">
-          <a href="ai-coach.html">AI 教练</a>
-          <a href="plain-text-fitness.html">纯文本健身</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">资源</button>
-        <div class="nav-dropdown">
-          <a href="faq.html" class="active">常见问题</a>
-          <a href="compare.html">对比</a>
-          <a href="support.html">支持</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-trigger" aria-haspopup="true" aria-expanded="false">法律</button>
-        <div class="nav-dropdown">
-          <a href="privacy.html">隐私</a>
-          <a href="terms.html">条款</a>
-        </div>
+<body class="page-faq">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="34" height="34" alt="" decoding="async"><span>syntax</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="主导航"><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">纯文本</a><a href="build.html">构建</a><a href="compare.html">对比</a><a href="faq.html" aria-current="page">常见问题</a><a href="support.html">支持</a></nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="主题"></button>
+        <a class="lang-switch" href="../faq.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        <a class="nav-cta" href="index.html#download">下载</a>
+        <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav-links"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button>
       </div>
     </div>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
-      <div class="nav-lang"><a href="../faq.html">EN</a> / <span>中文</span></div>
-      <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" class="nav-cta" target="_blank" rel="noopener">下载</a>
-    </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  </header>
 
-  <main class="main">
-
-    <section class="page-header">
-      <h1>常见问题</h1>
-      <p>了解免费使用、离线训练记录、数据隐私和外部 AI 助手连接方式。</p>
-    </section>
-
-    <div class="faq-list">
-      <details>
-        <summary>Syntax 2.0 是什么？</summary>
-        <p>Syntax 2.0 是一款快速、本地优先的 iOS 和 Android 原生训练记录工具。每次训练都保存为设备上的纯 Markdown 文件。</p>
-      </details>
-
-      <details>
-        <summary>Syntax 免费吗？</summary>
-        <p>是的。Syntax 免费、无订阅、无账号、无广告、无付费墙。训练记录以 Markdown 文件保存在你的设备上，因此无需承担云端后端的运营成本。</p>
-      </details>
-
-      <details>
-        <summary>可以离线使用吗？</summary>
-        <p>可以。你可以离线开始训练、记录每组数据并查看历史记录。外部 AI 助手是否需要联网，取决于你选用的工具。</p>
-      </details>
-
-      <details>
-        <summary>需要注册账号吗？</summary>
-        <p>不需要。没有账号、没有注册流程、不需要邮箱。打开应用即可开始记录。</p>
-      </details>
-
-      <details>
-        <summary>训练数据以什么格式保存？</summary>
-        <p>每次训练保存为一个纯 Markdown（.md）文本文件。你可以用文本编辑器打开、自行备份，或授权 AI 助手读取。</p>
-      </details>
-
-      <details>
-        <summary>可以导出数据吗？</summary>
-        <p>可以。你的训练记录是训练库中的 Markdown 文件。iOS 可在「文件」App 中访问训练库。Android 可在 Syntax 设置中选择共享文件夹，再用文件管理器打开。</p>
-      </details>
-
-      <details>
-        <summary>支持 Apple Health 和 Health Connect 吗？</summary>
-        <p>支持。经你授权，Syntax 可以把完成的训练写入 iOS 的 Apple Health 或 Android 的 Health Connect。</p>
-      </details>
-
-      <details>
-        <summary>如何连接外部 AI 助手？</summary>
-        <p>Syntax 没有内置 AI 聊天或云端代理。你可以让 Claude、ChatGPT、Codex、Gemini、Grok 或其他支持文件访问的 AI 助手直接连接训练库，也可以使用由开源 Rust SDK <code>syntax-workout-sdk</code> 提供的 syntax CLI 或 MCP 服务器。助手可以读取 <code>coach.md</code> 获取训练背景，并将下次训练写入 <code>next.md</code>。<a href="ai-coach.html">了解更多</a></p>
-      </details>
-
-      <details>
-        <summary>我的数据隐私有保障吗？</summary>
-        <p>Syntax 将训练记录保存在你的训练库中，无云端后端、无数据分析、无追踪。如果你授权外部 AI 助手访问文件，或通过设备自带的服务同步文件，数据处理方式取决于相应服务。<a href="privacy.html">阅读隐私政策</a></p>
-      </details>
-
-      <details>
-        <summary>Syntax 和 Strong、Hevy、Fitbod 有什么不同？</summary>
-        <p>Syntax 原生使用本地 Markdown 文件保存训练记录，无需账号。你可以直接用文本编辑器打开训练库，也可以让外部 AI 助手读取记录并制定计划。<a href="compare.html">查看对比</a></p>
-      </details>
-
-      <details>
-        <summary>Syntax 2.0 支持哪些平台？</summary>
-        <p>Syntax 2.0 支持 iOS 和 Android 原生应用。网站的 iOS 下载链接指向 App Store，Android 链接指向 Google Play 测试。</p>
-      </details>
-
-      <details>
-        <summary>可以和朋友分享训练计划吗？</summary>
-        <p>可以。把训练库 <code>programs/</code> 文件夹中的例程 Markdown 文件发给对方，对方可将文件放进自己的 <code>programs/</code> 文件夹，在 Syntax 中打开。</p>
-      </details>
-    </div>
-
-    <hr class="sep">
-
-    <section class="closing">
-      <p class="closing-text">你的训练数据，应该比任何应用都长久。</p>
-      <div class="closing-badges">
-        <a href="https://apps.apple.com/gb/app/syntax-fitness/id6759859329" target="_blank" rel="noopener">
-          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="在 App Store 下载" style="height:44px;">
-        </a>
-        <a href="https://play.google.com/apps/internaltest/4701061349251878084" target="_blank" rel="noopener">
-          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="在 Google Play 参加 Android 测试" style="height:64px;margin:-10px -12px;">
-        </a>
+  <main id="main">
+    <section class="page-head drafting">
+      <div class="wrap">
+        <div class="eyebrow">常见问题</div>
+        <h1 class="display">一些常被问到的<span class="soft">问题。</span></h1>
+        <p class="lede">关于 Syntax 在 iPhone、iPad 与 Android 上的常见说明。如果这里没有解答你的疑问，欢迎<a href="support.html">给我写信</a>。</p>
       </div>
     </section>
 
+    <section class="section tight">
+      <div class="wrap-narrow">
+        <h2 class="faq-group">基础</h2>
+        <div class="faq">
+          <details open>
+            <summary>Syntax 真的免费吗？有 Pro 版吗？</summary>
+            <div class="answer"><p>Syntax 在 iPhone、iPad 与 Android 上均可免费下载，无需账号，也没有广告。</p></div>
+          </details>
+          <details>
+            <summary>Syntax 支持哪些设备？</summary>
+            <div class="answer"><p>支持 iPhone、iPad（原生 SwiftUI，App Store）和 Android（原生 Kotlin + Jetpack Compose，Google Play）。两端共用同一 Rust 核心，文件互通。</p></div>
+          </details>
+          <details>
+            <summary>需要注册账号吗？</summary>
+            <div class="answer"><p>不需要。没有服务器和登录页，装好就用。</p></div>
+          </details>
+          <details>
+            <summary>Syntax 开源吗？</summary>
+            <div class="answer"><p>开源，源码采用 Apache License 2.0；「Syntax」名称和图标属商标，不在许可内。</p></div>
+          </details>
+        </div>
+
+        <h2 class="faq-group">你的数据</h2>
+        <div class="faq">
+          <details>
+            <summary>数据存在哪里？可以离线使用吗？</summary>
+            <div class="answer"><p>存在你自己的文件夹里，完全离线可用。每次训练是一份 Markdown（纯文本）文件：iOS / iPadOS 默认存 iCloud 云盘 <code>Syntax/</code>，Android 默认存本地 <code>SyntaxVault/</code>，两端都能改目录。</p></div>
+          </details>
+          <details>
+            <summary>可以把训练记录放进 Obsidian 吗？</summary>
+            <div class="answer"><p>可以。在设置里把训练库指向 Obsidian 里的子文件夹，记录就成了普通 Markdown 笔记，支持双链、搜索和关系图（Android 通过系统文件选择器 SAF 授权）。</p></div>
+          </details>
+          <details>
+            <summary>如何在设备间同步或备份？</summary>
+            <div class="answer"><p>用你信任的工具就行，Syntax 从不上传数据。Apple 设备默认靠 iCloud 云盘同步；也可用 Obsidian Sync、Syncthing、Git 或网盘。复制文件夹即完成备份。</p></div>
+          </details>
+          <details>
+            <summary>Syntax 使用什么文件格式？</summary>
+            <div class="answer"><p>纯文本：训练 <code>workouts/*.workout.md</code>，课表 <code>programs/*.md</code>，下次计划 <code>next.md</code>，训练档案 <code>coach.md</code>，身体数据 <code>body.md</code>，自定义动作 <code>exercises.json</code>。详见<a href="plain-text-fitness.html">纯文本格式</a>。</p></div>
+          </details>
+        </div>
+
+        <h2 class="faq-group">AI 接入</h2>
+        <div class="faq">
+          <details>
+            <summary>Syntax 有内置 AI 教练吗？</summary>
+            <div class="answer"><p>没有，这是有意为之。不把你绑死在单个模型里收月费，而是把记录留成纯文本，让你自选 Claude、ChatGPT、Codex、Cursor 或任意 MCP 客户端。</p></div>
+          </details>
+          <details>
+            <summary>如何连接 Claude、ChatGPT、Codex 或 Cursor？</summary>
+            <div class="answer"><p>三种方式：直接把文件夹交给 AI；用 <code>syntax</code> 命令行工具（CLI）输出 <code>summary</code>、<code>history</code>、<code>pr</code>、<code>exercises</code>、<code>routine</code>、<code>next</code>、<code>validate</code> 的 JSON；或跑 <code>syntax mcp</code>（本地 MCP 服务）接入客户端。配置见 <a href="ai-coach.html">AI 接入指南</a>。</p></div>
+          </details>
+          <details>
+            <summary>next.md 和 coach.md 是什么？</summary>
+            <div class="answer"><p><code>next.md</code> 存下次计划，置顶显示为 <strong>Up Next</strong> 卡片，练完自动归档到 <code>workouts/</code> 并清空；<code>coach.md</code> 存你的目标、伤病、器械和偏好，供每个 AI 读取。</p></div>
+          </details>
+          <details>
+            <summary>支持 Siri 与快捷指令吗？</summary>
+            <div class="answer"><p>iPhone 和 iPad 支持。内置本地快捷指令，可查近期训练、看 PR 或写入 <code>next.md</code>。</p></div>
+          </details>
+        </div>
+
+        <h2 class="faq-group">健身房里</h2>
+        <div class="faq">
+          <details>
+            <summary>休息计时会显示在锁屏上吗？</summary>
+            <div class="answer"><p>会。iPhone 上通过实时活动（Live Activity）显示在锁屏和灵动岛，支持 ±15 秒或跳过。</p></div>
+          </details>
+          <details>
+            <summary>支持 Apple 健康和 Health Connect 吗？</summary>
+            <div class="answer"><p>支持，只写不读。练完自动写入 Apple 健康（iOS / iPadOS，需在设置开启）或 Health Connect（Android），随时可在系统设置关闭。</p></div>
+          </details>
+          <details>
+            <summary>内置多少动作？可以添加自己的动作吗？</summary>
+            <div class="answer"><p>内置 1,125 个动作，随时可自定义。302 个带多帧 SVG 动作示意，其余配肌群图解；搜索支持常见别名。</p></div>
+          </details>
+          <details>
+            <summary>可以用磅代替公斤吗？</summary>
+            <div class="answer"><p>可以。设置里一键切换 kg / lb 并调整默认休息时长，步进为 ±2.5 kg 或 ±5 lb。</p></div>
+          </details>
+          <details>
+            <summary>有 Apple Watch App 吗？</summary>
+            <div class="answer"><p>目前还没有。我先把 iPhone、iPad 和 Android 做好；iPhone 锁屏实时活动一抬眼就能看休息倒计时。</p></div>
+          </details>
+        </div>
+</div>
+    </section>
+
+    <section class="closing drafting" id="download">
+      <div class="wrap">
+        <img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
+        <h2 class="title">感谢关注，欢迎试用。</h2>
+        <p class="lede">支持 iPhone、iPad 与 Android，免费下载。</p>
+        <div class="stores"><a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.yuanjiasu.syntax" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>立即获取</small><b>Google Play</b></span></a></div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">&copy; 2026 Syntax</footer>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="页脚"><a href="compare.html">对比</a><a href="faq.html" aria-current="page">常见问题</a><a href="support.html">支持</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">纯文本格式</a><a href="build.html">构建</a></nav>
+    </div>
+  </footer>
 </body>
 </html>
