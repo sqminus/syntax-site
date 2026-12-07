@@ -222,18 +222,16 @@
         });
         container.appendChild(exList);
 
+        var btn = document.createElement('a');
+        btn.className = 'btn';
         if (android) {
-          var status = document.createElement('p');
-          status.className = 'store-status';
-          status.textContent = 'Android — coming to Google Play (APK / testing available)';
-          container.appendChild(status);
+          btn.href = 'https://github.com/sqminus/syntax-site/releases/download/v2.0.0/syntax-2.0.0.apk';
+          btn.textContent = 'Download Android APK';
         } else {
-          var btn = document.createElement('a');
-          btn.className = 'btn';
           btn.href = 'https://apps.apple.com/app/syntax-fitness/id6759859329';
           btn.textContent = 'Download on the App Store';
-          container.appendChild(btn);
         }
+        container.appendChild(btn);
 
         var btnSecondary = document.createElement('a');
         btnSecondary.className = 'btn btn-secondary';
