@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>FAQ — Syntax</title>
-  <meta name="description" content="Plain answers about Syntax: available on iPhone, iPad, and Android, offline plain-text storage, iCloud Drive and Obsidian support, AI via MCP, Apple Health, Health Connect, and Live Activities.">
+  <meta name="description" content="Find out what Syntax costs, how to install it, where your workouts are saved, and how to use the rest timer.">
   <link rel="canonical" href="https://syntax.fitness/faq.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/faq.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/faq.html">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://syntax.fitness/faq.html">
   <meta property="og:title" content="FAQ — Syntax">
-  <meta property="og:description" content="Plain answers about Syntax: available on iPhone, iPad, and Android, offline plain-text storage, iCloud Drive and Obsidian support, AI via MCP, Apple Health, Health Connect, and Live Activities.">
+  <meta property="og:description" content="Find out what Syntax costs, how to install it, where your workouts are saved, and how to use the rest timer.">
   <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FAQ — Syntax">
-  <meta name="twitter:description" content="Plain answers about Syntax: available on iPhone, iPad, and Android, offline plain-text storage, iCloud Drive and Obsidian support, AI via MCP, Apple Health, Health Connect, and Live Activities.">
+  <meta name="twitter:description" content="Find out what Syntax costs, how to install it, where your workouts are saved, and how to use the rest timer.">
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
   <meta name="apple-itunes-app" content="app-id=6759859329">
 
@@ -42,18 +42,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is Syntax really free? Is there a Pro version?",
+      "name": "Is Syntax free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every Syntax feature is free, including unlimited logging, full workout history, Stats, progression charts, PRs, and all four palettes (Mono, Paper, Contrast, and Slate). There is no Pro tier, subscription, paywall, or advertising."
+        "text": "Yes. All features are free. No account, subscription, ads, or paywall."
       }
     },
     {
       "@type": "Question",
-      "name": "Is it available on Android?",
+      "name": "Can I use Syntax on Android?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Download Android APK to install the official signed Syntax 2.0.0 release. It requires Android 10+ (API 29+). See the GitHub release notes for the SHA-256 checksum. Syntax is also available on the App Store for iPhone and iPad. All versions use the same Markdown format."
+        "text": "Yes. On Android 10 or later, download the Syntax 2.0.0 APK. See the GitHub release notes for download details. On iPhone and iPad, get Syntax from the App Store."
       }
     },
     {
@@ -61,7 +61,7 @@
       "name": "Do I need an account?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. There is no sign-up, no login, and no Syntax server—just open the app and start logging."
+        "text": "No. Open Syntax, start a workout, and add your first exercise."
       }
     },
     {
@@ -69,15 +69,15 @@
       "name": "Is Syntax open source?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. I release the source code under the Apache License 2.0. The Syntax name and logos are trademarks and are not covered by that license."
+        "text": "Yes. I share the source code under the Apache License 2.0. The Syntax name and logo are separate trademarks."
       }
     },
     {
       "@type": "Question",
-      "name": "Where is my data stored? Does Syntax work offline?",
+      "name": "Where are my workouts? Can I log offline?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Syntax saves workouts offline as Markdown files. The default iPhone and iPad vault is stored locally in Files › On My iPhone (or On My iPad) › Syntax. Use the system folder picker in Syntax Settings to select any iCloud Drive or Obsidian folder. On Android, the default is a local SyntaxVault/ folder, and you can choose a shared folder."
+        "text": "Yes. Syntax saves workouts as plain text on your device, even offline. On iPhone or iPad, open Files › On My iPhone or On My iPad › Syntax. To use another folder, choose one in Syntax Settings."
       }
     },
     {
@@ -85,7 +85,7 @@
       "name": "Can I keep my workouts in Obsidian?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Point Syntax at a folder inside your Obsidian vault in Settings, and your workouts appear as regular Markdown notes you can link, search, and graph. On Android, pick the folder through the system picker (Storage Access Framework)."
+        "text": "Yes. In Syntax Settings, choose a folder inside your Obsidian vault. Your workouts will show up as notes in Obsidian."
       }
     },
     {
@@ -93,15 +93,15 @@
       "name": "How do I sync between devices or back up?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "To sync with iCloud Drive, choose the same iCloud Drive folder using the system folder picker in Syntax Settings on each device. You can also use a sync tool such as Obsidian Sync, Syncthing, or Git. Copying the vault folder makes a backup."
+        "text": "On iPhone and iPad, pick the same iCloud Drive folder in Syntax Settings on each device. You can also use Obsidian Sync or Syncthing to sync your workout folder. To back it up, copy the whole folder."
       }
     },
     {
       "@type": "Question",
-      "name": "What file formats does Syntax use?",
+      "name": "What kind of file is a workout?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Syntax uses plain Markdown and JSON files in your vault (workout folder): workouts in workouts/*.workout.md, routines in programs/*.md, your next session in next.md, your athlete profile in coach.md, body metrics in body.md, and custom exercises in exercises.json. See Plain-Text Fitness for the full layout."
+        "text": "Each workout is a Markdown file. It’s plain text you can open in any text editor. See the file format guide for examples."
       }
     },
     {
@@ -109,15 +109,15 @@
       "name": "Does Syntax have a built-in AI coach?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Syntax 2.0 keeps workouts in plain text for use with an external AI client such as Claude, ChatGPT, Codex, or Cursor. The app has no built-in coach. Your chosen AI provider may charge separately."
+        "text": "No. You can share your workout files with an AI you already use. That service may charge separately."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I connect Claude, ChatGPT, Codex or Cursor?",
+      "name": "How do I share workouts with my AI?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You have three options: point your assistant straight at your vault folder; use the syntax CLI (command-line tool), which outputs JSON for summary, history, pr, exercises, routine, next, and validate; or run syntax mcp, a local MCP (Model Context Protocol) server for Claude Desktop, Cursor, Codex, and other MCP clients. See Connect Your AI for setup steps."
+        "text": "Share a workout file with Claude or ChatGPT, or open the workout folder in Codex or Cursor. The AI guide shows how to set it up."
       }
     },
     {
@@ -125,7 +125,7 @@
       "name": "What are next.md and coach.md?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "next.md holds your next planned session, and coach.md holds your athlete profile. Syntax shows next.md as the Up Next card on the Train tab, then archives it to workouts/ and clears it when you finish. coach.md stores your goals, injuries, equipment, and preferences so any AI assistant can read them."
+        "text": "next.md holds your next workout. coach.md holds your goals, injuries, equipment, and preferences. Syntax shows next.md under Up Next. When you finish, it saves the workout in workouts/ and clears next.md."
       }
     },
     {
@@ -133,7 +133,7 @@
       "name": "Does Syntax work with Siri and Shortcuts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, on iPhone and iPad. Siri and Shortcuts can query recent workouts and personal records. You can dictate an exercise list to save it to next.md for Up Next."
+        "text": "Yes, on iPhone and iPad. Ask for recent workouts or personal records. You can also say what you want to train next and save it to next.md."
       }
     },
     {
@@ -141,7 +141,7 @@
       "name": "Does the rest timer show on the Lock Screen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. On iPhone, the rest timer runs as a Live Activity on your Lock Screen and in the Dynamic Island, with ±15s and skip controls."
+        "text": "Yes, on iPhone. You can add or subtract 15 seconds, or skip the rest, right from the Lock Screen."
       }
     },
     {
@@ -149,7 +149,7 @@
       "name": "Does Syntax work with Apple Health and Health Connect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, both integrations are write-only. Turn on Apple Health (iPhone and iPad) or Health Connect (Android) in Syntax Settings and grant permission to export future finished workouts. You can revoke that permission in system settings."
+        "text": "Yes. Syntax only sends finished workouts. In Syntax Settings, turn on Apple Health on iPhone or iPad, or Health Connect on Android. You can turn off access in your device settings."
       }
     },
     {
@@ -157,7 +157,7 @@
       "name": "How many exercises are included? Can I add my own?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Syntax includes 1,125 exercises—302 with multi-frame SVG form guides and the rest with muscle-map thumbnails. Search recognizes aliases, and you can add any custom exercise you need."
+        "text": "Syntax comes with 1,125 exercises. Add your own when you need one."
       }
     },
     {
@@ -165,7 +165,7 @@
       "name": "Can I use pounds instead of kilograms?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Pick kg or lb in Settings along with your default rest time; the keyboard steps by ±2.5 kg or ±5 lb."
+        "text": "Yes. Choose lb in Settings."
       }
     },
     {
@@ -173,7 +173,7 @@
       "name": "Is there an Apple Watch app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not yet. Syntax focuses on iPhone, iPad, and Android today, and on iPhone the Live Activity keeps your rest timer one glance away."
+        "text": "No. Syntax is available on iPhone, iPad, and Android."
       }
     }
   ]
@@ -198,9 +198,9 @@
   <main id="main">
     <section class="page-head drafting">
       <div class="wrap">
-        <div class="eyebrow">FAQ</div>
-        <h1 class="display">Frequently asked <span class="soft">questions.</span></h1>
-        <p class="lede">Plain answers about Syntax on iPhone, iPad, and Android. Don’t see your question? <a href="support.html">Write to me</a>.</p>
+        <div class="eyebrow">Syntax</div>
+        <h1 class="display">Frequently asked <span class="soft">questions</span></h1>
+        <p class="lede">Have another question? <a href="support.html">Write to me</a>.</p>
       </div>
     </section>
 
@@ -209,60 +209,60 @@
         <h2 class="faq-group">Basics</h2>
         <div class="faq">
           <details open>
-            <summary>Is Syntax really free? Is there a Pro version?</summary>
-            <div class="answer"><p>Every Syntax feature is free, including unlimited logging, full workout history, Stats, progression charts, PRs, and all four palettes (Mono, Paper, Contrast, and Slate). There is no Pro tier, subscription, paywall, or advertising.</p></div>
+            <summary>Is Syntax free?</summary>
+            <div class="answer"><p>Yes. All features are free. No account, subscription, ads, or paywall.</p></div>
           </details>
           <details>
-            <summary>Is it available on Android?</summary>
-            <div class="answer"><p>Yes. <a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.0/syntax-2.0.0.apk">Download Android APK</a> to install the official signed Syntax 2.0.0 release. It requires Android 10+ (API 29+). See the <a href="https://github.com/sqminus/syntax-site/releases/tag/v2.0.0">GitHub release notes</a> for the SHA-256 checksum. Syntax is also available on the <a href="https://apps.apple.com/app/syntax-fitness/id6759859329">App Store</a> for iPhone and iPad. All versions use the same Markdown format.</p></div>
+            <summary>Can I use Syntax on Android?</summary>
+            <div class="answer"><p>Yes. On Android 10 or later, <a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.0/syntax-2.0.0.apk">download the Syntax 2.0.0 APK</a>. See the <a href="https://github.com/sqminus/syntax-site/releases/tag/v2.0.0">GitHub release notes</a> for download details. On iPhone and iPad, get Syntax from the <a href="https://apps.apple.com/app/syntax-fitness/id6759859329">App Store</a>.</p></div>
           </details>
           <details>
             <summary>Do I need an account?</summary>
-            <div class="answer"><p>No. There is no sign-up, no login, and no Syntax server—just open the app and start logging.</p></div>
+            <div class="answer"><p>No. Open Syntax, start a workout, and add your first exercise.</p></div>
           </details>
           <details>
             <summary>Is Syntax open source?</summary>
-            <div class="answer"><p>Yes. I release the source code under the Apache License 2.0. The Syntax name and logos are trademarks and are not covered by that license.</p></div>
+            <div class="answer"><p>Yes. I share the source code under the Apache License 2.0. The Syntax name and logo are separate trademarks.</p></div>
           </details>
         </div>
 
         <h2 class="faq-group">Your data</h2>
         <div class="faq">
           <details>
-            <summary>Where is my data stored? Does Syntax work offline?</summary>
-            <div class="answer"><p>Syntax saves workouts offline as Markdown files. The default iPhone and iPad vault is stored locally in Files › On My iPhone (or On My iPad) › Syntax. Use the system folder picker in Syntax Settings to select any iCloud Drive or Obsidian folder. On Android, the default is a local <code>SyntaxVault/</code> folder, and you can choose a shared folder.</p></div>
+            <summary>Where are my workouts? Can I log offline?</summary>
+            <div class="answer"><p>Yes. Syntax saves workouts as plain text on your device, even offline. On iPhone or iPad, open Files › On My iPhone or On My iPad › Syntax. To use another folder, choose one in Syntax Settings.</p></div>
           </details>
           <details>
             <summary>Can I keep my workouts in Obsidian?</summary>
-            <div class="answer"><p>Yes. Point Syntax at a folder inside your Obsidian vault in Settings, and your workouts appear as regular Markdown notes you can link, search, and graph. On Android, pick the folder through the system picker (Storage Access Framework).</p></div>
+            <div class="answer"><p>Yes. In Syntax Settings, choose a folder inside your Obsidian vault. Your workouts will show up as notes in Obsidian.</p></div>
           </details>
           <details>
             <summary>How do I sync between devices or back up?</summary>
-            <div class="answer"><p>To sync with iCloud Drive, choose the same iCloud Drive folder using the system folder picker in Syntax Settings on each device. You can also use a sync tool such as Obsidian Sync, Syncthing, or Git. Copying the vault folder makes a backup.</p></div>
+            <div class="answer"><p>On iPhone and iPad, pick the same iCloud Drive folder in Syntax Settings on each device. You can also use Obsidian Sync or Syncthing to sync your workout folder. To back it up, copy the whole folder.</p></div>
           </details>
           <details>
-            <summary>What file formats does Syntax use?</summary>
-            <div class="answer"><p>Syntax uses plain Markdown and JSON files in your vault (workout folder): workouts in <code>workouts/*.workout.md</code>, routines in <code>programs/*.md</code>, your next session in <code>next.md</code>, your athlete profile in <code>coach.md</code>, body metrics in <code>body.md</code>, and custom exercises in <code>exercises.json</code>. See <a href="plain-text-fitness.html">Plain-Text Fitness</a> for the full layout.</p></div>
+            <summary>What kind of file is a workout?</summary>
+            <div class="answer"><p>Each workout is a Markdown file. It’s plain text you can open in any text editor. See <a href="plain-text-fitness.html">the file format guide</a> for examples.</p></div>
           </details>
         </div>
 
-        <h2 class="faq-group">AI agents</h2>
+        <h2 class="faq-group">Using AI</h2>
         <div class="faq">
           <details>
             <summary>Does Syntax have a built-in AI coach?</summary>
-            <div class="answer"><p>Syntax 2.0 keeps workouts in plain text for use with an external AI client such as Claude, ChatGPT, Codex, or Cursor. The app has no built-in coach. Your chosen AI provider may charge separately.</p></div>
+            <div class="answer"><p>No. You can share your workout files with an AI you already use. That service may charge separately.</p></div>
           </details>
           <details>
-            <summary>How do I connect Claude, ChatGPT, Codex or Cursor?</summary>
-            <div class="answer"><p>You have three options: point your assistant straight at your vault folder; use the <code>syntax</code> CLI (command-line tool), which outputs JSON for <code>summary</code>, <code>history</code>, <code>pr</code>, <code>exercises</code>, <code>routine</code>, <code>next</code>, and <code>validate</code>; or run <code>syntax mcp</code>, a local MCP (Model Context Protocol) server for Claude Desktop, Cursor, Codex, and other MCP clients. See <a href="ai-coach.html">Connect Your AI</a> for setup steps.</p></div>
+            <summary>How do I share workouts with my AI?</summary>
+            <div class="answer"><p>Share a workout file with Claude or ChatGPT, or open the workout folder in Codex or Cursor. The <a href="ai-coach.html">AI guide</a> shows how to set it up.</p></div>
           </details>
           <details>
             <summary>What are next.md and coach.md?</summary>
-            <div class="answer"><p><code>next.md</code> holds your next planned session, and <code>coach.md</code> holds your athlete profile. Syntax shows <code>next.md</code> as the <strong>Up Next</strong> card on the Train tab, then archives it to <code>workouts/</code> and clears it when you finish. <code>coach.md</code> stores your goals, injuries, equipment, and preferences so any AI assistant can read them.</p></div>
+            <div class="answer"><p><code>next.md</code> holds your next workout. <code>coach.md</code> holds your goals, injuries, equipment, and preferences. Syntax shows <code>next.md</code> under <strong>Up Next</strong>. When you finish, it saves the workout in <code>workouts/</code> and clears <code>next.md</code>.</p></div>
           </details>
           <details>
             <summary>Does Syntax work with Siri and Shortcuts?</summary>
-            <div class="answer"><p>Yes, on iPhone and iPad. Siri and Shortcuts can query recent workouts and personal records. You can dictate an exercise list to save it to <code>next.md</code> for Up Next.</p></div>
+            <div class="answer"><p>Yes, on iPhone and iPad. Ask for recent workouts or personal records. You can also say what you want to train next and save it to <code>next.md</code>.</p></div>
           </details>
         </div>
 
@@ -270,23 +270,23 @@
         <div class="faq">
           <details>
             <summary>Does the rest timer show on the Lock Screen?</summary>
-            <div class="answer"><p>Yes. On iPhone, the rest timer runs as a Live Activity on your Lock Screen and in the Dynamic Island, with ±15s and skip controls.</p></div>
+            <div class="answer"><p>Yes, on iPhone. You can add or subtract 15 seconds, or skip the rest, right from the Lock Screen.</p></div>
           </details>
           <details>
             <summary>Does Syntax work with Apple Health and Health Connect?</summary>
-            <div class="answer"><p>Yes, both integrations are write-only. Turn on Apple Health (iPhone and iPad) or Health Connect (Android) in Syntax Settings and grant permission to export future finished workouts. You can revoke that permission in system settings.</p></div>
+            <div class="answer"><p>Yes. Syntax only sends finished workouts. In Syntax Settings, turn on Apple Health on iPhone or iPad, or Health Connect on Android. You can turn off access in your device settings.</p></div>
           </details>
           <details>
             <summary>How many exercises are included? Can I add my own?</summary>
-            <div class="answer"><p>Syntax includes 1,125 exercises—302 with multi-frame SVG form guides and the rest with muscle-map thumbnails. Search recognizes aliases, and you can add any custom exercise you need.</p></div>
+            <div class="answer"><p>Syntax comes with 1,125 exercises. Add your own when you need one.</p></div>
           </details>
           <details>
             <summary>Can I use pounds instead of kilograms?</summary>
-            <div class="answer"><p>Yes. Pick kg or lb in Settings along with your default rest time; the keyboard steps by ±2.5 kg or ±5 lb.</p></div>
+            <div class="answer"><p>Yes. Choose lb in Settings.</p></div>
           </details>
           <details>
             <summary>Is there an Apple Watch app?</summary>
-            <div class="answer"><p>Not yet. Syntax focuses on iPhone, iPad, and Android today, and on iPhone the Live Activity keeps your rest timer one glance away.</p></div>
+            <div class="answer"><p>No. Syntax is available on iPhone, iPad, and Android.</p></div>
           </details>
         </div>
 </div>
@@ -295,7 +295,7 @@
     <section class="closing drafting" id="download">
       <div class="wrap">
         <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
-        <h2 class="title">Ready whenever you are.</h2>
+        <h2 class="title">Download Syntax</h2>
         <p class="lede">Free to use on iPhone, iPad, and Android.</p>
         <div class="stores">
           <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
