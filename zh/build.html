@@ -109,7 +109,7 @@
 
           <h2 id="cli">2. CLI 与 MCP —— 精确计算，不靠猜测</h2>
           <p><code>syntax</code> 是本地 Rust 命令行工具，内置 stdio MCP（Model Context Protocol，模型上下文协议）服务，所有命令都支持 <code>--vault</code> 和 <code>--json</code>。</p>
-          <p>从源码构建需要 <a href="https://github.com/login?return_to=%2Fsqminus%2Fsyntax-workout-sdk">GitHub SDK 仓库</a>的访问权限。</p>
+          <p>从源码构建需要 <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub SDK 仓库</a>的访问权限。</p>
           <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">复制</button><pre># 从源码编译
 git clone https://github.com/sqminus/syntax-workout-sdk.git
 cd syntax-workout-sdk &amp;&amp; cargo build --release -p syntax-cli
@@ -130,7 +130,7 @@ export SYNTAX_VAULT="/path/to/your/vault"
   -- "$(pwd)/target/release/syntax" mcp</pre></div>
 
           <h2 id="sdk">3. 开源 SDK —— 和官方 App 同一套内核</h2>
-          <p>SDK 采用 <code>MIT OR Apache-2.0</code> 双许可。公开发布的包包括 <a href="https://crates.io/crates/syntax-workout-core">crates.io 上的 Rust 包</a>、<a href="https://registry.npmjs.org/@syntax-workout%2Fsdk">npm 上的 Node.js 包</a>和 <a href="https://pypi.org/project/syntax-workout-sdk/">PyPI 上的 Python 包</a>。查看 <a href="https://github.com/login?return_to=%2Fsqminus%2Fsyntax-workout-sdk">GitHub 上的 SDK 源码</a>需要仓库访问权限。</p>
+          <p>SDK 采用 <code>MIT OR Apache-2.0</code> 双许可。公开发布的包包括 <a href="https://crates.io/crates/syntax-workout-core">crates.io 上的 Rust 包</a>、<a href="https://registry.npmjs.org/@syntax-workout%2Fsdk">npm 上的 Node.js 包</a>和 <a href="https://pypi.org/project/syntax-workout-sdk/">PyPI 上的 Python 包</a>。完整源码已在 <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub 开源</a>。</p>
           <ul>
             <li><strong><code>syntax-workout-markdown</code></strong> —— 保留源码格式的 Markdown 解析与编辑器，自带 Swift / Kotlin 的 UniFFI 绑定，也是我们官方 iOS / Android App 正在运行的同一套内核。</li>
             <li><strong><code>syntax-workout-core</code></strong> —— 递归训练树模型（常规组、超级组、循环组、AMRAP/EMOM）与校验统计。</li>
