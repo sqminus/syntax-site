@@ -102,7 +102,7 @@ Files must pass `syntax validate --strict --json` with 0 errors and 0 warnings:
 ```markdown
 # 2026-04-12 Lower & HYROX Brick
 started_at: 2026-04-12T08:15:00+01:00
-timezone: Europe/London
+timezone: UTC
 ended_at: 2026-04-12T09:05:00+01:00
 duration: 50min
 source: fitnotes
