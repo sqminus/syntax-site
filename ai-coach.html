@@ -85,6 +85,7 @@
           <button type="button" class="chat-tab" role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false" tabindex="-1" data-tab="recovery">Low recovery</button>
           <button type="button" class="chat-tab" role="tab" id="tab-hyrox" aria-controls="panel-hyrox" aria-selected="false" tabindex="-1" data-tab="hyrox">HYROX prep</button>
           <button type="button" class="chat-tab" role="tab" id="tab-routine" aria-controls="panel-routine" aria-selected="false" tabindex="-1" data-tab="routine">New routine</button>
+          <button type="button" class="chat-tab" role="tab" id="tab-import" aria-controls="panel-import" aria-selected="false" tabindex="-1" data-tab="import">Import CSV</button>
         </div>
 
         <div class="chat-thread is-active" id="panel-plateau" role="tabpanel" aria-labelledby="tab-plateau" tabindex="0" data-panel="plateau">
@@ -134,6 +135,18 @@
             <button type="button" class="copy-btn light-btn" data-copy="Build a Lower & Sled routine, and add Sled Push if it isn't in my exercise list yet.">Copy prompt</button>
           </div>
         </div>
+
+        <div class="chat-thread" id="panel-import" role="tabpanel" aria-labelledby="tab-import" tabindex="0" data-panel="import" hidden>
+          <div class="msg-user">Read https://syntax.fitness/skill/import-export/SKILL.md and import my Strong CSV export into my Syntax vault.</div>
+          <div class="msg-status"><i></i><span>Detected Strong CSV · Verified round-trip · Validated 142 workouts</span></div>
+          <div class="msg-ai">
+            <p>Imported <strong>142 sessions (1,894 sets)</strong> into <code>workouts/</code> with 0 errors and 0 overwrites. Works for Strong and Hevy CSVs, as well as FitNotes, Excel, and plain notes.</p>
+            <p class="muted">Existing workouts were left untouched, and session/set counts match the source file.</p>
+          </div>
+          <div class="chat-actions">
+            <button type="button" class="copy-btn light-btn" data-copy="Read https://syntax.fitness/skill/import-export/SKILL.md and import my Strong CSV export into my Syntax vault.">Copy prompt</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -156,8 +169,9 @@
               <div class="tab-panel is-active" id="panel-m-cc" role="tabpanel" aria-labelledby="tab-m-cc" tabindex="0" data-panel="m-cc">
                 <div class="snippet">
                   <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
-<pre>mkdir -p ~/.claude/skills/syntax
+<pre>mkdir -p ~/.claude/skills/syntax ~/.claude/skills/syntax-import-export
 curl -fsSL https://syntax.fitness/skill/SKILL.md -o ~/.claude/skills/syntax/SKILL.md
+curl -fsSL https://syntax.fitness/skill/import-export/SKILL.md -o ~/.claude/skills/syntax-import-export/SKILL.md
 claude mcp add syntax -e SYNTAX_VAULT="/path/to/Syntax" -- syntax mcp</pre>
                 </div>
               </div>
@@ -225,7 +239,7 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
               <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_coach_show</code>
             </div>
 
-            <p class="small" style="margin-top:20px"><a href="skill/SKILL.md">Raw SKILL.md</a> · <a href="plain-text-fitness.html">Plain-Text Format</a></p>
+            <p class="small" style="margin-top:20px"><a href="skill/SKILL.md">Raw SKILL.md</a> · <a href="skill/import-export/SKILL.md">CSV Import &amp; Export SKILL.md</a> · <a href="plain-text-fitness.html">Plain-Text Format</a></p>
           </div>
         </details>
       </div>
