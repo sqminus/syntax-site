@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Plain-Text Fitness: the Syntax Markdown Vault — Syntax</title>
-  <meta name="description" content="How Syntax stores your training as plain Markdown files: workouts/*.workout.md, programs/*.md, next.md, coach.md, body.md, and exercises.json. Atomic writes with no lock-in, ready for Obsidian, iCloud Drive, Git, or Syncthing.">
+  <meta name="description" content="How Syntax stores your training as plain Markdown files—AI-native behind the scenes with zero AI in the UI. Sync across iPhone, iPad, Android, and desktop using Obsidian, iCloud Drive, Dropbox, Syncthing, or Git.">
   <link rel="canonical" href="https://syntax.fitness/plain-text-fitness.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/plain-text-fitness.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/plain-text-fitness.html">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://syntax.fitness/plain-text-fitness.html">
   <meta property="og:title" content="Plain-Text Fitness: the Syntax Markdown Vault — Syntax">
-  <meta property="og:description" content="How Syntax stores your training as plain Markdown files: workouts/*.workout.md, programs/*.md, next.md, coach.md, body.md, and exercises.json. Atomic writes with no lock-in, ready for Obsidian, iCloud Drive, Git, or Syncthing.">
+  <meta property="og:description" content="How Syntax stores your training as plain Markdown files—AI-native behind the scenes with zero AI in the UI. Sync across iPhone, iPad, Android, and desktop using Obsidian, iCloud Drive, Dropbox, Syncthing, or Git.">
   <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Plain-Text Fitness: the Syntax Markdown Vault — Syntax">
-  <meta name="twitter:description" content="How Syntax stores your training as plain Markdown files: workouts/*.workout.md, programs/*.md, next.md, coach.md, body.md, and exercises.json. Atomic writes with no lock-in, ready for Obsidian, iCloud Drive, Git, or Syncthing.">
+  <meta name="twitter:description" content="How Syntax stores your training as plain Markdown files—AI-native behind the scenes with zero AI in the UI. Sync across iPhone, iPad, Android, and desktop using Obsidian, iCloud Drive, Dropbox, Syncthing, or Git.">
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
   <meta name="apple-itunes-app" content="app-id=6759859329">
 
@@ -102,7 +102,7 @@
             <li><a href="#anatomy">Anatomy of a workout</a></li>
             <li><a href="#routines">Routines &amp; Up Next</a></li>
             <li><a href="#safety">Atomic writes</a></li>
-            <li><a href="#where">Where it lives</a></li>
+            <li><a href="#where">Cross-platform sync</a></li>
             <li><a href="#sdk">The Rust parser</a></li>
           </ul>
         </aside>
@@ -197,13 +197,21 @@
           <p>Syntax protects your workouts from crashes and dead batteries with atomic writes—it writes to a temporary file first, then swaps it into place in one step, so you never get a half-written file. While you train, Syntax tags the active file with <code>status: in-progress</code> and restores every set if the app closes; your history hides it until you tap Finish.</p>
           <p>Syntax reads existing workout files as you left them and never silently rewrites your history.</p>
 
-          <h2 id="where">Where it lives</h2>
-          <p>Syntax never uploads your vault anywhere—you pick where the folder lives and how (or whether) to sync it.</p>
-          <ul>
-            <li><strong>iPhone &amp; iPad:</strong> The default vault is local and accessible in Files under On My iPhone (or On My iPad) › Syntax. In Syntax Settings, use the system folder picker to choose any folder in iCloud Drive or Obsidian.</li>
-            <li><strong>Android:</strong> Defaults to a local <code>SyntaxVault/</code> folder, or any shared folder you pick through Android’s Storage Access Framework (the system folder picker). Pairs cleanly with Obsidian, Syncthing, or Git.</li>
-            <li><strong>Desktop:</strong> Lives wherever your sync tool puts it. Point the <code>syntax</code> CLI at it with <code>--vault</code> or <code>SYNTAX_VAULT</code>.</li>
-          </ul>
+          <h2 id="where">Cross-platform sync &amp; storage</h2>
+          <p>Syntax never runs a server or asks you to create an account—you pick where the folder lives and sync it with whatever tool you already trust. Start locally on day one, then move the folder anytime without losing history.</p>
+          <div class="table-scroll">
+            <table class="compare" style="min-width:560px">
+              <thead><tr><th>Setup</th><th>Best for</th><th>How to connect</th></tr></thead>
+              <tbody>
+                <tr><th><strong>Obsidian Vault</strong></th><td>iPhone + Android + Desktop, PKM &amp; AI workflows</td><td>Put a <code>syntax/</code> subfolder inside your Obsidian vault (e.g. <code>body/workout/syntax</code>), sync with Obsidian Sync or Git, and point <strong>Settings → Vault</strong> to it on each device.</td></tr>
+                <tr><th><strong>iCloud Drive</strong></th><td>iPhone + iPad + Mac (zero extra apps)</td><td>In Syntax on iPhone/iPad, open <strong>Settings → Vault</strong> and pick any folder inside iCloud Drive. It syncs straight to your Mac for Claude, Codex, or ChatGPT.</td></tr>
+                <tr><th><strong>Dropbox / OneDrive</strong></th><td>Familiar cloud drive across iOS, Android &amp; Desktop</td><td>On iOS, enable the Dropbox/OneDrive provider in the Files app and pick your folder in Syntax Settings. On Android, pair a local synced folder (e.g. via Dropsync or FolderSync) with Android’s folder picker.</td></tr>
+                <tr><th><strong>Syncthing / Git</strong></th><td>Self-hosted, versioned, developer setups</td><td>Sync your vault folder peer-to-peer with Syncthing or commit it in Git, then point desktop tools via <code>SYNTAX_VAULT</code> or <code>--vault</code>.</td></tr>
+                <tr><th><strong>Local only</strong></th><td>Zero setup on one phone</td><td>Works out of the box—<strong>On My iPhone › Syntax</strong> on iOS, or <code>SyntaxVault/</code> on Android. Copy the folder later whenever you want to sync.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Coming from Strong, Hevy, FitNotes, or Excel? Use our <a href="skill/import-export/SKILL.md">CSV Import &amp; Export skill</a> (or see <a href="ai-coach.html">Connect your AI</a>) to migrate your full history into clean <code>.workout.md</code> files.</p>
 
           <h2 id="sdk">The Rust parser</h2>
           <p>One shared Rust library—<code>syntax-workout-sdk</code>—powers every Syntax client, so iOS, Android, the CLI, and MCP always agree on your numbers. It parses, edits, and validates Markdown, computes volume, PRs, and estimated 1RM, and compiles into Swift for iOS and Kotlin for Android via UniFFI.</p>

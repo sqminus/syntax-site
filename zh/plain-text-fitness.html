@@ -102,7 +102,7 @@
             <li><a href="#anatomy">训练文件格式</a></li>
             <li><a href="#routines">例程与 Up Next</a></li>
             <li><a href="#safety">原子写入</a></li>
-            <li><a href="#where">存放位置</a></li>
+            <li><a href="#where">跨平台网盘同步</a></li>
             <li><a href="#sdk">Rust 解析器</a></li>
           </ul>
         </aside>
@@ -196,13 +196,21 @@
           <h2 id="safety">原子写入，崩溃安全</h2>
           <p>闪退或没电也不会写坏文件。Syntax 用「原子写入」：先写临时文件，再一次性替换原文件，绝不留半截文件。进行中的训练标 <code>status: in-progress</code>，重开可接着练，结束前历史先跳过；旧文件按原样读取，从不偷偷改写。</p>
 
-          <h2 id="where">存放位置</h2>
-          <p>文件只存在你选的地方，Syntax 从不上传。怎么同步全由你定（iCloud 云盘、Obsidian Sync、Syncthing、Git 或纯本地）。</p>
-          <ul>
-            <li><strong>iPhone / iPad：</strong>默认存于本机，可在「文件」App 的「我的 iPhone（或 iPad）› Syntax」中打开。也可以在 Syntax 设置里用系统文件夹选择器，改选 iCloud 云盘或 Obsidian 中的任意文件夹。</li>
-            <li><strong>Android：</strong>默认本地 <code>SyntaxVault/</code>，可用系统存储访问框架（SAF，文件夹授权选择器）选共享目录。</li>
-            <li><strong>电脑：</strong>同步放哪就在哪，用 <code>--vault</code> 或 <code>SYNTAX_VAULT</code> 指过去即可。</li>
-          </ul>
+          <h2 id="where">跨平台数据管理与网盘同步</h2>
+          <p>Syntax 不建账号、不托管云端数据库，你选的文件夹就是你的全部数据。第一天可以直接用手机本地目录上手，以后随时整体搬进网盘或同步工具。</p>
+          <div class="table-scroll">
+            <table class="compare" style="min-width:560px">
+              <thead><tr><th>同步方案</th><th>最适合</th><th>配置方式</th></tr></thead>
+              <tbody>
+                <tr><th><strong>Obsidian 仓库</strong></th><td>iPhone + Android + 电脑多端、个人知识库与 AI 工作流</td><td>在 Obsidian 仓库里建一个子目录（例如 <code>body/workout/syntax</code>），通过 Obsidian Sync 或 Git 同步，各端在 <strong>设置 → 训练库</strong> 选中这个目录即可。</td></tr>
+                <tr><th><strong>iCloud 云盘</strong></th><td>iPhone + iPad + Mac 全家桶（零额外软件）</td><td>在 iPhone / iPad 的 <strong>设置 → 训练库</strong> 里选中 iCloud 云盘里的任意目录，练完自动同步到 Mac，供 Claude、Codex 或 ChatGPT 直接读取。</td></tr>
+                <tr><th><strong>Dropbox / OneDrive</strong></th><td>习惯用常规网盘跨平台管理文件</td><td>iOS 在「文件」App 开启 Dropbox/OneDrive 位置后直接在 Syntax 设置里选取；Android 用 FolderSync / Dropsync 同步到本地文件夹后通过系统目录选择器授权。</td></tr>
+                <tr><th><strong>Syncthing / Git</strong></th><td>自建同步、版本回溯与开发者工作流</td><td>用 Syncthing 局域网/点对点同步，或直接放进 Git 仓库追踪每次改动；电脑端用 <code>--vault</code> 或 <code>SYNTAX_VAULT</code> 指过去即可。</td></tr>
+                <tr><th><strong>仅本机存放</strong></th><td>单台手机零配置直接用</td><td>开箱即用：iOS 在「文件 › 我的 iPhone › Syntax」，Android 在本地 <code>SyntaxVault/</code>，随时可整夹复制备份或迁走。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>准备从 Strong、Hevy、FitNotes 或 Excel 迁过来？直接看 <a href="../skill/import-export/SKILL.md">CSV 导入导出 SKILL.md</a>（或去 <a href="ai-coach.html">AI 接入页</a> 复制一键导入提示词）。</p>
 
           <h2 id="sdk">Rust 解析器</h2>
           <p>全平台共用同一个 Rust 库 <code>syntax-workout-sdk</code>：负责解析、编辑、校验 Markdown，算训练量、PR 和估算 1RM，通过 UniFFI 编进 iOS（Swift）和 Android（Kotlin），CLI 和 MCP 也跑在它上面。</p>
