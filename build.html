@@ -109,7 +109,6 @@
 
           <h2 id="cli">2. CLI &amp; MCP — exact numbers, zero guesswork</h2>
           <p><code>syntax</code> is a local Rust CLI with a built-in stdio MCP (Model Context Protocol) server. Every command supports <code>--vault</code> and <code>--json</code>.</p>
-          <p>The source build requires access to the <a href="https://github.com/sqminus/syntax-workout-sdk">SDK repository on GitHub</a>.</p>
           <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">Copy</button><pre># Build from source
 git clone https://github.com/sqminus/syntax-workout-sdk.git
 cd syntax-workout-sdk &amp;&amp; cargo build --release -p syntax-cli
@@ -130,7 +129,7 @@ export SYNTAX_VAULT="/path/to/your/vault"
   -- "$(pwd)/target/release/syntax" mcp</pre></div>
 
           <h2 id="sdk">3. Open-source SDK — same core we ship</h2>
-          <p>The SDK is dual-licensed under <code>MIT OR Apache-2.0</code>. Install the <a href="https://crates.io/crates/syntax-workout-core">Rust package on crates.io</a>, the <a href="https://registry.npmjs.org/@syntax-workout%2Fsdk">Node.js package on npm</a>, or the <a href="https://pypi.org/project/syntax-workout-sdk/">Python package on PyPI</a>. The <a href="https://github.com/sqminus/syntax-workout-sdk">SDK source on GitHub</a> is open source on GitHub.</p>
+          <p>The SDK is dual-licensed under <code>MIT OR Apache-2.0</code>. Install the <a href="https://crates.io/crates/syntax-workout-core">Rust package on crates.io</a>, the <a href="https://registry.npmjs.org/@syntax-workout%2Fsdk">Node.js package on npm</a>, or the <a href="https://pypi.org/project/syntax-workout-sdk/">Python package on PyPI</a>. The full source is open on <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a>.</p>
           <ul>
             <li><strong><code>syntax-workout-markdown</code></strong> — source-preserving parser and editor for <code>.workout.md</code>, <code>next.md</code>, and routines. Ships with UniFFI bindings for Swift and Kotlin (the exact engine inside our iOS and Android apps).</li>
             <li><strong><code>syntax-workout-core</code></strong> — recursive workout tree algebra (straight sets, supersets, circuits, AMRAP/EMOM) with validation and stats.</li>
