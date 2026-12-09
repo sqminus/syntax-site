@@ -85,6 +85,7 @@
           <button type="button" class="chat-tab" role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false" tabindex="-1" data-tab="recovery">低恢复排课</button>
           <button type="button" class="chat-tab" role="tab" id="tab-hyrox" aria-controls="panel-hyrox" aria-selected="false" tabindex="-1" data-tab="hyrox">HYROX 备赛</button>
           <button type="button" class="chat-tab" role="tab" id="tab-routine" aria-controls="panel-routine" aria-selected="false" tabindex="-1" data-tab="routine">新建课表</button>
+          <button type="button" class="chat-tab" role="tab" id="tab-import" aria-controls="panel-import" aria-selected="false" tabindex="-1" data-tab="import">CSV 导入</button>
         </div>
 
         <div class="chat-thread is-active" id="panel-plateau" role="tabpanel" aria-labelledby="tab-plateau" tabindex="0" data-panel="plateau">
@@ -134,6 +135,18 @@
             <button type="button" class="copy-btn light-btn" data-copy="帮我建一套 Lower & Sled 下肢课表，如果动作库里还没有 Sled Push 也顺手加上。">复制提问</button>
           </div>
         </div>
+
+        <div class="chat-thread" id="panel-import" role="tabpanel" aria-labelledby="tab-import" tabindex="0" data-panel="import" hidden>
+          <div class="msg-user">请阅读 https://syntax.fitness/skill/import-export/SKILL.md，把我从 Strong 导出的 CSV 导入 Syntax 训练库。</div>
+          <div class="msg-status"><i></i><span>已识别 Strong CSV · 核对无损转换 · 校验 142 次训练</span></div>
+          <div class="msg-ai">
+            <p>已导入 <strong>142 次训练（1,894 组）</strong> 到 <code>workouts/</code>，校验 0 报错且未覆盖任何已有记录。支持 Strong、Hevy 的 CSV，也支持 FitNotes、Excel 和纯文本笔记。</p>
+            <p class="muted">导入前后已核对训练次数与总组数，与源文件完全一致。</p>
+          </div>
+          <div class="chat-actions">
+            <button type="button" class="copy-btn light-btn" data-copy="请阅读 https://syntax.fitness/skill/import-export/SKILL.md，把我从 Strong 导出的 CSV 导入 Syntax 训练库。">复制提问</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -156,8 +169,9 @@
               <div class="tab-panel is-active" id="panel-m-cc" role="tabpanel" aria-labelledby="tab-m-cc" tabindex="0" data-panel="m-cc">
                 <div class="snippet">
                   <button type="button" class="copy-btn" data-copy="@prev">复制</button>
-<pre>mkdir -p ~/.claude/skills/syntax
+<pre>mkdir -p ~/.claude/skills/syntax ~/.claude/skills/syntax-import-export
 curl -fsSL https://syntax.fitness/skill/SKILL.md -o ~/.claude/skills/syntax/SKILL.md
+curl -fsSL https://syntax.fitness/skill/import-export/SKILL.md -o ~/.claude/skills/syntax-import-export/SKILL.md
 claude mcp add syntax -e SYNTAX_VAULT="/path/to/Syntax" -- syntax mcp</pre>
                 </div>
               </div>
@@ -225,7 +239,7 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
               <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_coach_show</code>
             </div>
 
-            <p class="small" style="margin-top:20px"><a href="../skill/SKILL.md">查看 SKILL.md 原文</a> · <a href="plain-text-fitness.html">纯文本格式说明</a></p>
+            <p class="small" style="margin-top:20px"><a href="../skill/SKILL.md">查看 SKILL.md 原文</a> · <a href="../skill/import-export/SKILL.md">CSV 导入导出 SKILL.md</a> · <a href="plain-text-fitness.html">纯文本格式说明</a></p>
           </div>
         </details>
       </div>
