@@ -36,6 +36,18 @@
       var src = imgs[i].getAttribute('data-' + mode);
       if (src && imgs[i].getAttribute('src') !== src) imgs[i].setAttribute('src', src);
     }
+    var vids = (scope || document).querySelectorAll('video.theme-video');
+    for (var v = 0; v < vids.length; v++) {
+      var vsrc = vids[v].getAttribute('data-' + mode);
+      var vposter = vids[v].getAttribute('data-poster-' + mode);
+      if (vposter && vids[v].getAttribute('poster') !== vposter) vids[v].setAttribute('poster', vposter);
+      if (vsrc && vids[v].getAttribute('src') !== vsrc) {
+        var wasPlaying = !vids[v].paused && !vids[v].ended;
+        vids[v].setAttribute('src', vsrc);
+        vids[v].load();
+        if (wasPlaying) vids[v].play().catch(function () {});
+      }
+    }
     var segs = (scope || document).querySelectorAll('[data-shot-mode]');
     for (var j = 0; j < segs.length; j++) {
       segs[j].setAttribute('aria-pressed', segs[j].getAttribute('data-shot-mode') === mode ? 'true' : 'false');

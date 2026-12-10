@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=5">
-  <script src="../site.js?v=5"></script>
+  <link rel="stylesheet" href="../style.css?v=6">
+  <script src="../site.js?v=6"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -108,6 +108,35 @@
           <div class="device">
             <img class="theme-shot" src="../images/active-light.png" data-light="../images/active-light.png" data-dark="../images/active-dark.png" width="720" height="1565" alt="Syntax 训练进行中：卧推 4 组已完成 3 组，旁边显示上次的重量" fetchpriority="high">
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30 秒演示视频 -->
+    <section class="act" id="walkthrough" data-shot-scope>
+      <div class="wrap">
+        <div class="video-head">
+          <div>
+            <div class="act-tag"><span class="numeral">00</span><span class="bar"></span><span class="cap">30 秒完整闭环</span></div>
+            <h2 class="act-title">设好训练库，<br><span class="soft">AI 排课，进馆开练。</span></h2>
+          </div>
+          <div class="seg" role="group" aria-label="视频版本">
+            <button type="button" data-shot-mode="light" aria-pressed="true">完整教程 · 浅色</button>
+            <button type="button" data-shot-mode="dark" aria-pressed="false">宣传片 · 深色</button>
+          </div>
+        </div>
+        <div class="video-frame">
+          <video class="theme-video" controls playsinline preload="metadata"
+            src="../videos/syntax-guide-light-16x9-zh.mp4"
+            data-light="../videos/syntax-guide-light-16x9-zh.mp4"
+            data-dark="../videos/syntax-launch-16x9-zh.mp4"
+            poster="../videos/poster-guide-light-en.png"
+            data-poster-light="../videos/poster-guide-light-en.png"
+            data-poster-dark="../videos/poster-launch-dark-en.png"></video>
+        </div>
+        <div class="video-caption">
+          <span>01 设置 → 训练库（Obsidian / iCloud / Dropbox）· 02 AI 写好 <code>next.md</code> · 03 打开 Up Next 直接开练</span>
+          <a href="ai-coach.html">接入你的 AI →</a>
         </div>
       </div>
     </section>
