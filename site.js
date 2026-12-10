@@ -31,15 +31,16 @@
   }
 
   function setShots(mode, scope) {
-    var imgs = (scope || document).querySelectorAll('img.theme-shot');
+    var rootScope = scope || document;
+    var imgs = rootScope.querySelectorAll('img.theme-shot');
     for (var i = 0; i < imgs.length; i++) {
       var src = imgs[i].getAttribute('data-' + mode);
       if (src && imgs[i].getAttribute('src') !== src) imgs[i].setAttribute('src', src);
     }
+    setVideo(mode, rootScope);
   }
 
-  /* Homepage video edition (Tutorial / Launch film). Independent of the site theme:
-     only the segmented control in the same [data-shot-scope] changes the video. */
+  /* Match video edition (Contrast Light guide vs Dark launch film) to the active theme. */
   function setVideo(edition, scope) {
     var vids = scope.querySelectorAll('video.theme-video');
     for (var v = 0; v < vids.length; v++) {
@@ -47,10 +48,10 @@
       var vposter = vids[v].getAttribute('data-poster-' + edition);
       if (vposter && vids[v].getAttribute('poster') !== vposter) vids[v].setAttribute('poster', vposter);
       if (vsrc && vids[v].getAttribute('src') !== vsrc) {
-        var wasPlaying = !vids[v].paused && !vids[v].ended;
+        var shouldPlay = (!vids[v].paused && !vids[v].ended) || vids[v].hasAttribute('autoplay');
         vids[v].setAttribute('src', vsrc);
         vids[v].load();
-        if (wasPlaying) vids[v].play().catch(function () {});
+        if (shouldPlay) vids[v].play().catch(function () {});
       }
     }
     var segs = scope.querySelectorAll('[data-shot-mode]');

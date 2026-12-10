@@ -99,76 +99,15 @@
           <p class="hero-alt"><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.0/syntax-2.0.0.apk">也支持 Android (APK)</a> <span aria-hidden="true">·</span> 免费，无需注册</p>
         </div>
       </div>
-      <div class="wrap-wide">
-        <ol class="loop" aria-label="Syntax 的工作闭环">
-          <li class="loop-step">
-            <div class="loop-visual loop-phone">
-              <img class="theme-shot" src="../images/active-light.png" data-light="../images/active-light.png" data-dark="../images/active-dark.png" width="720" height="1565" alt="Syntax 训练进行中：卧推 4 组已完成 3 组，旁边显示上次的重量" fetchpriority="high">
-            </div>
-            <p class="loop-cap"><b>健身房里记组</b>上次重量就在旁边</p>
-          </li>
-          <li class="loop-step">
-            <div class="loop-visual code" aria-hidden="true">
-              <div class="code-bar"><span>workouts/2026-12-02.workout.md</span></div>
-<pre><span class="h"># 2026-12-02 chest day</span>
-<span class="k">duration:</span> 42min
-
-<span class="h">## Bench Press</span>
-- 60kg × 10
-- 60kg × 10
-- 60kg × 10
-
-<span class="h">## Incline Bench Press</span>
-- 60kg × 9
-- 60kg × 8</pre>
-            </div>
-            <p class="loop-cap"><b>自动存成 workout.md</b>纯文本，存在你的文件夹</p>
-          </li>
-          <li class="loop-step">
-            <div class="loop-visual code" aria-hidden="true">
-              <div class="code-bar"><span>next.md</span></div>
-<pre><span class="h"># Chest Day</span>
-<span class="k">note:</span> 卧推加 2.5 kg
-<span class="k">scheduled:</span> 2026-12-04
-
-<span class="h">## Exercises</span>
-- Bench Press <span class="d">|</span> <span class="g">4x10 @ 62.5kg</span>
-- Incline Bench Press <span class="d">|</span> <span class="g">4x9 @ 60kg</span>
-- Machine Fly <span class="d">|</span> <span class="g">3x12</span></pre>
-            </div>
-            <p class="loop-cap"><b>你的 AI 写好 next.md</b>Claude、ChatGPT、Codex 都行</p>
-          </li>
-          <li class="loop-step">
-            <div class="loop-visual loop-phone loop-app" aria-hidden="true">
-              <div class="app-title">开练</div>
-              <div class="app-card">
-                <div class="app-label">Up Next</div>
-                <div class="app-row"><strong>胸部训练日</strong><span class="app-start">开始</span></div>
-                <ul class="app-list">
-                  <li><span>卧推</span><span>4 × 10 · 62.5 kg</span></li>
-                  <li><span>上斜卧推</span><span>4 × 9 · 60 kg</span></li>
-                  <li><span>器械夹胸</span><span>3 × 12</span></li>
-                </ul>
-              </div>
-            </div>
-            <p class="loop-cap"><b>Up Next 自动置顶</b>点一下，直接开练</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 30 秒演示视频 -->
-    <section class="act" id="walkthrough">
-      <div class="wrap">
-        <div class="video-head">
-          <div>
-            <h2 class="act-title">设好训练库，AI 排课，你只管进馆开练。</h2>
-          </div>
-        </div>
+      <div class="wrap" style="margin-top:48px">
         <div class="video-frame">
-          <video controls playsinline preload="metadata"
+          <video class="theme-video" autoplay muted loop playsinline controls preload="metadata"
             src="../videos/syntax-guide-light-16x9-zh.mp4"
-            poster="../images/poster-guide-light-en.png"></video>
+            data-light="../videos/syntax-guide-light-16x9-zh.mp4"
+            data-dark="../videos/syntax-launch-16x9-zh.mp4"
+            poster="../images/poster-guide-light-en.png"
+            data-poster-light="../images/poster-guide-light-en.png"
+            data-poster-dark="../images/poster-launch-dark-en.png"></video>
         </div>
         <div class="video-caption">
           <span>01 设置 → 训练库（Obsidian / iCloud / Dropbox）· 02 AI 写好 <code>next.md</code> · 03 打开 Up Next 直接开练</span>
