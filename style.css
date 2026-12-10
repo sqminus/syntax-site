@@ -1104,3 +1104,23 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 860px; font-s
   .chat-tab.is-active::after { display: none; }
   .msg-user { max-width: 100%; }
 }
+
+/* ---------- launch / guide video showcase ---------- */
+.video-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px 32px; flex-wrap: wrap; margin-bottom: 32px;
+}
+.video-head .act-title { margin-bottom: 8px; }
+.video-frame {
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--line); background: var(--surface-1);
+  box-shadow: var(--shadow);
+}
+.video-frame video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  background: var(--surface-1);
+}
+.video-caption {
+  margin-top: 16px; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px 24px; font-size: 14px; color: var(--ink-3);
+}
