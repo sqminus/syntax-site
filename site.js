@@ -31,26 +31,32 @@
   }
 
   function setShots(mode, scope) {
-    var imgs = (scope || document).querySelectorAll('img.theme-shot');
+    var rootScope = scope || document;
+    var imgs = rootScope.querySelectorAll('img.theme-shot');
     for (var i = 0; i < imgs.length; i++) {
       var src = imgs[i].getAttribute('data-' + mode);
       if (src && imgs[i].getAttribute('src') !== src) imgs[i].setAttribute('src', src);
     }
-    var vids = (scope || document).querySelectorAll('video.theme-video');
+    setVideo(mode, rootScope);
+  }
+
+  /* Match video edition (Contrast Light guide vs Dark launch film) to the active theme. */
+  function setVideo(edition, scope) {
+    var vids = scope.querySelectorAll('video.theme-video');
     for (var v = 0; v < vids.length; v++) {
-      var vsrc = vids[v].getAttribute('data-' + mode);
-      var vposter = vids[v].getAttribute('data-poster-' + mode);
+      var vsrc = vids[v].getAttribute('data-' + edition);
+      var vposter = vids[v].getAttribute('data-poster-' + edition);
       if (vposter && vids[v].getAttribute('poster') !== vposter) vids[v].setAttribute('poster', vposter);
       if (vsrc && vids[v].getAttribute('src') !== vsrc) {
-        var wasPlaying = !vids[v].paused && !vids[v].ended;
+        var shouldPlay = (!vids[v].paused && !vids[v].ended) || vids[v].hasAttribute('autoplay');
         vids[v].setAttribute('src', vsrc);
         vids[v].load();
-        if (wasPlaying) vids[v].play().catch(function () {});
+        if (shouldPlay) vids[v].play().catch(function () {});
       }
     }
-    var segs = (scope || document).querySelectorAll('[data-shot-mode]');
+    var segs = scope.querySelectorAll('[data-shot-mode]');
     for (var j = 0; j < segs.length; j++) {
-      segs[j].setAttribute('aria-pressed', segs[j].getAttribute('data-shot-mode') === mode ? 'true' : 'false');
+      segs[j].setAttribute('aria-pressed', segs[j].getAttribute('data-shot-mode') === edition ? 'true' : 'false');
     }
   }
 
@@ -102,11 +108,10 @@
       return;
     }
 
-    /* per-section Light / Dark screenshot switch */
+    /* video edition switch (never tied to the site theme) */
     var seg = e.target.closest('[data-shot-mode]');
     if (seg) {
-      var scope = seg.closest('[data-shot-scope]') || document;
-      setShots(seg.getAttribute('data-shot-mode'), scope);
+      setVideo(seg.getAttribute('data-shot-mode'), seg.closest('[data-shot-scope]') || document);
       return;
     }
 
