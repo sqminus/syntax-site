@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="site.js?v=6"></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="site.js?v=7"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,8 +77,8 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand" aria-label="Syntax"><img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="34" height="34" alt="" decoding="async"><span>syntax</span></a>
-      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain Text</a><a href="build.html">Build</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a></nav>
+      <a href="index.html" class="brand" aria-label="Syntax"><img class="brand-mark" src="images/syntax-s-mark.svg" width="34" height="34" alt=""><span>syntax</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain Text</a><a href="build.html">Build</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a class="nav-lang" href="zh/index.html" hreflang="zh" lang="zh-CN">中文</a></nav>
       <div class="nav-actions">
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme"></button>
         <a class="lang-switch" href="zh/index.html" hreflang="zh" lang="zh-CN" aria-label="切换到中文">中文</a>
@@ -91,24 +91,69 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-vitruvian" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
-        <div>
-          <div class="kicker"><span class="axis-dot"></span>iPhone · iPad · Android · Plain Markdown</div>
-          <h1 class="monument"><span>AI-native logging.</span> <span class="soft">No AI in the UI.</span></h1>
-          <p class="lede">In the gym, you want a fast, quiet workout log—not a chatbot sitting in the way of your sets. Behind the scenes, every session saves as plain Markdown in a folder you control, ready for Claude, ChatGPT, or Codex whenever you want.</p>
-          <div class="stores">
-            <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-            <a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.0/syntax-2.0.0.apk"><span><small>Download</small> <b>Android APK</b></span></a>
-          </div>
-          <p class="hero-foot">Free. No account, subscription, ads, or paywall.</p>
+      <div class="wrap hero-center">
+        <h1 class="monument"><span>AI-native workout logging.</span> <span>No AI in the UI.</span></h1>
+        <p class="lede">A fast, quiet logger for the gym. Every session saves as plain Markdown that Claude, ChatGPT, or Codex can read and plan from.</p>
+        <div class="hero-cta">
+          <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <p class="hero-alt"><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.0/syntax-2.0.0.apk">Also on Android (APK)</a> <span aria-hidden="true">·</span> Free, no account</p>
         </div>
-        <div class="hero-stage">
-          <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" fetchpriority="high">
-          <div class="device">
-            <img class="theme-shot" src="images/active-light.png" data-light="images/active-light.png" data-dark="images/active-dark.png" width="720" height="1565" alt="Syntax active workout: three of four Bench Press sets are complete, with previous weights alongside" fetchpriority="high">
-          </div>
-        </div>
+      </div>
+      <div class="wrap-wide">
+        <ol class="loop" aria-label="How Syntax works">
+          <li class="loop-step">
+            <div class="loop-visual loop-phone">
+              <img class="theme-shot" src="images/active-light.png" data-light="images/active-light.png" data-dark="images/active-dark.png" width="720" height="1565" alt="Syntax active workout: three of four Bench Press sets are complete, with previous weights alongside" fetchpriority="high">
+            </div>
+            <p class="loop-cap"><b>Log in the gym</b>Last time sits next to every set</p>
+          </li>
+          <li class="loop-step">
+            <div class="loop-visual code" aria-hidden="true">
+              <div class="code-bar"><span>workouts/2026-12-02.workout.md</span></div>
+<pre><span class="h"># 2026-12-02 chest day</span>
+<span class="k">duration:</span> 42min
+
+<span class="h">## Bench Press</span>
+- 60kg × 10
+- 60kg × 10
+- 60kg × 10
+
+<span class="h">## Incline Bench Press</span>
+- 60kg × 9
+- 60kg × 8</pre>
+            </div>
+            <p class="loop-cap"><b>Saved as workout.md</b>Plain text, in your own folder</p>
+          </li>
+          <li class="loop-step">
+            <div class="loop-visual code" aria-hidden="true">
+              <div class="code-bar"><span>next.md</span></div>
+<pre><span class="h"># Chest Day</span>
+<span class="k">note:</span> +2.5 kg on bench
+<span class="k">scheduled:</span> 2026-12-04
+
+<span class="h">## Exercises</span>
+- Bench Press <span class="d">|</span> <span class="g">4x10 @ 62.5kg</span>
+- Incline Bench Press <span class="d">|</span> <span class="g">4x9 @ 60kg</span>
+- Machine Fly <span class="d">|</span> <span class="g">3x12</span></pre>
+            </div>
+            <p class="loop-cap"><b>Your AI writes next.md</b>Claude, ChatGPT, Codex, any agent</p>
+          </li>
+          <li class="loop-step">
+            <div class="loop-visual loop-phone loop-app" aria-hidden="true">
+              <div class="app-title">Train</div>
+              <div class="app-card">
+                <div class="app-label">Up Next</div>
+                <div class="app-row"><strong>Chest Day</strong><span class="app-start">Start</span></div>
+                <ul class="app-list">
+                  <li><span>Bench Press</span><span>4 × 10 · 62.5 kg</span></li>
+                  <li><span>Incline Bench Press</span><span>4 × 9 · 60 kg</span></li>
+                  <li><span>Machine Fly</span><span>3 × 12</span></li>
+                </ul>
+              </div>
+            </div>
+            <p class="loop-cap"><b>Up Next is ready</b>One tap and you lift</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -117,12 +162,11 @@
       <div class="wrap">
         <div class="video-head">
           <div>
-            <div class="act-tag"><span class="numeral">00</span><span class="bar"></span><span class="cap">30-second walkthrough</span></div>
-            <h2 class="act-title">Pick your vault.<br><span class="soft">Let AI plan. Lift in peace.</span></h2>
+            <h2 class="act-title">Pick a folder, let your AI plan, then lift in peace.</h2>
           </div>
           <div class="seg" role="group" aria-label="Video edition">
-            <button type="button" data-shot-mode="light" aria-pressed="true">How it works · Light</button>
-            <button type="button" data-shot-mode="dark" aria-pressed="false">Launch film · Dark</button>
+            <button type="button" data-shot-mode="light" aria-pressed="true">Tutorial</button>
+            <button type="button" data-shot-mode="dark" aria-pressed="false">Launch film</button>
           </div>
         </div>
         <div class="video-frame">
@@ -146,8 +190,7 @@
       <div class="wrap">
         <div class="act-split">
           <div>
-            <div class="act-tag"><span class="numeral">I</span><span class="bar"></span><span class="cap">In the gym</span></div>
-            <h2 class="act-title">Quiet in the gym.<br><span class="soft">Zero chatbots.</span></h2>
+            <h2 class="act-title">Quiet in the gym, with zero chatbots.</h2>
             <div class="prose-human">
               <p>Open Syntax, see what you lifted last time right next to each set, and log with one tap. Check rest countdowns on your Lock Screen and Dynamic Island.</p>
               <p>Built for strength and hybrid training—barbell, bodyweight, timed sets, and distance/pace (runs, ergs, sleds, HYROX)—with no feeds, popups, or AI clutter between sets.</p>
@@ -179,8 +222,7 @@
       <div class="wrap">
         <div class="act-split flip">
           <div>
-            <div class="act-tag"><span class="numeral">II</span><span class="bar"></span><span class="cap">Behind the scenes</span></div>
-            <h2 class="act-title">AI in the background,<br><span class="soft">not in your face.</span></h2>
+            <h2 class="act-title">AI in the background, not in your face.</h2>
             <div class="prose-human">
               <p>Every finished workout saves as a plain Markdown file (<code>workouts/*.workout.md</code>). Bring whatever AI you already pay for—Claude, ChatGPT, Codex, or Cursor—to review progress, spot plateaus, or factor in your sleep and recovery.</p>
               <p>When your AI writes tomorrow’s plan to <code>next.md</code>, it shows up automatically at the top of Syntax as <strong>Up Next</strong>—ready to lift.</p>
@@ -202,23 +244,22 @@
     <section class="act" id="sync">
       <div class="wrap">
         <div class="section-head">
-          <div class="act-tag"><span class="numeral">III</span><span class="bar"></span><span class="cap">Cross-platform data</span></div>
-          <h2 class="act-title">No Syntax account.<br><span class="soft">Sync with your own folder.</span></h2>
+          <h2 class="act-title">No account. Sync with a folder you already trust.</h2>
           <p class="lede">Because Syntax stores plain files instead of a locked database, you pick how your training syncs across iPhone, iPad, Android, and desktop. Start local on day one, or point <strong>Settings → Vault</strong> to the storage you already trust.</p>
         </div>
         <div class="cards three">
           <div class="card">
-            <span class="no">01 · RECOMMENDED CROSS-PLATFORM</span>
+            <span class="no">Recommended across platforms</span>
             <h3>Obsidian Vault</h3>
             <p>Point Syntax to a subfolder inside your Obsidian vault (like <code>body/workout/syntax</code>) and sync via Obsidian Sync or Git. Ideal across iPhone, Android, and desktop—your workouts live right next to your notes and AI workspace.</p>
           </div>
           <div class="card">
-            <span class="no">02 · APPLE ECOSYSTEM</span>
+            <span class="no">Simplest on Apple devices</span>
             <h3>iCloud Drive</h3>
             <p>On iPhone and iPad, pick any folder in iCloud Drive in Settings. Zero extra setup—every session syncs to your Mac automatically so Claude, Codex, or ChatGPT can read it the moment you finish.</p>
           </div>
           <div class="card">
-            <span class="no">03 · ANY CLOUD OR SELF-HOSTED</span>
+            <span class="no">Any cloud or self-hosted</span>
             <h3>Dropbox, Syncthing &amp; Git</h3>
             <p>Prefer Dropbox, OneDrive, Syncthing, or Git? Point Syntax to any folder available in the iOS Files app or Android’s folder picker. Your history stays 100% portable and easy to back up.</p>
           </div>
@@ -231,7 +272,7 @@
     <section class="act" id="built">
       <div class="wrap">
         <div class="founder-note">
-          <div class="act-tag"><span class="numeral">IV</span><span class="bar"></span><span class="cap">Why I built this</span></div>
+          <h2 class="founder-title">Why I built this</h2>
           <div class="founder-body">
             <p>I lift four times a week. In the gym, I don’t want an AI coach lecturing me between sets—I want to see what I lifted last time and get under the bar.</p>
             <p>After the gym, I want my own AI to read clean Markdown files in my Obsidian vault and plan my next block. So I built Syntax: quiet in the gym, AI-native underneath.</p>
@@ -244,13 +285,12 @@
 
         <div class="seal" id="download">
           <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
-          <h2 class="act-title">Syntax</h2>
-          <p class="act-lede">Free on iPhone, iPad, and Android.</p>
+          <h2 class="act-title">Log quietly. Let your AI plan the rest.</h2>
+          <p class="act-lede">Free on iPhone, iPad, and Android. No account, subscription, ads, or paywall.</p>
           <div class="stores">
             <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-            <a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.0/syntax-2.0.0.apk"><span><small>Download</small> <b>Android APK</b></span></a>
-          </div>
-          <p class="hero-foot">No account, subscription, ads, or paywall.</p>
+            </div>
+          <p class="hero-alt"><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.0/syntax-2.0.0.apk">Also on Android (APK)</a></p>
         </div>
       </div>
     </section>

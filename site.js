@@ -36,10 +36,15 @@
       var src = imgs[i].getAttribute('data-' + mode);
       if (src && imgs[i].getAttribute('src') !== src) imgs[i].setAttribute('src', src);
     }
-    var vids = (scope || document).querySelectorAll('video.theme-video');
+  }
+
+  /* Homepage video edition (Tutorial / Launch film). Independent of the site theme:
+     only the segmented control in the same [data-shot-scope] changes the video. */
+  function setVideo(edition, scope) {
+    var vids = scope.querySelectorAll('video.theme-video');
     for (var v = 0; v < vids.length; v++) {
-      var vsrc = vids[v].getAttribute('data-' + mode);
-      var vposter = vids[v].getAttribute('data-poster-' + mode);
+      var vsrc = vids[v].getAttribute('data-' + edition);
+      var vposter = vids[v].getAttribute('data-poster-' + edition);
       if (vposter && vids[v].getAttribute('poster') !== vposter) vids[v].setAttribute('poster', vposter);
       if (vsrc && vids[v].getAttribute('src') !== vsrc) {
         var wasPlaying = !vids[v].paused && !vids[v].ended;
@@ -48,9 +53,9 @@
         if (wasPlaying) vids[v].play().catch(function () {});
       }
     }
-    var segs = (scope || document).querySelectorAll('[data-shot-mode]');
+    var segs = scope.querySelectorAll('[data-shot-mode]');
     for (var j = 0; j < segs.length; j++) {
-      segs[j].setAttribute('aria-pressed', segs[j].getAttribute('data-shot-mode') === mode ? 'true' : 'false');
+      segs[j].setAttribute('aria-pressed', segs[j].getAttribute('data-shot-mode') === edition ? 'true' : 'false');
     }
   }
 
@@ -102,11 +107,10 @@
       return;
     }
 
-    /* per-section Light / Dark screenshot switch */
+    /* video edition switch (never tied to the site theme) */
     var seg = e.target.closest('[data-shot-mode]');
     if (seg) {
-      var scope = seg.closest('[data-shot-scope]') || document;
-      setShots(seg.getAttribute('data-shot-mode'), scope);
+      setVideo(seg.getAttribute('data-shot-mode'), seg.closest('[data-shot-scope]') || document);
       return;
     }
 
