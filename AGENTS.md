@@ -1,0 +1,20 @@
+# syntax-site — Repository Agent Contract
+
+- **Spec & DONE:** `~/Obsidian/dasvault/brain/projects/syntax/spec.md` and `DONE.md`
+- **Archetype:** `web-site` (see `~/github/dev/.agents/skills/das-pm/archetypes/web-site.md`)
+- **Base Branch:** `main`
+- **Trust Level:** `T1` (local edits, verification, branch & PR; human merges and deploys)
+- **Stack:** Pure static HTML / CSS / JS deployed via GitHub Pages (`CNAME`, `.nojekyll`, `en` root + `zh/` mirror)
+
+## Verification Tiers
+
+- **L0 (Inner loop, `<5s`):** `node --check site.js` + verify edited HTML/links/assets exist locally
+- **L1 (PR gate, `<2m`):** Local static preview (`python3 -m http.server 4173`) checking desktop + mobile viewport, EN/`zh/` parity, `sitemap.xml` / JSON-LD / broken asset links
+- **L2 (Release gate):** Live GitHub Pages smoke check after human merges to `main`
+
+## Protected Areas & Redlines
+
+- Never commit secrets, `.env`, or unrelated personal data.
+- Never modify `CNAME`, `.well-known/`, DNS, or GitHub Pages deploy settings without explicit human approval.
+- Keep marketing claims, pricing, and feature copy strictly aligned with `brain/projects/syntax/spec.md` (Option C open-source protocol + free iOS/Android clients).
+- Never force-push `main`, bypass branch protection, or publish externally without human approval.
