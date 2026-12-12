@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>健身 App 重构到 2.0，我把里面的 AI 聊天框砍了 — Syntax</title>
+  <meta name="description" content="Syntax 1.0 里有内置 AI 教练：填 API key、选模型、问它你的深蹲。2.0 换成了一个 Markdown 文件夹。这是健身房教给我的事：模型对话该发生在哪里。">
+  <link rel="canonical" href="https://syntax.fitness/zh/why-no-ai-chat.html">
+  <link rel="alternate" hreflang="en" href="https://syntax.fitness/why-no-ai-chat.html">
+  <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/why-no-ai-chat.html">
+  <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/why-no-ai-chat.html">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://syntax.fitness/zh/why-no-ai-chat.html">
+  <meta property="og:title" content="健身 App 重构到 2.0，我把里面的 AI 聊天框砍了 — Syntax">
+  <meta property="og:description" content="Syntax 1.0 里有内置 AI 教练：填 API key、选模型、问它你的深蹲。2.0 换成了一个 Markdown 文件夹。这是健身房教给我的事：模型对话该发生在哪里。">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="健身 App 重构到 2.0，我把里面的 AI 聊天框砍了 — Syntax">
+  <meta name="twitter:description" content="Syntax 1.0 里有内置 AI 教练：填 API key、选模型、问它你的深蹲。2.0 换成了一个 Markdown 文件夹。这是健身房教给我的事：模型对话该发生在哪里。">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
+
+  <link rel="icon" type="image/svg+xml" href="../images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=7">
+  <script src="../site.js?v=7"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "健身 App 重构到 2.0，我把里面的 AI 聊天框砍了",
+  "description": "Syntax 1.0 里有内置 AI 教练：填 API key、选模型、问它你的深蹲。2.0 换成了一个 Markdown 文件夹。这是健身房教给我的事：模型对话该发生在哪里。",
+  "url": "https://syntax.fitness/zh/why-no-ai-chat.html",
+  "mainEntityOfPage": "https://syntax.fitness/zh/why-no-ai-chat.html",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "image": "https://syntax.fitness/images/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "苏元嘉",
+    "alternateName": "sqminus",
+    "url": "https://github.com/sqminus"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/",
+    "logo": "https://syntax.fitness/images/favicon-192.png"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Syntax",
+        "item": "https://syntax.fitness/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "健身 App 重构到 2.0，我把里面的 AI 聊天框砍了",
+        "item": "https://syntax.fitness/zh/why-no-ai-chat.html"
+      }
+    ]
+  }
+}
+  </script>
+</head>
+<body class="page-why-no-ai-chat">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><span>syntax</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="主导航"><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">纯文本</a><a href="build.html">构建</a><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a><a class="nav-lang" href="../why-no-ai-chat.html" hreflang="en" lang="en">EN</a></nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="主题"></button>
+        <a class="lang-switch" href="../why-no-ai-chat.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        <a class="nav-cta" href="index.html#download">下载</a>
+        <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav-links"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head drafting">
+      <div class="wrap">
+        <h1 class="display">健身 App 重构到 2.0，我把里面的 AI 聊天框砍了</h1>
+        <p class="lede">1.0 里有个内置 AI 教练：填 API key、选模型、问它你的深蹲该怎么练。2.0 我把那个标签页删了，换上来的是一个文件夹。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two-col">
+        <aside>
+          <p class="toc-title">本页目录</p>
+          <ul class="toc">
+            <li><a href="#rack">在深蹲架旁边</a></li>
+            <li><a href="#v1">1.0 做了什么</a></li>
+            <li><a href="#gym">健身房给的答案</a></li>
+            <li><a href="#desk">有用的对话在书桌前</a></li>
+            <li><a href="#cut">我删掉了什么</a></li>
+            <li><a href="#file">那个文件</a></li>
+            <li><a href="#safety">没电也写不坏</a></li>
+            <li><a href="#next">让课表回到健身房</a></li>
+            <li><a href="#core">底下只有一套内核</a></li>
+            <li><a href="#details">做了什么，没做什么</a></li>
+            <li><a href="#price">价格</a></li>
+          </ul>
+        </aside>
+        <div class="prose">
+          <div class="legal-meta"><span>苏元嘉（sqminus）</span><span>伦敦</span><span>2026 年 12 月 12 日</span></div>
+
+          <h2 id="rack">在深蹲架旁边</h2>
+          <p>我一周练四次。站在架子前，我只要两样东西：上次的重量和次数，还有一个计时器。就这两样。</p>
+          <p>练完就不一样了。我希望这份记录是一个普通文件，能在笔记里打开，也能随手丢给这个月在用的那个模型。</p>
+
+          <h2 id="v1">1.0 做了什么</h2>
+          <p>今年三月，我正在写一篇短文，讲训练数据为什么应该是纯文本。同时我给 Syntax 1.0 加了个 AI 教练：填 API key、选模型，然后问它你的深蹲该怎么练。功能是通的，流式输出也顺，提示词里带着你的历史。我当时还挺得意。</p>
+
+          <h2 id="gym">健身房给的答案</h2>
+          <p>然后我把它带进了健身房。</p>
+          <p>手上全是镁粉，心率 150，组间 90 秒，大半时间在喘气。没人会在这个窗口里往手机聊天框敲一整段话。我自己就不会。每次训练我都绕过那个标签页，而它还占着导航栏的位置，挤掉了我真正需要的组数列表。</p>
+          <p>r/ObsidianMD 上的人反复说同一件事：当场记录一慢，整套系统就散了。记组数就是当场记录，预算是两秒，不是两句话。</p>
+
+          <h2 id="desk">有用的对话在书桌前</h2>
+          <p>真正帮到我的那些对话，都发生在之后，在书桌前，在 Claude Code、Codex、Cursor 或者 ChatGPT 里。有键盘，有整块屏幕，手边还有别的笔记：Garmin 的睡眠数据、反复发作的伤病清单，以及装着这一切的 Obsidian 仓库。</p>
+          <p>App 里那个聊天框一样都没有。一个狭窄的输入框，一份孤立的数据。它是我生活里最不适合聊这件事的地方，而有一阵子，它是我自己的 App 唯一提供的地方。</p>
+
+          <h2 id="cut">我删掉了什么</h2>
+          <p>2.0 里，聊天标签页、API key 输入框、模型选择器，全删了。</p>
+          <p>剩下的是一个文件夹。在 <strong>设置 → 训练库</strong> 里选：手机本地目录、iCloud 云盘、Dropbox、Syncthing、Git，或者 Obsidian 仓库下的一个子目录。我自己用 <code>body/workout/syntax/</code>，靠 Obsidian Sync 在 iPhone、Android 手机和 Mac 之间同步。Syntax 只负责往里写文件。任何能读文件夹的东西，都能读我的训练。</p>
+
+          <h2 id="file">那个文件</h2>
+          <p>点 Finish，拿到的就是这个。这是真实格式，没有为了演示简化过：</p>
+          <div class="code">
+            <div class="code-bar"><span>workouts/2026-11-10_204301.workout.md</span><i></i></div>
+<pre><span class="h"># 2026-11-10 chest day</span>
+
+<span class="k">duration:</span> 57min
+<span class="k">source:</span> syntax
+
+<span class="h">## Bench Press</span>
+- 60kg × 5
+- 80kg × 5
+- 85kg × 4
+- 85kg × 3
+
+<span class="h">## Incline Bench Press</span>
+- 60kg × 8
+- 60kg × 6
+- 60kg × 5
+- 60kg × 5
+
+<span class="h">## cable triceps extension (rope)</span>
+- 21.25kg × 14
+- 25kg × 10
+- 25kg × 10
+
+<span class="d">---
+*syntax*</span></pre>
+          </div>
+          <p>一级标题写日期和名称，接几行 <code>key: value</code>，每个动作一个二级标题，每组一行。你能读，<code>grep</code> 能读，不挂任何工具的模型也能读。</p>
+
+          <h2 id="safety">没电也写不坏</h2>
+          <p>每次写入都是原子的：先写临时文件，再整体改名替换。网盘客户端永远抓不到半截文件，Git 也不会提交半截记录。</p>
+          <p>训练进行中，文件里带 <code>status: in-progress</code>。万一 iOS 在组间把 App 杀掉，重新打开，已记的每一组都还在。点 Finish 之前，历史列表不显示它。</p>
+
+          <h2 id="next">让课表回到健身房</h2>
+          <p>删掉聊天框不代表把模型赶走，只是把交接挪进了文件。</p>
+          <p>书桌前的 AI 往 <code>next.md</code> 里写：</p>
+          <div class="code">
+            <div class="code-bar"><span>next.md</span><i></i></div>
+<pre><span class="h"># Light Arms</span>
+
+<span class="k">note:</span> 昨天二头已做 3 组哑铃弯举，今天绳索弯举只做 2 组，从 12.5 kg 起。绳索下压用 17.5 kg，过头臂屈伸用 10 kg，均比上次轻。每组留 3-4 次余力，组间休 60-90 秒。
+<span class="k">scheduled:</span> 2026-12-11
+
+<span class="h">## Exercises</span>
+- cable triceps extension (rope) | 3×12-15 @ 17.5kg
+- Cable Curl | 2×12-15 @ 12.5kg
+- Overhead Tricep Extension | 2×12-15 @ 10kg</pre>
+          </div>
+          <p>这份文件会变成训练页顶部的 <strong>Up Next</strong> 卡片。我点一下就开练。点 Finish 之后，Syntax 把这次训练归档进 <code>workouts/</code> 并清空 <code>next.md</code>，AI 下次读的时候就知道这节课练完了。</p>
+          <p>另外还有 <code>coach.md</code>：目标、我这家健身房实际有的器械、反复发作的那几处伤。这份是我手写的，情况有变就改一改。下个月换模型的迁移成本是零，新模型读的是同一个文件夹。</p>
+
+          <h2 id="core">底下只有一套内核</h2>
+          <p>解析、编辑、校验和算数都由一个 Rust 库完成：<a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a>，<code>MIT OR Apache-2.0</code> 双许可。UniFFI 把它编成 Swift 进 SwiftUI 写的 iOS App，编成 Kotlin 进 Jetpack Compose 写的 Android App。<code>syntax</code> 命令行工具和 <code>syntax mcp</code>（23 个本地 stdio MCP 工具）跑的是同一套 crate；另外还有一份 <a href="../skill/SKILL.md"><code>SKILL.md</code></a>，给那些宁愿读说明也不想调工具的 AI。</p>
+          <p>里面也带 Strong 和 Hevy 的 CSV 导入工具。Strong 自己的帮助文档写明，它导出的 CSV 没法再导回 Strong。我用这个导入工具把 2018 年 3 月以来 1,322 次训练记录搬成了校验过的 Markdown。这才是我在意的那个测试：如果连自己的历史都没法从别人的 App 里取出来变成文件，这个 App 也就不用写了。</p>
+          <p>虽然 Markdown 格式、<code>syntax-workout-sdk</code>、<code>syntax</code> CLI、<code>syntax mcp</code>、CSV 导入工具和 skills 都在 <code>MIT OR Apache-2.0</code> 协议下开源，iOS、iPadOS 和 Android 的客户端仓库是私有的，两边 App 都免费，不用注册账号，没有广告，也没有内购。</p>
+
+          <h2 id="details">做了什么，没做什么</h2>
+          <p>健身房里：上次的重量就摆在每组旁边，点一下记完，休息计时跑在 iOS 实时活动和灵动岛里。训练会写进 Apple Health 和 Android Health Connect。组类型支持杠铃、自重和计时，跑步、划船机和推雪橇还支持距离与配速。四套配色：Contrast、Mono、Paper、Slate。</p>
+          <p>故意没做的：没有 Apple Watch App，没有社区动态，没有内置 AI 聊天，不用注册账号，也没有我托管的云同步。</p>
+
+          <h2 id="price">价格</h2>
+          <p>今天所有功能在 iPhone、iPad 和 Android 上都免费。没有广告，没有付费墙，没有内购。</p>
+          <p>我不会说「永久免费」。我现在一台服务器都没有，这才是多一个用户边际成本为零的唯一原因。如果以后真做了需要服务器的东西并且收费，它不会锁住你本地的文件，也不会把今天能用的功能变成付费项。</p>
+
+          <p class="small" style="margin-top:44px">苏元嘉（sqminus）· 伦敦 · <a href="https://apps.apple.com/app/syntax-fitness/id6759859329">App Store</a> · <a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">Android 安装包（v2.0.1）</a> · <a href="plain-text-fitness.html">文件格式说明</a> · <a href="ai-coach.html">AI 接入</a> · <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub 上的 SDK</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing drafting" id="download">
+      <div class="wrap">
+        <img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
+        <h2 class="title">今天这场，先记成一个文件。</h2>
+        <p class="lede">iPhone、iPad 与 Android 均免费，无需账号。</p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a>
+          <a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk"><span><small>下载</small> <b>Android APK</b></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="页脚"><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">纯文本格式</a><a href="build.html">构建</a><a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
