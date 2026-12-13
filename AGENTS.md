@@ -8,8 +8,8 @@
 
 ## Verification Tiers
 
-- **L0 (Inner loop, `<5s`):** `node --check site.js` + verify edited HTML/links/assets exist locally
-- **L1 (PR gate, `<2m`):** Local static preview (`python3 -m http.server 4173`) checking desktop + mobile viewport, EN/`zh/` parity, `sitemap.xml` / JSON-LD / broken asset links
+- **L0 (Inner loop, `<5s`):** `python3 scripts/check_site.py` (`node --check site.js`, HTML/format lint, internal links, sitemap and JSON-LD) and `python3 scripts/run_checks.py`
+- **L1 (PR gate, `<2m`):** Local static preview (`python3 -m http.server 4173`) checking desktop + mobile viewport, EN/`zh/` parity, `sitemap.xml` / JSON-LD / broken asset links. GitHub Actions job `build` runs the L0 commands on every pull request.
 - **L2 (Release gate):** Live GitHub Pages smoke check after human merges to `main`
 
 ## Protected Areas & Redlines
