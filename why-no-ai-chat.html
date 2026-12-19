@@ -204,17 +204,17 @@
           <h2 id="core">One core underneath</h2>
           <p>One Rust library does the parsing, editing, validation, and math: <a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a>, dual-licensed <code>MIT OR Apache-2.0</code>. UniFFI compiles it into Swift for the SwiftUI iOS app and Kotlin for the Jetpack Compose Android app. The same crates back the <code>syntax</code> CLI and <code>syntax mcp</code>, which exposes 23 local stdio MCP tools, plus a <a href="skill/SKILL.md"><code>SKILL.md</code></a> for agents that would rather read instructions than call tools.</p>
           <p>It also ships a Strong and Hevy CSV importer. Strong's own help docs note that a CSV it exports cannot be imported back into Strong. I used the importer to move 1,322 of my own workouts, going back to March 2018, into validated Markdown. That was the test I cared about. If I could not get my own history out of somebody else's app and into files, there was no point writing this one.</p>
-          <p>While the Markdown format, <code>syntax-workout-sdk</code>, the <code>syntax</code> CLI, <code>syntax mcp</code>, the CSV importer, and the skills are open source under <code>MIT OR Apache-2.0</code>, the iOS, iPadOS, and Android UI repository is private, and the apps are free with no account, no ads, and no in-app purchases.</p>
+          <p>While the Markdown format, <code>syntax-workout-sdk</code>, the <code>syntax</code> CLI, <code>syntax mcp</code>, the CSV importer, and the skills are open source under <code>MIT OR Apache-2.0</code>, the iOS, iPadOS, and Android UI repository is private. The apps are free to use with no account and no ads, and Syntax Pro is an optional upgrade.</p>
 
           <h2 id="details">What it does and skips</h2>
           <p>In the gym: previous weights sit beside each set, one tap logs it, and the rest timer runs as an iOS Live Activity and in the Dynamic Island. Sessions go to Apple Health and Android Health Connect. Sets can be barbell, bodyweight, or timed, and distance and pace are there for runs, ergs, and sleds. Four palettes: Contrast, Mono, Paper, Slate.</p>
           <p>Missing on purpose: no Apple Watch app, no social feed, no built-in AI chat, no account, no hosted sync.</p>
 
           <h2 id="price">What it costs</h2>
-          <p>Every feature is free today on iPhone, iPad, and Android. No ads, no paywall, no in-app purchases.</p>
-          <p>I am not going to tell you it is free forever. I run zero servers right now, which is the only reason the marginal cost of another user is zero. If I ever build something server-backed and charge for it, it will not lock your local files, and it will not gate anything that works today.</p>
+          <p>The core app is free on iPhone, iPad, and Android: logging, the last 90 days of history, PRs, the plate calculator, share cards, and every file, CLI, and MCP feature. No account, no ads.</p>
+          <p>Syntax Pro is the paid part. It adds the history view beyond 90 days, Stats, per-exercise progression curves, and extra palettes, for $1.99 / £1.99 a month, $9.99 / £9.99 a year (both auto-renewing subscriptions), or $19.99 / £19.99 once for lifetime access. I still run zero servers. Pro does not lock your local files. Workouts older than 90 days stay in your Markdown folder, and any AI you point at it can still read them.</p>
 
-          <p class="small" style="margin-top:44px">Yuanjia Su (sqminus) · London · <a href="https://apps.apple.com/app/syntax-fitness/id6759859329">App Store</a> · <a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">Android APK (v2.0.1)</a> · <a href="plain-text-fitness.html">The file format</a> · <a href="ai-coach.html">Connect your AI</a> · <a href="https://github.com/sqminus/syntax-workout-sdk">SDK on GitHub</a></p>
+          <p class="small" style="margin-top:44px">Yuanjia Su (sqminus) · London · <a href="https://apps.apple.com/app/syntax-fitness/id6759859329">App Store</a> · <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">Android APK (v2.0.1)</a> · <a href="plain-text-fitness.html">The file format</a> · <a href="ai-coach.html">Connect your AI</a> · <a href="https://github.com/sqminus/syntax-workout-sdk">SDK on GitHub</a></p>
         </div>
       </div>
     </section>
@@ -226,7 +226,7 @@
         <p class="lede">Free on iPhone, iPad, and Android. No account.</p>
         <div class="stores">
           <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-          <a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk"><span><small>Download</small> <b>Android APK</b></span></a>
+          <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk"><span><small>Download</small> <b>Android APK</b></span></a>
         </div>
       </div>
     </section>

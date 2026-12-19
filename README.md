@@ -1,6 +1,6 @@
 # syntax.fitness
 
-Marketing site for **Syntax**: a fast, free workout logger for iOS, iPadOS and Android, built on an open-source Rust core. Every workout is saved as plain Markdown, so you can bring your own AI agent (Claude, ChatGPT, Codex, Cursor or any MCP client) as your coach.
+Marketing site for **Syntax**: a fast workout logger for iOS, iPadOS and Android, built on an open-source Rust core. The core app is free; `Syntax Pro` is an optional paid upgrade. Every workout is saved as plain Markdown, so you can bring your own AI agent (Claude, ChatGPT, Codex, Cursor or any MCP client) as your coach.
 
 Live at [syntax.fitness](https://syntax.fitness) (GitHub Pages).
 
@@ -49,4 +49,4 @@ App screenshots come from `syntax-marketing-assets/snapshots`. They are resized 
 
 Site content © 2026 Syntax.
 
-The Markdown file format, the shared Rust engine ([`syntax-workout-sdk`](https://github.com/sqminus/syntax-workout-sdk)), the `syntax` CLI, `syntax mcp`, and the agent skill files are open source under `MIT OR Apache-2.0`. The official iOS and Android apps are free to use (no account, no ads, no in-app purchases) and run on that same Rust core, but the mobile app repository itself is private. The Syntax name, wordmark, bionic-arm emblem, and app icons are trademarks.
+The Markdown file format, the shared Rust engine ([`syntax-workout-sdk`](https://github.com/sqminus/syntax-workout-sdk)), the `syntax` CLI, `syntax mcp`, and the agent skill files are open source under `MIT OR Apache-2.0`. The official iOS and Android apps run on that same Rust core. The core app is free (no account, no ads), and `Syntax Pro` is an optional in-app purchase ($1.99/month, $9.99/year, or $19.99 lifetime; same in GBP). The mobile app repository itself is private. The Syntax name, wordmark, bionic-arm emblem, and app icons are trademarks.

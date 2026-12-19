@@ -204,17 +204,17 @@
           <h2 id="core">底下只有一套内核</h2>
           <p>解析、编辑、校验和算数都由一个 Rust 库完成：<a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a>，<code>MIT OR Apache-2.0</code> 双许可。UniFFI 把它编成 Swift 进 SwiftUI 写的 iOS App，编成 Kotlin 进 Jetpack Compose 写的 Android App。<code>syntax</code> 命令行工具和 <code>syntax mcp</code>（23 个本地 stdio MCP 工具）跑的是同一套 crate；另外还有一份 <a href="../skill/SKILL.md"><code>SKILL.md</code></a>，给那些宁愿读说明也不想调工具的 AI。</p>
           <p>里面也带 Strong 和 Hevy 的 CSV 导入工具。Strong 自己的帮助文档写明，它导出的 CSV 没法再导回 Strong。我用这个导入工具把 2018 年 3 月以来 1,322 次训练记录搬成了校验过的 Markdown。这才是我在意的那个测试：如果连自己的历史都没法从别人的 App 里取出来变成文件，这个 App 也就不用写了。</p>
-          <p>虽然 Markdown 格式、<code>syntax-workout-sdk</code>、<code>syntax</code> CLI、<code>syntax mcp</code>、CSV 导入工具和 skills 都在 <code>MIT OR Apache-2.0</code> 协议下开源，iOS、iPadOS 和 Android 的客户端仓库是私有的，两边 App 都免费，不用注册账号，没有广告，也没有内购。</p>
+          <p>虽然 Markdown 格式、<code>syntax-workout-sdk</code>、<code>syntax</code> CLI、<code>syntax mcp</code>、CSV 导入工具和 skills 都在 <code>MIT OR Apache-2.0</code> 协议下开源，iOS、iPadOS 和 Android 的客户端仓库是私有的。App 免费使用，不用注册账号，没有广告；Syntax Pro 是可选的付费升级。</p>
 
           <h2 id="details">做了什么，没做什么</h2>
           <p>健身房里：上次的重量就摆在每组旁边，点一下记完，休息计时跑在 iOS 实时活动和灵动岛里。训练会写进 Apple Health 和 Android Health Connect。组类型支持杠铃、自重和计时，跑步、划船机和推雪橇还支持距离与配速。四套配色：Contrast、Mono、Paper、Slate。</p>
           <p>故意没做的：没有 Apple Watch App，没有社区动态，没有内置 AI 聊天，不用注册账号，也没有我托管的云同步。</p>
 
           <h2 id="price">价格</h2>
-          <p>今天所有功能在 iPhone、iPad 和 Android 上都免费。没有广告，没有付费墙，没有内购。</p>
-          <p>我不会说「永久免费」。我现在一台服务器都没有，这才是多一个用户边际成本为零的唯一原因。如果以后真做了需要服务器的东西并且收费，它不会锁住你本地的文件，也不会把今天能用的功能变成付费项。</p>
+          <p>核心功能在 iPhone、iPad 和 Android 上免费：记录训练、最近 90 天历史、PR、杠铃片计算器、分享卡片，以及全部文件、CLI 和 MCP 功能。不用注册，没有广告。</p>
+          <p>付费的部分是 Syntax Pro：90 天以前的历史界面、统计页、单个动作的进步曲线和额外配色，价格为每月 $1.99 / £1.99、每年 $9.99 / £9.99（均为自动续期订阅），或一次性买断 $19.99 / £19.99。我现在仍然一台服务器都没有。Pro 不会锁住你本地的文件，90 天以前的训练一直在你的 Markdown 文件夹里，你接入的任何 AI 照样能读。</p>
 
-          <p class="small" style="margin-top:44px">苏元嘉（sqminus）· 伦敦 · <a href="https://apps.apple.com/app/syntax-fitness/id6759859329">App Store</a> · <a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">Android 安装包（v2.0.1）</a> · <a href="plain-text-fitness.html">文件格式说明</a> · <a href="ai-coach.html">AI 接入</a> · <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub 上的 SDK</a></p>
+          <p class="small" style="margin-top:44px">苏元嘉（sqminus）· 伦敦 · <a href="https://apps.apple.com/app/syntax-fitness/id6759859329">App Store</a> · <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">Android 安装包（v2.0.1）</a> · <a href="plain-text-fitness.html">文件格式说明</a> · <a href="ai-coach.html">AI 接入</a> · <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub 上的 SDK</a></p>
         </div>
       </div>
     </section>
@@ -226,7 +226,7 @@
         <p class="lede">iPhone、iPad 与 Android 均免费，无需账号。</p>
         <div class="stores">
           <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a>
-          <a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk"><span><small>下载</small> <b>Android APK</b></span></a>
+          <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk"><span><small>下载</small> <b>Android APK</b></span></a>
         </div>
       </div>
     </section>
