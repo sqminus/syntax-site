@@ -122,13 +122,13 @@ export SYNTAX_VAULT="/path/to/your/vault"
   --exercise "Sled Push | 4×25m @ 152kg" \
   --exercise "Running | R1: 1km @ 4:30/km" --json
 ./target/release/syntax validate --strict --json</pre></div>
-          <p>在同一目录运行 <code>./target/release/syntax mcp</code>，即可提供 15 个工具（<code>syntax_summary</code>、<code>syntax_history</code>、<code>syntax_pr</code>、<code>syntax_next_set</code>、<code>syntax_validate</code> 等）给 Claude Desktop、Cursor、Codex 或 Claude Code：</p>
+          <p>在同一目录运行 <code>./target/release/syntax mcp</code>，即可提供 23 个工具（<code>syntax_summary</code>、<code>syntax_history</code>、<code>syntax_pr</code>、<code>syntax_next_set</code>、<code>syntax_validate</code> 等）给 Claude Desktop、Cursor、Codex 或 Claude Code：</p>
           <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">复制</button><pre>claude mcp add syntax \
   -e SYNTAX_VAULT="/path/to/your/vault" \
   -- "$(pwd)/target/release/syntax" mcp</pre></div>
 
           <h2 id="sdk">3. 开源 SDK —— 和官方 App 同一套内核</h2>
-          <p>SDK 采用 <code>MIT OR Apache-2.0</code> 双许可。公开发布的包包括 <a href="https://crates.io/crates/syntax-workout-core">crates.io 上的 Rust 包</a>、<a href="https://registry.npmjs.org/@syntax-workout%2Fsdk">npm 上的 Node.js 包</a>和 <a href="https://pypi.org/project/syntax-workout-sdk/">PyPI 上的 Python 包</a>。完整源码已在 <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub 开源</a>。</p>
+          <p>SDK 采用 <code>MIT OR Apache-2.0</code> 双许可。公开发布的包包括 <a href="https://crates.io/crates/syntax-workout-core">crates.io 上的 Rust 包</a>、<a href="https://www.npmjs.com/package/@syntax-workout/sdk">npm 上的 Node.js 包</a>和 <a href="https://pypi.org/project/syntax-workout-sdk/">PyPI 上的 Python 包</a>。完整源码已在 <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub 开源</a>。</p>
           <ul>
             <li><strong><code>syntax-workout-markdown</code></strong> —— 保留源码格式的 Markdown 解析与编辑器，自带 Swift / Kotlin 的 UniFFI 绑定，也是我们官方 iOS / Android App 正在运行的同一套内核。</li>
             <li><strong><code>syntax-workout-core</code></strong> —— 递归训练树模型（常规组、超级组、循环组、AMRAP/EMOM）与校验统计。</li>

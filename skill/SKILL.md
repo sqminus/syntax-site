@@ -30,8 +30,8 @@ syntax validate [--strict] --json
 syntax mcp
 ```
 
-- In MCP clients (Claude Desktop, Cursor, Codex, etc.), prefer the 15 `syntax_*` MCP tools over shelling out:
-  `syntax_summary`, `syntax_history`, `syntax_pr`, `syntax_exercises`, `syntax_exercises_add`, `syntax_exercises_remove`, `syntax_routine_list`, `syntax_routine_show`, `syntax_routine_set`, `syntax_routine_remove`, `syntax_validate`, `syntax_next_show`, `syntax_next_set`, `syntax_next_clear`, `syntax_coach_show`.
+- In MCP clients (Claude Desktop, Cursor, Codex, etc.), prefer the 23 `syntax_*` MCP tools over shelling out:
+  `syntax_summary`, `syntax_history`, `syntax_pr`, `syntax_exercises`, `syntax_exercises_add`, `syntax_exercises_remove`, `syntax_routine_list`, `syntax_routine_show`, `syntax_routine_set`, `syntax_routine_remove`, `syntax_validate`, `syntax_next_show`, `syntax_next_set`, `syntax_next_clear`, `syntax_goal_list`, `syntax_goal_show`, `syntax_goal_set`, `syntax_goal_remove`, `syntax_schedule_list`, `syntax_schedule_show`, `syntax_schedule_set`, `syntax_schedule_remove`, `syntax_coach_show`.
 - Set `SYNTAX_VAULT=/path/to/Syntax` (or pass `--vault /path/to/Syntax`).
 
 ## Vault Layout
