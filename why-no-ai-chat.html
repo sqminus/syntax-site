@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>I took the AI chat out of my workout app — Syntax</title>
+  <meta name="description" content="Version 1 of Syntax had an in-app AI coach with an API key field and a model picker. Version 2 has a folder of Markdown files instead. What the gym taught me about where the model conversation belongs.">
+  <link rel="canonical" href="https://syntax.fitness/why-no-ai-chat.html">
+  <link rel="alternate" hreflang="en" href="https://syntax.fitness/why-no-ai-chat.html">
+  <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/why-no-ai-chat.html">
+  <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/why-no-ai-chat.html">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://syntax.fitness/why-no-ai-chat.html">
+  <meta property="og:title" content="I took the AI chat out of my workout app — Syntax">
+  <meta property="og:description" content="Version 1 of Syntax had an in-app AI coach with an API key field and a model picker. Version 2 has a folder of Markdown files instead. What the gym taught me about where the model conversation belongs.">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="I took the AI chat out of my workout app — Syntax">
+  <meta name="twitter:description" content="Version 1 of Syntax had an in-app AI coach with an API key field and a model picker. Version 2 has a folder of Markdown files instead. What the gym taught me about where the model conversation belongs.">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
+
+  <link rel="icon" type="image/svg+xml" href="images/syntax-s-favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="site.js?v=7"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "I took the AI chat out of my workout app",
+  "description": "Version 1 of Syntax had an in-app AI coach with an API key field and a model picker. Version 2 has a folder of Markdown files instead. What the gym taught me about where the model conversation belongs.",
+  "url": "https://syntax.fitness/why-no-ai-chat.html",
+  "mainEntityOfPage": "https://syntax.fitness/why-no-ai-chat.html",
+  "inLanguage": "en",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "image": "https://syntax.fitness/images/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Yuanjia Su",
+    "alternateName": "sqminus",
+    "url": "https://github.com/sqminus"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/",
+    "logo": "https://syntax.fitness/images/favicon-192.png"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Syntax",
+        "item": "https://syntax.fitness/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "I took the AI chat out of my workout app",
+        "item": "https://syntax.fitness/why-no-ai-chat.html"
+      }
+    ]
+  }
+}
+  </script>
+</head>
+<body class="page-why-no-ai-chat">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><span>syntax</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain Text</a><a href="build.html">Build</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a class="nav-lang" href="zh/why-no-ai-chat.html" hreflang="zh" lang="zh-CN">中文</a></nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme"></button>
+        <a class="lang-switch" href="zh/why-no-ai-chat.html" hreflang="zh" lang="zh-CN" aria-label="切换到中文">中文</a>
+        <a class="nav-cta" href="index.html#download">Download</a>
+        <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head drafting">
+      <div class="wrap">
+        <h1 class="display">I took the AI chat out of my workout app</h1>
+        <p class="lede">Version 1 shipped with an in-app AI coach. You pasted an API key, picked a model, and asked it about your squat. In version 2 that tab is gone, and what replaced it is a folder.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two-col">
+        <aside>
+          <p class="toc-title">On this page</p>
+          <ul class="toc">
+            <li><a href="#rack">At the rack</a></li>
+            <li><a href="#v1">What version 1 did</a></li>
+            <li><a href="#gym">What the gym said</a></li>
+            <li><a href="#desk">The useful conversations</a></li>
+            <li><a href="#cut">What I deleted</a></li>
+            <li><a href="#file">The file</a></li>
+            <li><a href="#safety">Surviving a dead battery</a></li>
+            <li><a href="#next">Getting an agent back to the gym floor</a></li>
+            <li><a href="#core">One core underneath</a></li>
+            <li><a href="#details">What it does and skips</a></li>
+            <li><a href="#price">What it costs</a></li>
+          </ul>
+        </aside>
+        <div class="prose">
+          <div class="legal-meta"><span>Yuanjia Su (sqminus)</span><span>London</span><span>December 12, 2026</span></div>
+
+          <h2 id="rack">At the rack</h2>
+          <p>I lift four times a week. At the rack I want two things: the numbers from my last session, and a clock. That is the whole list.</p>
+          <p>Afterward I want something different. I want the log to be a plain file I can open in my notes, and hand to whichever model I happen to be using that month.</p>
+
+          <h2 id="v1">What version 1 did</h2>
+          <p>Back in March I was drafting a short note on why workout data should be plain text. Then I shipped v1 of Syntax with an in-app AI coach: paste an API key, pick a model, ask about your squat. It worked. The streaming was smooth, the prompt had your history in it, and I was pleased with myself.</p>
+
+          <h2 id="gym">What the gym said</h2>
+          <p>Then I used it in a gym.</p>
+          <p>Chalky hands. Heart rate at 150. Ninety seconds between sets, most of it spent breathing. Nobody is going to type a paragraph into a phone chatbox in that window. I did not. I watched myself skip the chat tab every single session while it sat in the tab bar taking up room I needed for the set list.</p>
+          <p>People on r/ObsidianMD keep saying the same thing about notes: if capture is slow in the moment, the whole system falls apart. Logging sets is capture. The budget is two seconds, not two sentences.</p>
+
+          <h2 id="desk">The useful conversations</h2>
+          <p>The model conversations that actually helped me happened later, at a desk, in Claude Code, Codex, Cursor, or ChatGPT. A real keyboard. A full screen. And the rest of my notes within reach: Garmin sleep data, a running list of injuries that keep coming back, the Obsidian vault where I keep all of it.</p>
+          <p>An in-app chatbox had none of that. It had a cramped prompt field and one isolated dataset. It was the worst place in my life to have the conversation, and for a while it was the only place my app offered.</p>
+
+          <h2 id="cut">What I deleted</h2>
+          <p>In v2 I removed the chat tab, the API key field, and the model picker.</p>
+          <p>What is left is a folder. You choose it in <strong>Settings → Vault</strong>: local storage on the phone, iCloud Drive, Dropbox, Syncthing, Git, or a subfolder of an Obsidian vault. Mine is <code>body/workout/syntax/</code>, synced with Obsidian Sync across an iPhone, an Android phone, and a Mac. Syntax writes files into it. Anything that can read a folder can read my training.</p>
+
+          <h2 id="file">The file</h2>
+          <p>Tap Finish and you get this. It is the real format, not a cleaned-up illustration:</p>
+          <div class="code">
+            <div class="code-bar"><span>workouts/2026-11-10_204301.workout.md</span><i></i></div>
+<pre><span class="h"># 2026-11-10 chest day</span>
+
+<span class="k">duration:</span> 57min
+<span class="k">source:</span> syntax
+
+<span class="h">## Bench Press</span>
+- 60kg × 5
+- 80kg × 5
+- 85kg × 4
+- 85kg × 3
+
+<span class="h">## Incline Bench Press</span>
+- 60kg × 8
+- 60kg × 6
+- 60kg × 5
+- 60kg × 5
+
+<span class="h">## cable triceps extension (rope)</span>
+- 21.25kg × 14
+- 25kg × 10
+- 25kg × 10
+
+<span class="d">---
+*syntax*</span></pre>
+          </div>
+          <p>A heading for the date and title, a few <code>key: value</code> lines, a heading per exercise, one bullet per set. You can read it, <code>grep</code> can read it, and so can a model with no tools attached.</p>
+
+          <h2 id="safety">Surviving a dead battery</h2>
+          <p>Every write is atomic. Syntax writes a temporary file, then renames it into place, so a sync client never catches a half-written workout and Git never commits one.</p>
+          <p>While a session is running, the file carries <code>status: in-progress</code>. If iOS kills the app between sets, you reopen it and every logged set is still there. History hides that file until you tap Finish.</p>
+
+          <h2 id="next">Getting an agent back to the gym floor</h2>
+          <p>Removing the chatbox did not cut the model out. It moved the handoff into files.</p>
+          <p>An agent at my desk writes <code>next.md</code>:</p>
+          <div class="code">
+            <div class="code-bar"><span>next.md</span><i></i></div>
+<pre><span class="h"># Light Arms</span>
+
+<span class="k">note:</span> Biceps already took 3 sets of dumbbell curls yesterday, so cable curls drop to 2 sets starting at 12.5 kg. Rope pushdown 17.5 kg and overhead extension 10 kg, both lighter than last time. Keep 3-4 reps in reserve, rest 60-90 seconds.
+<span class="k">scheduled:</span> 2026-12-11
+
+<span class="h">## Exercises</span>
+- cable triceps extension (rope) | 3×12-15 @ 17.5kg
+- Cable Curl | 2×12-15 @ 12.5kg
+- Overhead Tricep Extension | 2×12-15 @ 10kg</pre>
+          </div>
+          <p>That file shows up as the <strong>Up Next</strong> card at the top of the Train tab. I tap it and lift. When I tap Finish, Syntax archives the session into <code>workouts/</code> and clears <code>next.md</code>, so on its next read the agent can tell the session happened.</p>
+          <p>There is also <code>coach.md</code>: goals, the equipment my gym actually has, the injuries that keep coming back. I wrote it by hand and I edit it when something changes. Switching models next month costs nothing. The new one reads the same folder.</p>
+
+          <h2 id="core">One core underneath</h2>
+          <p>One Rust library does the parsing, editing, validation, and math: <a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a>, dual-licensed <code>MIT OR Apache-2.0</code>. UniFFI compiles it into Swift for the SwiftUI iOS app and Kotlin for the Jetpack Compose Android app. The same crates back the <code>syntax</code> CLI and <code>syntax mcp</code>, which exposes 23 local stdio MCP tools, plus a <a href="skill/SKILL.md"><code>SKILL.md</code></a> for agents that would rather read instructions than call tools.</p>
+          <p>It also ships a Strong and Hevy CSV importer. Strong's own help docs note that a CSV it exports cannot be imported back into Strong. I used the importer to move 1,322 of my own workouts, going back to March 2018, into validated Markdown. That was the test I cared about. If I could not get my own history out of somebody else's app and into files, there was no point writing this one.</p>
+          <p>While the Markdown format, <code>syntax-workout-sdk</code>, the <code>syntax</code> CLI, <code>syntax mcp</code>, the CSV importer, and the skills are open source under <code>MIT OR Apache-2.0</code>, the iOS, iPadOS, and Android UI repository is private. The apps are free to use with no account and no ads, and Syntax Pro is an optional upgrade.</p>
+
+          <h2 id="details">What it does and skips</h2>
+          <p>In the gym: previous weights sit beside each set, one tap logs it, and the rest timer runs as an iOS Live Activity and in the Dynamic Island. Sessions go to Apple Health and Android Health Connect. Sets can be barbell, bodyweight, or timed, and distance and pace are there for runs, ergs, and sleds. Four palettes: Contrast, Mono, Paper, Slate.</p>
+          <p>Missing on purpose: no Apple Watch app, no social feed, no built-in AI chat, no account, no hosted sync.</p>
+
+          <h2 id="price">What it costs</h2>
+          <p>The core app is free on iPhone, iPad, and Android: logging, the last 90 days of history, PRs, the plate calculator, share cards, and every file, CLI, and MCP feature. No account, no ads.</p>
+          <p>Syntax Pro is the paid part. It adds the history view beyond 90 days, Stats, per-exercise progression curves, and extra palettes, for $1.99 / £1.99 a month, $9.99 / £9.99 a year (both auto-renewing subscriptions), or $19.99 / £19.99 once for lifetime access. I still run zero servers. Pro does not lock your local files. Workouts older than 90 days stay in your Markdown folder, and any AI you point at it can still read them.</p>
+
+          <p class="small" style="margin-top:44px">Yuanjia Su (sqminus) · London · <a href="https://apps.apple.com/app/syntax-fitness/id6759859329">App Store</a> · <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">Android APK (v2.0.1)</a> · <a href="plain-text-fitness.html">The file format</a> · <a href="ai-coach.html">Connect your AI</a> · <a href="https://github.com/sqminus/syntax-workout-sdk">SDK on GitHub</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing drafting" id="download">
+      <div class="wrap">
+        <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
+        <h2 class="title">Log today's session as a file.</h2>
+        <p class="lede">Free on iPhone, iPad, and Android. No account.</p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk"><span><small>Download</small> <b>Android APK</b></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="Footer"><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain-Text Format</a><a href="build.html">Build</a><a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

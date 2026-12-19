@@ -87,7 +87,7 @@
     <section class="page-head drafting">
       <div class="wrap">
         <h1 class="display">Syntax 与 Strong、Hevy、Liftin'、Fitbod 及备忘录的对比。</h1>
-        <p class="lede">Strong、Hevy、Liftin' 和 Fitbod 都是打磨得很用心的好产品，适合不同的训练习惯。Syntax 只是走了另一条路：免费开源，把记录存成你自己的 Markdown（纯文本）文件，随时交给任何 AI 读。</p>
+        <p class="lede">Strong、Hevy、Liftin' 和 Fitbod 都是打磨得很用心的好产品，适合不同的训练习惯。Syntax 只是走了另一条路：核心功能免费，Markdown 格式、Rust SDK、CLI 与 MCP 服务开源，每次训练存成你自己的纯文本文件，随时交给任何 AI 读。</p>
       </div>
     </section>
 
@@ -100,14 +100,14 @@
               <tr><th scope="col"></th><th scope="col" class="us">Syntax</th><th scope="col">Strong</th><th scope="col">Hevy</th><th scope="col">Liftin'</th><th scope="col">Fitbod</th><th scope="col">备忘录</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">价格</th><td class="us">全功能免费，无广告</td><td>免费版 + 付费 Pro</td><td>免费版 + 付费 Pro</td><td>每月免费记录 5 次，可订阅或买断</td><td>免费试用，到期后订阅</td><td>免费</td></tr>
+              <tr><th scope="row">价格</th><td class="us">核心功能免费，无广告。可选 Syntax Pro：每月 $1.99、每年 $9.99 或买断 $19.99</td><td>免费版 + 付费 Pro</td><td>免费版 + 付费 Pro</td><td>每月免费记录 5 次，可订阅或买断</td><td>免费试用，到期后订阅</td><td>免费</td></tr>
               <tr><th scope="row">平台</th><td class="us">原生 iOS、iPadOS、Android</td><td>iPhone、Android、Apple Watch</td><td>iPhone、Android、网页、Apple Watch、Wear OS</td><td>iPhone、iPad、Mac、Apple Watch</td><td>iPhone、Android、Apple Watch、Wear OS</td><td>任意</td></tr>
               <tr><th scope="row">数据所有权</th><td class="us"><span class="yes">纯 Markdown 文件</span>，文件夹由你管理</td><td>App 数据库，可导 CSV</td><td>云端账号，可导 CSV</td><td>App 数据库，iCloud 同步</td><td>云端账号</td><td>纯文本，无结构</td></tr>
               <tr><th scope="row">AI 方式</th><td class="us"><span class="yes">自选 AI</span>，支持 Markdown、CLI 与 MCP</td><td>无官方 AI 接口</td><td>MCP、公开 API（Pro）与 Hevy Trainer（Pro）</td><td>MCP 及 ChatGPT、Claude 等 AI 连接器</td><td>内置训练生成</td><td>复制粘贴到对话</td></tr>
               <tr><th scope="row">需要账号</th><td class="us"><span class="yes">不需要</span></td><td>云同步需要</td><td>需要</td><td>Apple ID</td><td>需要</td><td>不需要</td></tr>
               <tr><th scope="row">动作库</th><td class="us">1,125 个内置，302 个 SVG 示意，可自定义</td><td>内置动作库</td><td>内置动作库</td><td>内置动作库</td><td>内置动作库</td><td>无</td></tr>
               <tr><th scope="row">实时活动与健康</th><td class="us">iOS 锁屏与灵动岛计时、Apple 健康、Health Connect</td><td>Apple 健康</td><td>实时活动、Apple 健康、Health Connect</td><td>实时活动、Apple 健康</td><td>Apple 健康、Health Connect</td><td>—</td></tr>
-              <tr><th scope="row">开源</th><td class="us"><span class="yes">Apache-2.0</span></td><td class="no-x">否</td><td class="no-x">否</td><td class="no-x">否</td><td class="no-x">否</td><td class="no-x">—</td></tr>
+              <tr><th scope="row">开源</th><td class="us"><span class="yes">格式、SDK、CLI 与 MCP（MIT / Apache-2.0）</span></td><td class="no-x">否</td><td class="no-x">否</td><td class="no-x">否</td><td class="no-x">否</td><td class="no-x">—</td></tr>
               <tr><th scope="row">统计与追踪</th><td class="us"><span class="yes">无</span></td><td>见其隐私政策</td><td>见其隐私政策</td><td>见其隐私政策</td><td>见其隐私政策</td><td>—</td></tr>
             </tbody>
           </table>
@@ -137,7 +137,7 @@
         </div>
         <div class="prose">
           <p>订阅会涨价，产品会改方向，服务也可能停服。几年的训练记录只存在别人公司的数据库里，总让人不够踏实。</p>
-          <p>Syntax 把每次训练存成普通的 <code>.workout.md</code> 文件，默认保存在本机，也可选用 iCloud 云盘或 Obsidian 文件夹。Syntax 免费开源，无需账号。授权 AI 客户端访问文件后，即可读取记录。想看细节，可以翻翻<a href="plain-text-fitness.html">纯文本格式</a>和<a href="ai-coach.html">AI 接入指南</a>。</p>
+          <p>Syntax 把每次训练存成普通的 <code>.workout.md</code> 文件，默认保存在本机，也可选用 iCloud 云盘或 Obsidian 文件夹。核心功能免费，无需账号；Markdown 格式、Rust SDK、<code>syntax</code> CLI 与 MCP 服务按 <code>MIT OR Apache-2.0</code> 开源。授权 AI 客户端访问文件后，即可读取记录。想看细节，可以翻翻<a href="plain-text-fitness.html">纯文本格式</a>和<a href="ai-coach.html">AI 接入指南</a>。</p>
         </div>
       </div>
     </section>
@@ -149,7 +149,7 @@
         <p class="lede">支持 iPhone、iPad 与 Android，免费下载，无需注册账号。</p>
         <div class="stores">
           <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a>
-          <a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk"><span><small>下载</small> <b>Android APK</b></span></a>
+          <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk"><span><small>下载</small> <b>Android APK</b></span></a>
         </div>
       </div>
     </section>

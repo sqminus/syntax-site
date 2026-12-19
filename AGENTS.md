@@ -16,5 +16,5 @@
 
 - Never commit secrets, `.env`, or unrelated personal data.
 - Never modify `CNAME`, `.well-known/`, DNS, or GitHub Pages deploy settings without explicit human approval.
-- Keep marketing claims, pricing, and feature copy strictly aligned with `brain/projects/syntax/spec.md` (Option C open-source protocol + free iOS/Android clients).
+- Keep marketing claims, pricing, and feature copy strictly aligned with `brain/projects/syntax/spec.md` (open-source SDK, CLI and MCP + free iOS/Android clients with optional paid `Syntax Pro`).
 - Never force-push `main`, bypass branch protection, or publish externally without human approval.
