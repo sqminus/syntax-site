@@ -134,6 +134,8 @@
           </ul>
           <p>Deleting a workout in Syntax can leave a hidden <code>.trash-…</code> file in the vault. To remove it permanently from the vault, delete the corresponding trash file with a file manager that can show hidden files. Uninstalling removes app-local storage. Delete separate copies from your chosen folder, sync service, backups, Apple Health, or Health Connect wherever they were saved. Revoking health permissions stops future writes and leaves existing records in the health app until you delete them there.</p>
 
+          <p><strong>Optional calendar events</strong> If you opt in to adding planned workouts to a calendar, your calendar provider and anyone with access to the event may see the workout title, time and full link, including the identifier after <code>#</code>. The browser omits that identifier when requesting <code>/share/start/</code>, and the page does not read it.</p>
+
           <h2 id="healthkit">Apple HealthKit (iOS &amp; iPadOS)</h2>
           <p>If enabled and authorized, Syntax uses write-only HealthKit access to save completed workouts to Apple Health. It writes workout sessions (activity type, start and end times, and duration) plus eligible distance samples for walking or running, cycling, and rowing where supported.</p>
           <p>Syntax writes these records on the device and does not read them back or send them to a Syntax server. Apple governs Apple Health iCloud sync and backup under its own privacy policy and your settings.</p>

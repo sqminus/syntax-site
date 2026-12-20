@@ -122,7 +122,7 @@ export SYNTAX_VAULT="/path/to/your/vault"
   --exercise "Sled Push | 4×25m @ 152kg" \
   --exercise "Running | R1: 1km @ 4:30/km" --json
 ./target/release/syntax validate --strict --json</pre></div>
-          <p>在同一目录运行 <code>./target/release/syntax mcp</code>，即可提供 23 个工具（<code>syntax_summary</code>、<code>syntax_history</code>、<code>syntax_pr</code>、<code>syntax_next_set</code>、<code>syntax_validate</code> 等）给 Claude Desktop、Cursor、Codex 或 Claude Code：</p>
+          <p>在同一目录运行 <code>./target/release/syntax mcp</code>，即可提供 24 个工具（<code>syntax_summary</code>、<code>syntax_history</code>、<code>syntax_pr</code>、<code>syntax_next_set</code>、<code>syntax_validate</code> 等）给 Claude Desktop、Cursor、Codex 或 Claude Code：</p>
           <div class="snippet" style="margin:18px 0"><button type="button" class="copy-btn" data-copy="@prev">复制</button><pre>claude mcp add syntax \
   -e SYNTAX_VAULT="/path/to/your/vault" \
   -- "$(pwd)/target/release/syntax" mcp</pre></div>

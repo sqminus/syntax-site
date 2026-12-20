@@ -150,11 +150,11 @@
       </div>
     </section>
 
-    <!-- 3. 底部唯一折叠抽屉：手动配置、CLI 与 23 个 MCP 工具 -->
+    <!-- 3. 底部唯一折叠抽屉：手动配置、CLI 与 24 个 MCP 工具 -->
     <section class="ref-section" id="manual">
       <div class="wrap">
         <details class="ref-drawer">
-          <summary>手动配置、CLI 命令与 23 个 MCP 工具</summary>
+          <summary>手动配置、CLI 命令与 24 个 MCP 工具</summary>
           <div class="ref-body">
             <p class="ref-subhead">按客户端手动配置</p>
             <p class="panel-note">配置 MCP 前，请将 Syntax CLI 加入 PATH，再把示例中的路径换成这台电脑可访问的训练库路径。SDK 仓库已<a href="https://github.com/sqminus/syntax-workout-sdk">在 GitHub 开源</a>，你可以<a href="build.html#cli">从源码构建 CLI</a>。</p>
@@ -228,15 +228,24 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
                   <tr><th><code>exercises [add | rm]</code></th><td>查看动作库或增删自定义动作</td></tr>
                   <tr><th><code>routine [list | show | set | rm]</code></th><td>管理 <code>programs/</code> 里的课表</td></tr>
                   <tr><th><code>next [show | set | clear]</code></th><td>读写 <code>next.md</code>（首页 Up Next）</td></tr>
+                  <tr><th><code>schedule [set | move]</code></th><td>按日期安排训练，按 ID 改期</td></tr>
                   <tr><th><code>coach show</code></th><td>读取 <code>coach.md</code> 训练档案</td></tr>
                   <tr><th><code>validate [--strict]</code></th><td>检查训练库文件格式</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <p class="ref-subhead">23 个 MCP 工具（让 AI 在本机安全读写训练库的接口）</p>
-            <div class="tool-chips" aria-label="23 个 MCP 工具">
-              <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_goal_list</code><code>syntax_goal_show</code><code>syntax_goal_set</code><code>syntax_goal_remove</code><code>syntax_schedule_list</code><code>syntax_schedule_show</code><code>syntax_schedule_set</code><code>syntax_schedule_remove</code><code>syntax_coach_show</code>
+            <p class="ref-subhead">24 个 MCP 工具（让 AI 在本机安全读写训练库的接口）</p>
+            <div class="tool-chips" aria-label="24 个 MCP 工具">
+              <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_goal_list</code><code>syntax_goal_show</code><code>syntax_goal_set</code><code>syntax_goal_remove</code><code>syntax_schedule_list</code><code>syntax_schedule_show</code><code>syntax_schedule_set</code><code>syntax_schedule_move</code><code>syntax_schedule_remove</code><code>syntax_coach_show</code>
+            </div>
+
+            <p class="ref-subhead">用 MCP 安排训练和改期</p>
+            <p>时间为当地时间，时长以分钟计。将 TOKEN 换成第一步返回的 ID。改期会保留时间和时长，目标日期必须空闲。</p>
+            <div class="snippet">
+<pre>syntax_schedule_set {"date":"2026-12-10","title":"Leg Day","start":"07:05","duration":65}
+syntax_schedule_set {"date":"2026-12-10","id":"TOKEN","start":"08:00"}
+syntax_schedule_move {"id":"TOKEN","date":"2026-12-11"}</pre>
             </div>
 
             <p class="small" style="margin-top:20px"><a href="../skill/SKILL.md">查看 SKILL.md 原文</a> · <a href="../skill/import-export/SKILL.md">CSV 导入导出 SKILL.md</a> · <a href="plain-text-fitness.html">纯文本格式说明</a></p>

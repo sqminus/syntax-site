@@ -154,7 +154,7 @@
     <section class="ref-section" id="manual">
       <div class="wrap">
         <details class="ref-drawer">
-          <summary>Manual setup, CLI &amp; 23 MCP tools</summary>
+          <summary>Manual setup, CLI &amp; 24 MCP tools</summary>
           <div class="ref-body">
             <p class="ref-subhead">Connect a client manually</p>
             <p class="panel-note">For MCP, add the Syntax CLI to your PATH and replace the example vault path with one your computer can access. The SDK repository is <a href="https://github.com/sqminus/syntax-workout-sdk">open on GitHub</a>, so you can <a href="build.html#cli">build the CLI from source</a>.</p>
@@ -228,15 +228,24 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
                   <tr><th><code>exercises [add | rm]</code></th><td>List catalog or add and remove custom exercises</td></tr>
                   <tr><th><code>routine [list | show | set | rm]</code></th><td>Manage saved routines in <code>programs/</code></td></tr>
                   <tr><th><code>next [show | set | clear]</code></th><td>Read or set the Up Next session in <code>next.md</code></td></tr>
+                  <tr><th><code>schedule [set | move]</code></th><td>Schedule by date or move a session by ID</td></tr>
                   <tr><th><code>coach show</code></th><td>Read your profile in <code>coach.md</code></td></tr>
                   <tr><th><code>validate [--strict]</code></th><td>Verify every file in your vault</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <p class="ref-subhead">23 MCP (Model Context Protocol) tools</p>
-            <div class="tool-chips" aria-label="23 MCP tools">
-              <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_goal_list</code><code>syntax_goal_show</code><code>syntax_goal_set</code><code>syntax_goal_remove</code><code>syntax_schedule_list</code><code>syntax_schedule_show</code><code>syntax_schedule_set</code><code>syntax_schedule_remove</code><code>syntax_coach_show</code>
+            <p class="ref-subhead">24 MCP (Model Context Protocol) tools</p>
+            <div class="tool-chips" aria-label="24 MCP tools">
+              <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_goal_list</code><code>syntax_goal_show</code><code>syntax_goal_set</code><code>syntax_goal_remove</code><code>syntax_schedule_list</code><code>syntax_schedule_show</code><code>syntax_schedule_set</code><code>syntax_schedule_move</code><code>syntax_schedule_remove</code><code>syntax_coach_show</code>
+            </div>
+
+            <p class="ref-subhead">Schedule and move a workout with MCP</p>
+            <p>Use local time and whole minutes. Replace TOKEN with the ID returned by the first call. Moving to an empty date keeps the start time and duration.</p>
+            <div class="snippet">
+<pre>syntax_schedule_set {"date":"2026-12-10","title":"Leg Day","start":"07:05","duration":65}
+syntax_schedule_set {"date":"2026-12-10","id":"TOKEN","start":"08:00"}
+syntax_schedule_move {"id":"TOKEN","date":"2026-12-11"}</pre>
             </div>
 
             <p class="small" style="margin-top:20px"><a href="skill/SKILL.md">Raw SKILL.md</a> · <a href="skill/import-export/SKILL.md">CSV Import &amp; Export SKILL.md</a> · <a href="plain-text-fitness.html">Plain-Text Format</a></p>
