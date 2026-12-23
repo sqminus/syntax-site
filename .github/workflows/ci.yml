@@ -16,7 +16,48 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Build, HTML/format lint, and internal links
-        run: python3 scripts/check_site.py
-      - name: Weed checks
-        run: python3 scripts/run_checks.py
+      - name: Source hygiene, syntax, links and weed checks
+        run: python3 scripts/check_slop.py
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_VERSION: "8.30.1"
+          GITLEAKS_ENABLE_COMMENTS: "false"
+
+  bombadil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Serve preview
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/ -o /dev/null
+      - uses: antithesishq/bombadil-action@v3
+        with:
+          driver: browser
+          version: "0.7.3"
+          origin: http://127.0.0.1:4173
+          specification: bombadil/specification.ts
+          time-limit: 60s
+          exit-on-violation: true
+          output-path: bombadil-trace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bombadil-trace
+          path: bombadil-trace/
+          if-no-files-found: error

@@ -18,3 +18,15 @@
 - Never modify `CNAME`, `.well-known/`, DNS, or GitHub Pages deploy settings without explicit human approval.
 - Keep marketing claims, pricing, and feature copy strictly aligned with `brain/projects/syntax/spec.md` (open-source SDK, CLI and MCP + free iOS/Android clients with optional paid `Syntax Pro`).
 - Never force-push `main`, bypass branch protection, or publish externally without human approval.
+
+## verify-syntax-site
+
+Run `python3 scripts/check_slop.py` for source hygiene and both L0 checks.
+Run `.agents/skills/verify-syntax-site/scripts/verify-syntax-site.sh` for Chromium L1.
+For manual runs use `V=.agents/skills/verify-syntax-site/scripts`, then
+`"$V/launch.sh"`, `"$V/doctor.sh"`, `"$V/drive.sh"` and `"$V/cleanup.sh"`.
+Keep screenshots and summary.json in the printed ignored evidence directory.
+Cursor and Claude link to the canonical skill under `.agents/skills/`.
+
+Apply `/maintain-verification-skill` whenever pages or journeys change.
+Update the feature maps and drive checks in the same change, then rerun both gates.
