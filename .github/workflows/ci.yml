@@ -16,8 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Source hygiene, syntax, links and weed checks
-        run: python3 scripts/check_slop.py
+      - name: Build, HTML/format lint, and internal links
+        run: python3 scripts/check_site.py
+      - name: Weed checks
+        run: python3 scripts/run_checks.py
 
   gitleaks:
     runs-on: ubuntu-latest

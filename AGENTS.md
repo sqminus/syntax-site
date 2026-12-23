@@ -21,7 +21,7 @@
 
 ## verify-syntax-site
 
-Run `python3 scripts/check_slop.py` for source hygiene and both L0 checks.
+Run both L0 checks: `python3 scripts/check_site.py` and `python3 scripts/run_checks.py`.
 Run `.agents/skills/verify-syntax-site/scripts/verify-syntax-site.sh` for Chromium L1.
 For manual runs use `V=.agents/skills/verify-syntax-site/scripts`, then
 `"$V/launch.sh"`, `"$V/doctor.sh"`, `"$V/drive.sh"` and `"$V/cleanup.sh"`.

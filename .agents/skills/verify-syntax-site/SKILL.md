@@ -8,7 +8,7 @@ Node and Python Playwright with Chromium. No editor integration is required.
 Use an existing environment or provision Playwright with
 `python3 -m pip install playwright` and `python3 -m playwright install chromium`.
 
-Run `python3 scripts/check_slop.py` and then
+Run `python3 scripts/check_site.py`, `python3 scripts/run_checks.py` and then
 `.agents/skills/verify-syntax-site/scripts/verify-syntax-site.sh`.
 The wrapper cleans up on exit. For individual steps set
 `V=.agents/skills/verify-syntax-site/scripts` and use one session per clone.
