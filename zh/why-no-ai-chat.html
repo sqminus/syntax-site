@@ -202,7 +202,7 @@
           <p>另外还有 <code>coach.md</code>：目标、我这家健身房实际有的器械、反复发作的那几处伤。这份是我手写的，情况有变就改一改。下个月换模型的迁移成本是零，新模型读的是同一个文件夹。</p>
 
           <h2 id="core">底下只有一套内核</h2>
-          <p>解析、编辑、校验和算数都由一个 Rust 库完成：<a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a>，<code>MIT OR Apache-2.0</code> 双许可。UniFFI 把它编成 Swift 进 SwiftUI 写的 iOS App，编成 Kotlin 进 Jetpack Compose 写的 Android App。<code>syntax</code> 命令行工具和 <code>syntax mcp</code>（23 个本地 stdio MCP 工具）跑的是同一套 crate；另外还有一份 <a href="../skill/SKILL.md"><code>SKILL.md</code></a>，给那些宁愿读说明也不想调工具的 AI。</p>
+          <p>解析、编辑、校验和算数都由一个 Rust 库完成：<a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a>，<code>MIT OR Apache-2.0</code> 双许可。UniFFI 把它编成 Swift 进 SwiftUI 写的 iOS App，编成 Kotlin 进 Jetpack Compose 写的 Android App。<code>syntax</code> 命令行工具和 <code>syntax mcp</code>（24 个本地 stdio MCP 工具）跑的是同一套 crate；另外还有一份 <a href="../skill/SKILL.md"><code>SKILL.md</code></a>，给那些宁愿读说明也不想调工具的 AI。</p>
           <p>里面也带 Strong 和 Hevy 的 CSV 导入工具。Strong 自己的帮助文档写明，它导出的 CSV 没法再导回 Strong。我用这个导入工具把 2018 年 3 月以来 1,322 次训练记录搬成了校验过的 Markdown。这才是我在意的那个测试：如果连自己的历史都没法从别人的 App 里取出来变成文件，这个 App 也就不用写了。</p>
           <p>虽然 Markdown 格式、<code>syntax-workout-sdk</code>、<code>syntax</code> CLI、<code>syntax mcp</code>、CSV 导入工具和 skills 都在 <code>MIT OR Apache-2.0</code> 协议下开源，iOS、iPadOS 和 Android 的客户端仓库是私有的。App 免费使用，不用注册账号，没有广告；Syntax Pro 是可选的付费升级。</p>
 

@@ -30,9 +30,29 @@ syntax validate [--strict] --json
 syntax mcp
 ```
 
-- In MCP clients (Claude Desktop, Cursor, Codex, etc.), prefer the 23 `syntax_*` MCP tools over shelling out:
-  `syntax_summary`, `syntax_history`, `syntax_pr`, `syntax_exercises`, `syntax_exercises_add`, `syntax_exercises_remove`, `syntax_routine_list`, `syntax_routine_show`, `syntax_routine_set`, `syntax_routine_remove`, `syntax_validate`, `syntax_next_show`, `syntax_next_set`, `syntax_next_clear`, `syntax_goal_list`, `syntax_goal_show`, `syntax_goal_set`, `syntax_goal_remove`, `syntax_schedule_list`, `syntax_schedule_show`, `syntax_schedule_set`, `syntax_schedule_remove`, `syntax_coach_show`.
+- In MCP clients (Claude Desktop, Cursor, Codex, etc.), prefer the 24 `syntax_*` MCP tools over shelling out:
+  `syntax_summary`, `syntax_history`, `syntax_pr`, `syntax_exercises`, `syntax_exercises_add`, `syntax_exercises_remove`, `syntax_routine_list`, `syntax_routine_show`, `syntax_routine_set`, `syntax_routine_remove`, `syntax_validate`, `syntax_next_show`, `syntax_next_set`, `syntax_next_clear`, `syntax_goal_list`, `syntax_goal_show`, `syntax_goal_set`, `syntax_goal_remove`, `syntax_schedule_list`, `syntax_schedule_show`, `syntax_schedule_set`, `syntax_schedule_move`, `syntax_schedule_remove`, `syntax_coach_show`.
 - Set `SYNTAX_VAULT=/path/to/Syntax` (or pass `--vault /path/to/Syntax`).
+
+## Schedule a session
+
+Use `syntax_schedule_set` by local date. New sessions require a title. Replace `TOKEN` below with the returned ID. Omitted fields stay unchanged.
+
+```text
+syntax_schedule_set {"date":"2026-12-10","title":"Leg Day","start":"07:05","duration":65}
+syntax_schedule_set {"date":"2026-12-10","id":"TOKEN","start":"08:00"}
+syntax_schedule_move {"id":"TOKEN","date":"2026-12-11"}
+syntax_schedule_set {"date":"2026-12-11","id":"TOKEN","status":"completed"}
+```
+
+Only mark a session completed after the athlete confirms it. Move by known ID to an unoccupied date. Keep the ID unchanged. Stop on parse errors or warnings.
+
+Optional fields are independent. Use local 24-hour `HH:MM` for `start`, 1–1440 whole minutes for `duration`, and 1–64 case-sensitive ASCII letters, digits, underscores or hyphens for a unique `id`. Unlike MCP, CLI creation without an ID leaves it unset.
+
+```bash
+syntax schedule set --date 2026-12-10 --title "Leg Day" --id Leg_42-a --start 07:05 --duration 65
+syntax schedule move --id Leg_42-a --date 2026-12-11
+```
 
 ## Vault Layout
 
@@ -41,6 +61,7 @@ syntax mcp
 ├── workouts/*.workout.md   # one file per completed session (append-only history)
 ├── programs/*.md           # reusable routines
 ├── next.md                 # next planned session (appears as Up Next in the app)
+├── schedule.md             # one planned session per local date
 ├── coach.md                # portable athlete profile (goals, injuries, equipment, schedule)
 ├── body.md                 # bodyweight and measurements
 └── exercises.json          # custom exercise catalog
