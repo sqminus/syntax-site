@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>FAQ — Syntax</title>
+  <title>FAQ: Syntax</title>
   <meta name="description" content="Find out what Syntax and Syntax Pro cost, how to install it, where your workouts are saved, and how to use the rest timer.">
   <link rel="canonical" href="https://syntax.fitness/faq.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/faq.html">
@@ -27,14 +27,13 @@
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
   <meta name="apple-itunes-app" content="app-id=6759859329">
 
-  <link rel="icon" type="image/svg+xml" href="images/syntax-s-favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="site.js?v=7"></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="site.js?v=9"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,18 +73,10 @@
     },
     {
       "@type": "Question",
-      "name": "Do I need an account?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Open Syntax, start a workout, and add your first exercise."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Is Syntax open source?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In part. The Markdown file format, the shared Rust parser and editor (syntax-workout-sdk), the syntax CLI, the syntax mcp server, the CSV importer, and the agent skill files are open source on GitHub under MIT OR Apache-2.0. The official iOS and Android apps run on that same Rust core. The core app is free with no account and no ads, and Syntax Pro is an optional in-app purchase. The mobile app repository itself is private. The Syntax name and logo are separate trademarks."
+        "text": "Yes. The iOS and Android apps (github.com/sqminus/syntax) are open source under Apache-2.0, and the Markdown format, Rust SDK (syntax-workout-sdk), syntax CLI, syntax mcp server, CSV importer, and agent skills are open source under MIT OR Apache-2.0. The core app is free with no account and no ads; Syntax Pro is an optional in-app purchase. The Syntax name and logo are separate trademarks."
       }
     },
     {
@@ -110,22 +101,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "On iPhone and iPad, pick the same iCloud Drive folder in Syntax Settings on each device. You can also use Obsidian Sync or Syncthing to sync your workout folder. To back it up, copy the whole folder."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What kind of file is a workout?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Each workout is a Markdown file. It’s plain text you can open in any text editor. See the file format guide for examples."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does Syntax have a built-in AI coach?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. You can share your workout files with an AI you already use. That service may charge separately."
       }
     },
     {
@@ -167,30 +142,6 @@
         "@type": "Answer",
         "text": "Yes. Syntax only sends finished workouts. In Syntax Settings, turn on Apple Health on iPhone or iPad, or Health Connect on Android. You can turn off access in your device settings."
       }
-    },
-    {
-      "@type": "Question",
-      "name": "How many exercises are included? Can I add my own?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Syntax comes with 1,125 exercises. Add your own when you need one."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I use pounds instead of kilograms?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Choose lb in Settings."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there an Apple Watch app?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Syntax is available on iPhone, iPad, and Android."
-      }
     }
   ]
 }
@@ -201,8 +152,9 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand" aria-label="Syntax"><span>syntax</span></a>
-      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain Text</a><a href="build.html">Build</a><a href="compare.html">Compare</a><a href="faq.html" aria-current="page">FAQ</a><a href="support.html">Support</a><a class="nav-lang" href="zh/faq.html" hreflang="zh" lang="zh-CN">中文</a></nav>
+      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="guide.html">Guide</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Format</a><a href="faq.html" aria-current="page">FAQ</a><a class="nav-lang" href="zh/faq.html" hreflang="zh" lang="zh-CN">中文</a></nav>
       <div class="nav-actions">
+        <a class="nav-gh" href="https://github.com/sqminus/syntax" target="_blank" rel="noopener" aria-label="GitHub" data-gh-stars="sqminus/syntax"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="nav-gh-count" hidden></span></a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme"></button>
         <a class="lang-switch" href="zh/faq.html" hreflang="zh" lang="zh-CN" aria-label="切换到中文">中文</a>
         <a class="nav-cta" href="index.html#download">Download</a>
@@ -215,7 +167,26 @@
     <section class="page-head drafting">
       <div class="wrap">
         <h1 class="display">Frequently asked questions</h1>
-        <p class="lede">Have another question? <a href="support.html">Write to me</a>.</p>
+        <p class="lede">Have another question? <a href="#support">Reach out below</a>.</p>
+      </div>
+    </section>
+
+    <section class="section tight" id="support">
+      <div class="wrap-narrow">
+        <div class="cards">
+          <a class="card" href="https://github.com/sqminus/syntax/issues" target="_blank" rel="noopener">
+            <span class="no">Public</span>
+            <h3>Open a GitHub issue</h3>
+            <p>Bug reports and feature requests. Leave out private data.</p>
+            <span class="go">github.com/sqminus/syntax/issues →</span>
+          </a>
+          <a class="card" href="mailto:support@syntax.fitness">
+            <span class="no">Private</span>
+            <h3>Send an email</h3>
+            <p>For private questions or feedback.</p>
+            <span class="go">support@syntax.fitness →</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -225,27 +196,23 @@
         <div class="faq">
           <details open>
             <summary>Is Syntax free?</summary>
-            <div class="answer"><p>Yes. The core app is free forever, with no account, no ads, and no forced login. Workout logging, the last 90 days of history, your PR list, the plate calculator, share cards, the default Mono palette, and full access to your Markdown files, iCloud or Android folders, the <code>syntax</code> CLI, the 24-tool MCP server, and <code>coach.md</code> are all free.</p><p>Workouts older than 90 days are never locked: they stay in your <code>.workout.md</code> files.</p></div>
+            <div class="answer"><p>Yes. Core logging, last 90 days of history, PR list, plate calculator, share cards, Mono palette, local/iCloud/Android Markdown vault, <code>syntax</code> CLI, 24-tool MCP server, and <code>coach.md</code> are free forever with no account or ads.</p><p>Workouts older than 90 days stay unlocked in your <code>.workout.md</code> files.</p></div>
           </details>
           <details id="pro">
             <summary>What is Syntax Pro?</summary>
-            <div class="answer"><p>Syntax Pro is an optional upgrade. It adds the history view beyond 90 days, Stats (heatmap, calendar, tonnage, and streaks), per-exercise progression curves and PR timelines, and the Paper, Contrast, and Slate palettes.</p><p>It costs $1.99 / £1.99 a month, $9.99 / £9.99 a year (both auto-renewing subscriptions), or $19.99 / £19.99 once for lifetime access. Subscriptions are managed and cancelled in your App Store or Google Play settings.</p></div>
+            <div class="answer"><p>Optional upgrade: history beyond 90 days, Stats (heatmap, calendar, tonnage, streaks), per-exercise progression curves and PR timelines, plus Paper, Contrast, and Slate palettes.</p><p>$1.99 / £1.99 monthly, $9.99 / £9.99 yearly (auto-renewing), or $19.99 / £19.99 lifetime. Manage subscriptions in App Store or Google Play settings.</p></div>
           </details>
           <details>
             <summary>Does Syntax Pro carry over between iPhone and Android?</summary>
-            <div class="answer"><p>No. Purchases are per store. Syntax has no accounts, so there is nothing that links an App Store purchase to a Google Play purchase. Syntax Pro bought on iPhone or iPad works on your Apple devices that use the same Apple ID, and Syntax Pro bought on Google Play works on Android devices signed in to the same Google account. Moving between Apple and Google means buying again. Your workout files move with you either way.</p></div>
+            <div class="answer"><p>No. Syntax has no accounts, so purchases stay per store (Apple ID for iOS/iPadOS, Google account for Android). Your Markdown files move freely between both.</p></div>
           </details>
           <details>
             <summary>Can I use Syntax on Android?</summary>
-            <div class="answer"><p>Yes. On Android 10 or later, <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">download the Syntax 2.0.1 APK</a>. See the <a href="https://github.com/sqminus/syntax-site/releases/tag/v2.0.1">GitHub release notes</a> for download details. On iPhone and iPad, get Syntax from the <a href="https://apps.apple.com/app/syntax-fitness/id6759859329">App Store</a>.</p></div>
-          </details>
-          <details>
-            <summary>Do I need an account?</summary>
-            <div class="answer"><p>No. Open Syntax, start a workout, and add your first exercise.</p></div>
+            <div class="answer"><p>Yes. Android 10+: <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">download Syntax 2.0.1 APK</a> (<a href="https://github.com/sqminus/syntax-site/releases/tag/v2.0.1">release notes</a>). iPhone and iPad: <a href="https://apps.apple.com/app/syntax-fitness/id6759859329">App Store</a>.</p></div>
           </details>
           <details>
             <summary>Is Syntax open source?</summary>
-            <div class="answer"><p>In part. The Markdown file format, the shared Rust parser and editor (<a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a>), the <code>syntax</code> CLI, the <code>syntax mcp</code> server, the CSV importer, and the <a href="skill/SKILL.md">agent skill files</a> are open source on GitHub under <code>MIT OR Apache-2.0</code>.</p><p>The official iOS and Android apps run on that same Rust core. The core app is free with no account and no ads, and Syntax Pro is an optional in-app purchase. The mobile app repository itself is private. The Syntax name and logo are separate trademarks.</p></div>
+            <div class="answer"><p>Yes. The iOS and Android apps (<a href="https://github.com/sqminus/syntax"><code>syntax</code></a>) are open source under <code>Apache-2.0</code>. The Markdown format, Rust SDK (<a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a>), <code>syntax</code> CLI, <code>syntax mcp</code>, CSV importer, and <a href="skill/SKILL.md">agent skills</a> are open source under <code>MIT OR Apache-2.0</code>. Name and logo are separate trademarks.</p></div>
           </details>
         </div>
 
@@ -263,18 +230,10 @@
             <summary>How do I sync between devices or back up?</summary>
             <div class="answer"><p>On iPhone and iPad, pick the same iCloud Drive folder in Syntax Settings on each device. You can also use Obsidian Sync or Syncthing to sync your workout folder. To back it up, copy the whole folder.</p></div>
           </details>
-          <details>
-            <summary>What kind of file is a workout?</summary>
-            <div class="answer"><p>Each workout is a Markdown file. It’s plain text you can open in any text editor. See <a href="plain-text-fitness.html">the file format guide</a> for examples.</p></div>
-          </details>
         </div>
 
         <h2 class="faq-group">Using AI</h2>
         <div class="faq">
-          <details>
-            <summary>Does Syntax have a built-in AI coach?</summary>
-            <div class="answer"><p>No. You can share your workout files with an AI you already use. That service may charge separately.</p></div>
-          </details>
           <details>
             <summary>How do I share workouts with my AI?</summary>
             <div class="answer"><p>Share a workout file with Claude or ChatGPT, or open the workout folder in Codex or Cursor. The <a href="ai-coach.html">AI guide</a> shows how to set it up.</p></div>
@@ -299,30 +258,6 @@
             <summary>Does Syntax work with Apple Health and Health Connect?</summary>
             <div class="answer"><p>Yes. Syntax only sends finished workouts. In Syntax Settings, turn on Apple Health on iPhone or iPad, or Health Connect on Android. You can turn off access in your device settings.</p></div>
           </details>
-          <details>
-            <summary>How many exercises are included? Can I add my own?</summary>
-            <div class="answer"><p>Syntax comes with 1,125 exercises. Add your own when you need one.</p></div>
-          </details>
-          <details>
-            <summary>Can I use pounds instead of kilograms?</summary>
-            <div class="answer"><p>Yes. Choose lb in Settings.</p></div>
-          </details>
-          <details>
-            <summary>Is there an Apple Watch app?</summary>
-            <div class="answer"><p>No. Syntax is available on iPhone, iPad, and Android.</p></div>
-          </details>
-        </div>
-</div>
-    </section>
-
-    <section class="closing drafting" id="download">
-      <div class="wrap">
-        <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
-        <h2 class="title">Download Syntax</h2>
-        <p class="lede">Free to use on iPhone, iPad, and Android.</p>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-          <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk"><span><small>Download</small> <b>Android APK</b></span></a>
         </div>
       </div>
     </section>
@@ -331,7 +266,7 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <span>© 2026 Syntax</span>
-      <nav class="footer-links" aria-label="Footer"><a href="compare.html">Compare</a><a href="faq.html" aria-current="page">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain-Text Format</a><a href="build.html">Build</a><a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a></nav>
+      <nav class="footer-links" aria-label="Footer"><a href="guide.html">Guide</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Format</a><a href="compare.html">Compare</a><a href="faq.html" aria-current="page">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/sqminus/syntax">GitHub</a></nav>
     </div>
   </footer>
 </body>

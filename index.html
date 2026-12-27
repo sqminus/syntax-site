@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Syntax — A plain-text workout log</title>
-  <meta name="description" content="A plain-text workout log. One tap to log each set; every session saves as a Markdown file in your own folder, ready for your notes or AI.">
+  <title>Syntax: A plain-text workout log</title>
+  <meta name="description" content="Pick a local vault folder. Let your AI write next.md. Log each set in Syntax, then hand the Markdown log back so your AI updates the next session.">
   <link rel="canonical" href="https://syntax.fitness/">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/">
@@ -27,14 +27,13 @@
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
   <meta name="apple-itunes-app" content="app-id=6759859329">
 
-  <link rel="icon" type="image/svg+xml" href="images/syntax-s-favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="site.js?v=7"></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="site.js?v=9"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -78,8 +77,9 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand" aria-label="Syntax"><span>syntax</span></a>
-      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain Text</a><a href="build.html">Build</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a class="nav-lang" href="zh/index.html" hreflang="zh" lang="zh-CN">中文</a></nav>
+      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="guide.html">Guide</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Format</a><a href="faq.html">FAQ</a><a class="nav-lang" href="zh/index.html" hreflang="zh" lang="zh-CN">中文</a></nav>
       <div class="nav-actions">
+        <a class="nav-gh" href="https://github.com/sqminus/syntax" target="_blank" rel="noopener" aria-label="GitHub" data-gh-stars="sqminus/syntax"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="nav-gh-count" hidden></span></a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme"></button>
         <a class="lang-switch" href="zh/index.html" hreflang="zh" lang="zh-CN" aria-label="切换到中文">中文</a>
         <a class="nav-cta" href="index.html#download">Download</a>
@@ -93,10 +93,13 @@
     <section class="hero">
       <div class="wrap hero-center">
         <h1 class="monument">A plain-text workout log.</h1>
-        <p class="lede">Last session sits beside each set. One tap logs it. When you finish, the workout is a Markdown file your notes or AI can read.</p>
+        <p class="lede">Pick a vault folder. Let your AI write <code>next.md</code>. Log sets in Syntax, then hand the Markdown log back to update the next session.</p>
         <div class="hero-cta">
-          <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-          <p class="hero-alt"><!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">Also on Android (APK)</a> <span aria-hidden="true">·</span> Free, no account</p>
+          <div class="hero-cta-row">
+            <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+            <a class="btn-gh" href="https://github.com/sqminus/syntax" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>View on GitHub</span></a>
+          </div>
+          <p class="hero-alt"><!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">Also on Android (APK)</a> <span aria-hidden="true">·</span> Free, no account <span aria-hidden="true">·</span> <a href="guide.html">Read the 2-minute tutorial</a></p>
         </div>
       </div>
       <div class="wrap" style="margin-top:48px">
@@ -109,10 +112,6 @@
             data-poster-light="images/poster-guide-light-en.png"
             data-poster-dark="images/poster-launch-dark-en.png"></video>
         </div>
-        <div class="video-caption">
-          <span>01 Settings → Vault (Obsidian / iCloud / Dropbox) · 02 AI writes <code>next.md</code> · 03 Tap Up Next &amp; lift</span>
-          <a href="ai-coach.html">Connect your AI →</a>
-        </div>
       </div>
     </section>
 
@@ -123,8 +122,8 @@
           <div>
             <h2 class="act-title">During the session.</h2>
             <div class="prose-human">
-              <p>The last weights and reps are already next to the set. Check it off, leave the rest timer on the Lock Screen or in the Dynamic Island, and put the phone down.</p>
-              <p>Barbell, bodyweight, and timed work. Distance and pace too: runs, ergs, sleds.</p>
+              <p>Last session's weights and reps sit beside each set. Tap to log, leave the rest timer on the Lock Screen or Dynamic Island, and put the phone down.</p>
+              <p>Supports barbell, bodyweight, timed, distance, pace, and loaded carry sets.</p>
             </div>
             <div class="palette-dots">
               <span>Palettes:</span>
@@ -153,62 +152,33 @@
       <div class="wrap">
         <div class="act-split flip">
           <div>
-            <h2 class="act-title">A file when you are done.</h2>
+            <h2 class="act-title">A file when you finish.</h2>
             <div class="prose-human">
-              <p>Each workout is saved as <code>workouts/*.workout.md</code>. Open it in Obsidian, keep it in Git, or give it to Claude, ChatGPT, Codex, or Cursor.</p>
-              <p>A plan written to <code>next.md</code> appears at the top of Syntax as <strong>Up Next</strong>. The format is open, and so is the SDK.</p>
+              <p>Tapping <strong>Finish</strong> saves <code>workouts/YYYY-MM-DD_HHMMSS.workout.md</code> and clears <code>next.md</code>. Open the file in Obsidian, Git, Claude, ChatGPT, Codex, or Cursor.</p>
+              <p>Ask your AI to read that log and rewrite <code>next.md</code>. The updated plan loads into <strong>Up Next</strong>.</p>
             </div>
-            <p class="small" style="margin-top:26px"><a href="ai-coach.html">Connect your AI &amp; import Strong/Hevy CSV →</a> · <a href="plain-text-fitness.html">See the file format →</a></p>
+            <p class="small" style="margin-top:26px"><a href="plain-text-fitness.html">Markdown format reference</a></p>
           </div>
           <article class="note-card" aria-label="Chest Day">
-            <div class="note-date">Wednesday, December 2 · 42 min</div>
+            <div class="note-date">2026-12-02 · duration: 42min</div>
             <div class="note-title">Chest Day</div>
-            <div class="note-ex">Bench Press</div><div class="note-line"><span>60 kg × 10</span><em>Set 1</em></div><div class="note-line"><span>60 kg × 10</span><em>Set 2</em></div><div class="note-line"><span>60 kg × 10</span><em>Set 3</em></div><div class="note-ex">Incline Bench Press</div><div class="note-line"><span>60 kg × 9</span><em>Set 1</em></div><div class="note-line"><span>60 kg × 8</span><em>Set 2</em></div>
+            <div class="note-ex">Bench Press</div><div class="note-line"><span>60kg × 10</span><em>warmup</em></div><div class="note-line"><span>80kg × 5</span><em>@RPE8</em></div><div class="note-line"><span>80kg × 5</span><em>@RPE8.5</em></div><div class="note-ex">Incline Bench Press</div><div class="note-line"><span>55kg × 8</span><em>Set 1</em></div><div class="note-line"><span>55kg × 8</span><em>@RPE8</em></div>
             <div class="note-divider"></div>
-            <p class="note-foot"><span class="axis-dot"></span><span>Example workout</span></p>
+            <p class="note-foot"><span class="axis-dot"></span><span>Saved as workouts/2026-12-02_174012.workout.md</span></p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- III: Cross-platform sync -->
-    <section class="act" id="sync">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="act-title">Your folder.</h2>
-          <p class="lede">Choose it in <strong>Settings → Vault</strong>. On the phone, in iCloud Drive, in an Obsidian vault, or in Dropbox, Syncthing, or Git. iPhone, iPad, Android, and a desktop all read the same files. There is no Syntax account.</p>
-        </div>
-        <div class="cards three">
-          <div class="card">
-            <span class="no">Across platforms</span>
-            <h3>Obsidian Vault</h3>
-            <p>Point Syntax to a subfolder in your Obsidian vault (such as <code>body/workout/syntax</code>) and sync with Obsidian Sync or Git. Works across iPhone, Android, and desktop.</p>
-          </div>
-          <div class="card">
-            <span class="no">Apple devices</span>
-            <h3>iCloud Drive</h3>
-            <p>On iPhone and iPad, pick a folder in iCloud Drive in Settings. Finished workouts sync to your Mac so Obsidian, Claude, Codex, or ChatGPT can read them directly.</p>
-          </div>
-          <div class="card">
-            <span class="no">Any cloud or local</span>
-            <h3>Dropbox, Syncthing &amp; Git</h3>
-            <p>Use Dropbox, OneDrive, Syncthing, or Git—any folder reachable from the iOS Files app or Android’s folder picker. Plain files you can back up anywhere.</p>
-          </div>
-        </div>
-        <p class="small" style="margin-top:26px"><a href="plain-text-fitness.html#where">Read the cross-platform sync guide →</a></p>
-      </div>
-    </section>
-
-    <!-- IV -->
     <section class="act" id="built">
       <div class="wrap">
         <div class="founder-note">
           <h2 class="founder-title">Why I built this</h2>
           <div class="founder-body">
-            <p>I lift four times a week. At the rack I want the last session’s numbers, and a clock.</p>
-            <p>I want the log to be a file I can open in my notes afterward, and hand to whichever model I am using that month.</p>
+            <p>I lift four times a week. At the rack I want last session's numbers and a clock.</p>
+            <p>Afterward I want a plain-text file I can open in my notes and hand to whichever model I use that month.</p>
           </div>
-          <p class="small" style="margin-top:16px"><a href="why-no-ai-chat.html">Read the full note: Why I took the AI chat out →</a></p>
+          <p class="small" style="margin-top:16px"><a href="why-no-ai-chat.html">Read why I took the AI chat out</a></p>
           <div class="founder-sign">
             <span><strong>sqminus</strong></span>
             <span>Developer</span>
@@ -231,7 +201,7 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <span>© 2026 Syntax</span>
-      <nav class="footer-links" aria-label="Footer"><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain-Text Format</a><a href="build.html">Build</a><a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a></nav>
+      <nav class="footer-links" aria-label="Footer"><a href="guide.html">Guide</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Format</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/sqminus/syntax">GitHub</a></nav>
     </div>
   </footer>
 </body>

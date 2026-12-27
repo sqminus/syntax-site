@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Syntax — 纯文本训练日志</title>
-  <meta name="description" content="一份纯文本的训练日志。点一下记一组，每次训练都存成你自己文件夹里的 Markdown，笔记软件和 AI 都能直接读。">
+  <title>Syntax: 纯文本训练日志</title>
+  <meta name="description" content="选一个本地训练库，让 AI 写好 next.md。在 Syntax 里逐组记完训练，再把 Markdown 记录交回给 AI 更新下次课表。">
   <link rel="canonical" href="https://syntax.fitness/zh/">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/">
@@ -27,14 +27,13 @@
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
   <meta name="apple-itunes-app" content="app-id=6759859329">
 
-  <link rel="icon" type="image/svg+xml" href="../images/syntax-s-favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=7">
-  <script src="../site.js?v=7"></script>
+  <link rel="stylesheet" href="../style.css?v=9">
+  <script src="../site.js?v=9"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -78,8 +77,9 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand" aria-label="Syntax"><span>syntax</span></a>
-      <nav class="nav-links" id="nav-links" aria-label="主导航"><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">纯文本</a><a href="build.html">构建</a><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a><a class="nav-lang" href="../index.html" hreflang="en" lang="en">EN</a></nav>
+      <nav class="nav-links" id="nav-links" aria-label="主导航"><a href="guide.html">上手指南</a><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">格式</a><a href="faq.html">常见问题</a><a class="nav-lang" href="../index.html" hreflang="en" lang="en">EN</a></nav>
       <div class="nav-actions">
+        <a class="nav-gh" href="https://github.com/sqminus/syntax" target="_blank" rel="noopener" aria-label="GitHub" data-gh-stars="sqminus/syntax"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="nav-gh-count" hidden></span></a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="主题"></button>
         <a class="lang-switch" href="../index.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
         <a class="nav-cta" href="index.html#download">下载</a>
@@ -92,11 +92,14 @@
     <!-- Hero -->
     <section class="hero">
       <div class="wrap hero-center">
-        <h1 class="monument">一份纯文本的训练日志。</h1>
-        <p class="lede">每组旁边是上次的数字，点一下就记下。练完就是你文件夹里的 Markdown，笔记软件和 AI 都能直接读。</p>
+        <h1 class="monument">纯文本训练日志。</h1>
+        <p class="lede">选一个训练库目录，让 AI 写好 <code>next.md</code>。在 Syntax 里记完训练，再把记录交回给 AI 更新下次课表。</p>
         <div class="hero-cta">
-          <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a>
-          <p class="hero-alt"><!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">也支持 Android (APK)</a> <span aria-hidden="true">·</span> 免费，无需注册</p>
+          <div class="hero-cta-row">
+            <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a>
+            <a class="btn-gh" href="https://github.com/sqminus/syntax" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>查看 GitHub 源码</span></a>
+          </div>
+          <p class="hero-alt"><!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk">也支持 Android (APK)</a> <span aria-hidden="true">·</span> 免费，无需注册 <span aria-hidden="true">·</span> <a href="guide.html">阅读 2 分钟上手教程</a></p>
         </div>
       </div>
       <div class="wrap" style="margin-top:48px">
@@ -109,10 +112,6 @@
             data-poster-light="../images/poster-guide-light-en.png"
             data-poster-dark="../images/poster-launch-dark-en.png"></video>
         </div>
-        <div class="video-caption">
-          <span>01 设置 → 训练库（Obsidian / iCloud / Dropbox）· 02 AI 写好 <code>next.md</code> · 03 打开 Up Next 直接开练</span>
-          <a href="ai-coach.html">接入你的 AI →</a>
-        </div>
       </div>
     </section>
 
@@ -123,8 +122,8 @@
           <div>
             <h2 class="act-title">训练的时候。</h2>
             <div class="prose-human">
-              <p>上一回的重量和次数已经写在这一组旁边。勾上，休息计时留在锁屏或灵动岛，手机放下。</p>
-              <p>杠铃、自重、计时都记。跑步、划船、雪橇的距离和配速也记。</p>
+              <p>上次重量和次数就在每组旁边。点一下记完，休息计时留在锁屏或灵动岛。</p>
+              <p>支持杠铃、自重、计时、距离配速与负重推拉。</p>
             </div>
             <div class="palette-dots">
               <span>配色：</span>
@@ -155,60 +154,31 @@
           <div>
             <h2 class="act-title">练完是一个文件。</h2>
             <div class="prose-human">
-              <p>每次训练存成 <code>workouts/*.workout.md</code>。在 Obsidian 里打开，放进 Git，或者交给 Claude、ChatGPT、Codex、Cursor。</p>
-              <p>下次的课如果写进 <code>next.md</code>，会显示在 Syntax 最上面，就是 <strong>Up Next</strong>。格式是开放的，SDK 也是。</p>
+              <p>点 <strong>完成</strong> 保存 <code>workouts/YYYY-MM-DD_HHMMSS.workout.md</code> 并清空 <code>next.md</code>。可用 Obsidian、Git、Claude、ChatGPT、Codex 或 Cursor 直接读取。</p>
+              <p>让 AI 读这份记录并重写 <code>next.md</code>，新课表会自动出现在 <strong>Up Next</strong>。</p>
             </div>
-            <p class="small" style="margin-top:26px"><a href="ai-coach.html">接入你的 AI 与 Strong/Hevy CSV 导入 →</a> · <a href="plain-text-fitness.html">查看纯文本格式 →</a></p>
+            <p class="small" style="margin-top:26px"><a href="plain-text-fitness.html">Markdown 格式参考</a></p>
           </div>
           <article class="note-card" aria-label="胸部训练日">
-            <div class="note-date">12 月 2 日 周三 · 42 分钟</div>
+            <div class="note-date">2026-12-02 · duration: 42min</div>
             <div class="note-title">胸部训练日</div>
-            <div class="note-ex">卧推</div><div class="note-line"><span>60 kg × 10</span><em>第 1 组</em></div><div class="note-line"><span>60 kg × 10</span><em>第 2 组</em></div><div class="note-line"><span>60 kg × 10</span><em>第 3 组</em></div><div class="note-ex">上斜卧推</div><div class="note-line"><span>60 kg × 9</span><em>第 1 组</em></div><div class="note-line"><span>60 kg × 8</span><em>第 2 组</em></div>
+            <div class="note-ex">Bench Press</div><div class="note-line"><span>60kg × 10</span><em>warmup</em></div><div class="note-line"><span>80kg × 5</span><em>@RPE8</em></div><div class="note-line"><span>80kg × 5</span><em>@RPE8.5</em></div><div class="note-ex">Incline Bench Press</div><div class="note-line"><span>55kg × 8</span><em>第 1 组</em></div><div class="note-line"><span>55kg × 8</span><em>@RPE8</em></div>
             <div class="note-divider"></div>
-            <p class="note-foot"><span class="axis-dot"></span><span>训练记录示例</span></p>
+            <p class="note-foot"><span class="axis-dot"></span><span>保存为 workouts/2026-12-02_174012.workout.md</span></p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- III: 跨平台数据管理 -->
-    <section class="act" id="sync">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="act-title">放在你的文件夹里。</h2>
-          <p class="lede">在 <strong>设置 → 训练库</strong> 里指定。手机本地、iCloud 云盘、Obsidian 库、Dropbox、Syncthing 或 Git 都可以。iPhone、iPad、Android 和电脑打开的是同一批文件，不用另注册 Syntax 账号。</p>
-        </div>
-        <div class="cards three">
-          <div class="card">
-            <span class="no">跨平台</span>
-            <h3>Obsidian 仓库</h3>
-            <p>把训练库指向 Obsidian 仓库里的子目录（比如 <code>body/workout/syntax</code>），用 Obsidian Sync 或 Git 同步。iPhone、Android 和电脑通用。</p>
-          </div>
-          <div class="card">
-            <span class="no">苹果设备</span>
-            <h3>iCloud 云盘</h3>
-            <p>在 iPhone 或 iPad 的设置里选一个 iCloud 云盘目录。练完自动同步到 Mac，Obsidian、Claude、Codex 或 ChatGPT 都能直接读。</p>
-          </div>
-          <div class="card">
-            <span class="no">任意网盘或本地</span>
-            <h3>Dropbox、Syncthing 与 Git</h3>
-            <p>Dropbox、OneDrive、Syncthing 或 Git 都可以——只要是 iOS「文件」App 或 Android 文件夹选择器能打开的目录就行，随时备份。</p>
-          </div>
-        </div>
-        <p class="small" style="margin-top:26px"><a href="plain-text-fitness.html#where">查看跨平台网盘同步指南 →</a></p>
-      </div>
-    </section>
-
-    <!-- IV -->
     <section class="act" id="built">
       <div class="wrap">
         <div class="founder-note">
           <h2 class="founder-title">为什么做</h2>
           <div class="founder-body">
-            <p>我一周练四次。在架子旁边，我要上次的数字，和还剩几秒。</p>
-            <p>记录我想留成文件：回家在笔记里打开，哪个月用哪个模型，就让它读这些文件、写下一次的课。</p>
+            <p>我一周练四次。在架子前，我只要上次的数字和计时器。</p>
+            <p>练完后，我要一个能在笔记里打开、交给任意模型读的纯文本文件。</p>
           </div>
-          <p class="small" style="margin-top:16px"><a href="why-no-ai-chat.html">阅读完整手记：为什么我把 AI 聊天框砍了 →</a></p>
+          <p class="small" style="margin-top:16px"><a href="why-no-ai-chat.html">阅读为什么我把 AI 聊天框砍了</a></p>
           <div class="founder-sign">
             <span><strong>sqminus</strong></span>
             <span>开发者</span>
@@ -231,7 +201,7 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <span>© 2026 Syntax</span>
-      <nav class="footer-links" aria-label="页脚"><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">纯文本格式</a><a href="build.html">构建</a><a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a></nav>
+      <nav class="footer-links" aria-label="页脚"><a href="guide.html">上手指南</a><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html">格式</a><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="https://github.com/sqminus/syntax">GitHub</a></nav>
     </div>
   </footer>
 </body>

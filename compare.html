@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Syntax vs Strong vs Hevy vs Liftin&#x27; vs Fitbod (2026) — Syntax</title>
+  <title>Syntax vs Strong, Hevy, Liftin&#x27;, and Fitbod (2026)</title>
   <meta name="description" content="A straightforward comparison of Syntax, Strong, Hevy, Liftin&#x27;, Fitbod, and a notes app across price, platforms, data ownership, AI support, and health integrations.">
   <link rel="canonical" href="https://syntax.fitness/compare.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/compare.html">
@@ -27,14 +27,13 @@
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
   <meta name="apple-itunes-app" content="app-id=6759859329">
 
-  <link rel="icon" type="image/svg+xml" href="images/syntax-s-favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="site.js?v=7"></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="site.js?v=9"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,8 +72,9 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand" aria-label="Syntax"><span>syntax</span></a>
-      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain Text</a><a href="build.html">Build</a><a href="compare.html" aria-current="page">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a class="nav-lang" href="zh/compare.html" hreflang="zh" lang="zh-CN">中文</a></nav>
+      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="guide.html">Guide</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Format</a><a href="faq.html">FAQ</a><a class="nav-lang" href="zh/compare.html" hreflang="zh" lang="zh-CN">中文</a></nav>
       <div class="nav-actions">
+        <a class="nav-gh" href="https://github.com/sqminus/syntax" target="_blank" rel="noopener" aria-label="GitHub" data-gh-stars="sqminus/syntax"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="nav-gh-count" hidden></span></a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme"></button>
         <a class="lang-switch" href="zh/compare.html" hreflang="zh" lang="zh-CN" aria-label="切换到中文">中文</a>
         <a class="nav-cta" href="index.html#download">Download</a>
@@ -87,7 +87,7 @@
     <section class="page-head drafting">
       <div class="wrap">
         <h1 class="display">How Syntax compares to other workout apps.</h1>
-        <p class="lede">Strong, Hevy, Liftin’, and Fitbod are all great apps. Syntax makes a different trade-off: the core app is free, its Markdown format, Rust SDK, CLI, and MCP server are open source, and every session lands as a plain text file you own.</p>
+        <p class="lede">Core app is free, no account. iOS and Android apps, Markdown format, Rust SDK, CLI, and MCP server are open source. Every session saves as a local Markdown file.</p>
       </div>
     </section>
 
@@ -105,48 +105,20 @@
               <tr><th scope="row">Data ownership</th><td class="us"><span class="yes">Plain Markdown files</span> in a folder you control</td><td>App database, CSV export</td><td>Cloud account, CSV export</td><td>App database, iCloud sync</td><td>Cloud account</td><td>Plain text, unstructured</td></tr>
               <tr><th scope="row">AI approach</th><td class="us"><span class="yes">Bring your own agent</span> via Markdown, CLI &amp; MCP</td><td>No official agent integration</td><td>MCP, public API (Pro) &amp; Hevy Trainer (Pro)</td><td>MCP and agent connectors (ChatGPT, Claude)</td><td>Built-in workout generation</td><td>Paste it into a chat</td></tr>
               <tr><th scope="row">Account required</th><td class="us"><span class="yes">No</span></td><td>For cloud sync</td><td>Yes</td><td>Uses your Apple ID</td><td>Yes</td><td>No</td></tr>
-              <tr><th scope="row">Exercise catalog</th><td class="us">1,125 built in, 302 SVG form guides, custom exercises</td><td>Built-in library</td><td>Built-in library</td><td>Built-in library</td><td>Built-in library</td><td>None</td></tr>
-              <tr><th scope="row">Live Activity &amp; health</th><td class="us">iOS Live Activities &amp; Dynamic Island rest timer, Apple Health, Health Connect</td><td>Apple Health</td><td>Live Activities, Apple Health, Health Connect</td><td>Live Activities, Apple Health</td><td>Apple Health, Health Connect</td><td>—</td></tr>
-              <tr><th scope="row">Open source</th><td class="us"><span class="yes">Format, SDK, CLI &amp; MCP (MIT / Apache-2.0)</span></td><td class="no-x">No</td><td class="no-x">No</td><td class="no-x">No</td><td class="no-x">No</td><td class="no-x">—</td></tr>
-              <tr><th scope="row">Analytics &amp; tracking</th><td class="us"><span class="yes">None</span></td><td>See their policy</td><td>See their policy</td><td>See their policy</td><td>See their policy</td><td>—</td></tr>
+              <tr><th scope="row">Live Activity &amp; health</th><td class="us">iOS Live Activities &amp; Dynamic Island rest timer, Apple Health, Health Connect</td><td>Apple Health</td><td>Live Activities, Apple Health, Health Connect</td><td>Live Activities, Apple Health</td><td>Apple Health, Health Connect</td><td>None</td></tr>
+              <tr><th scope="row">Open source</th><td class="us"><span class="yes">iOS &amp; Android apps (Apache-2.0); format, SDK, CLI &amp; MCP (MIT / Apache-2.0)</span></td><td class="no-x">No</td><td class="no-x">No</td><td class="no-x">No</td><td class="no-x">No</td><td class="no-x">No</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="small" style="margin-top:14px">Details for other apps come from their public store listings and websites as of December 2026 and may change. Spot anything out of date? Please <a href="https://github.com/sqminus/syntax-site/issues" target="_blank" rel="noopener">let me know on GitHub</a>.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <h2 class="title section-title">Which app fits you? A few honest notes.</h2>
-        <div class="cards three">
-          <div class="card"><span class="no">Pick Syntax if</span><h3>You want to own your files</h3><p>You want a quiet gym log, plain-text history you control, and the freedom to coach with Claude, ChatGPT, Codex, or Cursor. Third-party AI providers may charge separately.</p></div>
-          <div class="card"><span class="no">Pick Fitbod if</span><h3>You want built-in workout planning</h3><p>You want an app to generate each workout automatically and don’t mind a subscription and cloud storage.</p></div>
-          <div class="card"><span class="no">Pick Hevy if</span><h3>You enjoy a social community</h3><p>Following friends, sharing workouts, and commenting keep you motivated. Syntax skips social feeds and accounts by design.</p></div>
-          <div class="card"><span class="no">Pick Strong if</span><h3>You are already happy there</h3><p>You have years of history in Strong and it fits your routine. If you ever want to try plain text, the Syntax SDK includes a Strong CSV importer.</p></div>
-          <div class="card"><span class="no">Pick Liftin' if</span><h3>You train from your Apple Watch</h3><p>You want a standalone Apple Watch app. Syntax does not have a Watch app yet.</p></div>
-          <div class="card"><span class="no">Pick Notes if</span><h3>You only need a quick list</h3><p>You log occasionally and don’t need timers or charts. Syntax shares that plain-text simplicity while adding previous weights, rest timers, and PR tracking.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap split" style="align-items:start">
-        <div>
-          <h2 class="title">Apps evolve. Plain text endures.</h2>
-        </div>
-        <div class="prose">
-          <p>Plain text outlasts apps. Subscriptions go up, features change, and apps shut down. Locking years of training inside one company’s database always carries that risk.</p>
-          <p>Syntax saves every session as a <code>.workout.md</code> file locally by default. You can choose an iCloud Drive folder or an Obsidian vault. The core app is free and needs no account. The Markdown format, the Rust SDK, the <code>syntax</code> CLI, and the MCP server are open source under <code>MIT OR Apache-2.0</code>. To use an AI assistant, give it access to the files or connect it through MCP. Read more in <a href="plain-text-fitness.html">Plain-Text Fitness</a> and <a href="ai-coach.html">Connect Your AI</a>.</p>
-        </div>
+        <p class="small" style="margin-top:14px">Data from public store listings as of December 2026. Spot an error? <a href="https://github.com/sqminus/syntax-site/issues" target="_blank" rel="noopener">Open a GitHub issue</a>.</p>
       </div>
     </section>
 
     <section class="closing drafting" id="download">
       <div class="wrap">
         <img class="emblem theme-shot" src="images/davinci-bionic-arm-light.png" data-light="images/davinci-bionic-arm-light.png" data-dark="images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
-        <h2 class="title">Give it a try on your next session.</h2>
-        <p class="lede">Free to use on iPhone, iPad, and Android, with no account needed.</p>
+        <h2 class="title">Try Syntax on your next session.</h2>
+        <p class="lede">Free on iPhone, iPad, and Android. No account.</p>
         <div class="stores">
           <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
           <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk"><span><small>Download</small> <b>Android APK</b></span></a>
@@ -158,7 +130,7 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <span>© 2026 Syntax</span>
-      <nav class="footer-links" aria-label="Footer"><a href="compare.html" aria-current="page">Compare</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Plain-Text Format</a><a href="build.html">Build</a><a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a></nav>
+      <nav class="footer-links" aria-label="Footer"><a href="guide.html">Guide</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Format</a><a href="compare.html" aria-current="page">Compare</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/sqminus/syntax">GitHub</a></nav>
     </div>
   </footer>
 </body>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>纯文本训练记录：Syntax Markdown 训练库 — Syntax</title>
-  <meta name="description" content="了解 Syntax 如何保存训练记录：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。支持原子写入，无格式锁定，可配合 Obsidian、iCloud 云盘、Git 与 Syncthing 使用。">
+  <title>纯文本格式参考: Syntax</title>
+  <meta name="description" content="Syntax Markdown 训练库规格说明：目录结构、.workout.md 语法、计划文件、同步方式与校验工具。">
   <link rel="canonical" href="https://syntax.fitness/zh/plain-text-fitness.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/plain-text-fitness.html">
   <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/plain-text-fitness.html">
@@ -16,54 +16,36 @@
   <meta property="og:site_name" content="Syntax">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://syntax.fitness/zh/plain-text-fitness.html">
-  <meta property="og:title" content="纯文本训练记录：Syntax Markdown 训练库 — Syntax">
-  <meta property="og:description" content="了解 Syntax 如何保存训练记录：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。支持原子写入，无格式锁定，可配合 Obsidian、iCloud 云盘、Git 与 Syncthing 使用。">
+  <meta property="og:title" content="纯文本格式参考: Syntax">
+  <meta property="og:description" content="Syntax Markdown 训练库规格说明：目录结构、.workout.md 语法、计划文件、同步方式与校验工具。">
   <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="纯文本训练记录：Syntax Markdown 训练库 — Syntax">
-  <meta name="twitter:description" content="了解 Syntax 如何保存训练记录：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。支持原子写入，无格式锁定，可配合 Obsidian、iCloud 云盘、Git 与 Syncthing 使用。">
+  <meta name="twitter:title" content="纯文本格式参考: Syntax">
+  <meta name="twitter:description" content="Syntax Markdown 训练库规格说明：目录结构、.workout.md 语法、计划文件、同步方式与校验工具。">
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
   <meta name="apple-itunes-app" content="app-id=6759859329">
 
-  <link rel="icon" type="image/svg+xml" href="../images/syntax-s-favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=7">
-  <script src="../site.js?v=7"></script>
+  <link rel="stylesheet" href="../style.css?v=9">
+  <script src="../site.js?v=9"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "纯文本训练记录：Syntax Markdown 训练库 — Syntax",
-  "description": "了解 Syntax 如何保存训练记录：workouts/*.workout.md、programs/*.md、next.md、coach.md、body.md 与 exercises.json。支持原子写入，无格式锁定，可配合 Obsidian、iCloud 云盘、Git 与 Syncthing 使用。",
+  "@type": "TechArticle",
+  "headline": "Syntax 纯文本格式参考",
+  "description": "Syntax Markdown 训练库规格说明：目录结构、.workout.md 语法、计划文件、同步方式与校验工具。",
   "url": "https://syntax.fitness/zh/plain-text-fitness.html",
   "inLanguage": "zh-CN",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Syntax",
     "url": "https://syntax.fitness/"
-  },
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Syntax",
-        "item": "https://syntax.fitness/zh/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "纯文本健身：Syntax Markdown 训练库",
-        "item": "https://syntax.fitness/zh/plain-text-fitness.html"
-      }
-    ]
   }
 }
   </script>
@@ -73,8 +55,9 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand" aria-label="Syntax"><span>syntax</span></a>
-      <nav class="nav-links" id="nav-links" aria-label="主导航"><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html" aria-current="page">纯文本</a><a href="build.html">构建</a><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a><a class="nav-lang" href="../plain-text-fitness.html" hreflang="en" lang="en">EN</a></nav>
+      <nav class="nav-links" id="nav-links" aria-label="主导航"><a href="guide.html">上手指南</a><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html" aria-current="page">格式</a><a href="faq.html">常见问题</a><a class="nav-lang" href="../plain-text-fitness.html" hreflang="en" lang="en">EN</a></nav>
       <div class="nav-actions">
+        <a class="nav-gh" href="https://github.com/sqminus/syntax" target="_blank" rel="noopener" aria-label="GitHub" data-gh-stars="sqminus/syntax"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="nav-gh-count" hidden></span></a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="主题"></button>
         <a class="lang-switch" href="../plain-text-fitness.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
         <a class="nav-cta" href="index.html#download">下载</a>
@@ -85,104 +68,157 @@
 
   <main id="main">
     <section class="page-head drafting">
-      <div class="wrap">
-        <h1 class="display">你的训练记录，就是一个 Markdown 文件夹。</h1>
-        <p class="lede">Syntax 不用私有数据库，也不靠服务器。每次练完，它就在你的文件夹里写一份普通的 <code>.workout.md</code> 纯文本文件——今天能用任何记事本打开，二十年后也一样。</p>
+      <div class="guide-wrap">
+        <h1 class="display">纯文本格式参考。</h1>
+        <p class="lede">Syntax Markdown 训练库规格说明：目录结构、<code>.workout.md</code> 语法、计划文件、同步方式与校验工具。第一次用？先看 <a href="guide.html">2 分钟上手指南</a>。</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap two-col">
-        <aside>
-          <p class="toc-title">本页目录</p>
-          <ul class="toc">
-            <li><a href="#why">为什么是纯文本</a></li>
-            <li><a href="#contract">训练库结构</a></li>
-            <li><a href="#anatomy">训练文件格式</a></li>
-            <li><a href="#routines">例程与 Up Next</a></li>
-            <li><a href="#safety">原子写入</a></li>
-            <li><a href="#where">跨平台网盘同步</a></li>
-            <li><a href="#sdk">Rust 解析器</a></li>
-          </ul>
-        </aside>
-        <div class="prose">
-          <h2 id="why">为什么是纯文本</h2>
-          <p>App 会过时，纯文本不会。Markdown（用简单符号排版的纯文本）让你、<code>grep</code>、Obsidian、Git 和任何 AI 都能直接读，不用导出，也不用交费。</p>
-          <ul>
-            <li><strong>无锁定：</strong>哪天不用 Syntax，记录仍完整留在文件夹里。</li>
-            <li><strong>好备份：</strong>放进 Git，每次改动一目了然。</li>
-            <li><strong>AI 直读：</strong>大模型天生懂 Markdown，不必折腾 API 密钥。</li>
-          </ul>
-          <p>App 里没有聊天框也是因为文件够用：<a href="why-no-ai-chat.html">我把内置 AI 聊天删掉了</a>，改成让你自己的 AI 直接读这个文件夹。</p>
+      <div class="guide-wrap guide-grid">
+        <article class="guide-article prose">
+          <h2 class="guide-h2" id="contract">1. 训练库结构 <button type="button" class="guide-anchor" data-anchor="contract" aria-label="复制训练库结构链接">#</button></h2>
+          <p>训练库是一个本地文件夹，iOS、Android、<code>syntax</code> CLI 和 <code>syntax mcp</code> 共用同一套结构。</p>
 
-          <h2 id="contract">训练库结构</h2>
-          <p>「训练库」（vault）就是一个普通文件夹。iOS、Android、<code>syntax</code> 命令行工具（CLI）和 MCP 服务（本地 AI 协议）共用同一个 Rust 核心读写它。</p>
           <div class="code">
-            <div class="code-bar"><span>Syntax/</span><i></i></div>
+            <div class="code-bar"><span>Syntax/</span><button type="button" class="guide-wb-copy" data-copy="@prev">复制</button></div>
 <pre><span class="h">Syntax/</span>
 ├── <span class="h">workouts/</span>
-│   └── 2026-12-02_174012.workout.md   <span class="d"># 每次训练一个文件</span>
+│   └── 2026-12-04_174012.workout.md   <span class="d"># 已完成训练</span>
 ├── <span class="h">programs/</span>
-│   └── chest-day.md                   <span class="d"># 例程</span>
-├── next.md                            <span class="d"># 下一次训练 → Up Next</span>
-├── coach.md                           <span class="d"># 你的训练档案</span>
-├── body.md                            <span class="d"># 身体数据</span>
+│   └── chest-day.md                   <span class="d"># 固定课表模板</span>
+├── next.md                            <span class="d"># 下次训练（首页 Up Next）</span>
+├── schedule.md                        <span class="d"># 按日期排期</span>
+├── coach.md                           <span class="d"># 目标、伤病与器械</span>
+├── body.md                            <span class="d"># 体重与围度</span>
 └── exercises.json                     <span class="d"># 自定义动作与别名</span></pre>
           </div>
+
           <div class="table-scroll">
-            <table class="compare" style="min-width:560px">
+            <table class="compare">
               <thead><tr><th>文件</th><th>用途</th><th>写入方</th></tr></thead>
               <tbody>
-                <tr><th><code>workouts/*.workout.md</code></th><td>单次训练：日期、元数据、动作、组与备注。</td><td>App（点 Finish）</td></tr>
-                <tr><th><code>programs/*.md</code></th><td>例程：标题加动作清单。</td><td>「存为例程」、你或 AI</td></tr>
-                <tr><th><code>next.md</code></th><td>下次计划，可写目标重量和次数。</td><td>AI、CLI 或快捷指令</td></tr>
-                <tr><th><code>coach.md</code></th><td>目标、伤病、器械和偏好。</td><td>你或 AI</td></tr>
-                <tr><th><code>body.md</code></th><td>身高、体重等身体数据。</td><td>你或 AI</td></tr>
+                <tr><th><code>workouts/*.workout.md</code></th><td>单次已完成训练：元数据、动作、每组数据与备注。</td><td>App 点 <strong>完成</strong></td></tr>
+                <tr><th><code>programs/*.md</code></th><td>固定课表：标题与动作列表。</td><td><strong>保存为课表</strong>、你或 AI</td></tr>
+                <tr><th><code>next.md</code></th><td>下一次计划，显示在首页 <strong>Up Next</strong>。</td><td>AI、CLI 或快捷指令</td></tr>
+                <tr><th><code>schedule.md</code></th><td>按本地日期排列的未来训练计划。</td><td><code>syntax schedule set</code> 或 AI</td></tr>
+                <tr><th><code>coach.md</code></th><td>个人档案：目标、伤病、器械与偏好。</td><td>你或 AI</td></tr>
+                <tr><th><code>body.md</code></th><td>身高、体重与围度数据。</td><td>你或 AI</td></tr>
                 <tr><th><code>exercises.json</code></th><td>自定义动作、肌群、器械与别名。</td><td>App 或 <code>syntax exercises add</code></td></tr>
               </tbody>
             </table>
           </div>
 
-          <h2 id="anatomy">训练文件格式</h2>
-          <p>一级标题写日期和名称，接着 <code>key: value</code> 元数据，二级标题写动作，列表项写每一组。</p>
+          <h2 class="guide-h2" id="anatomy">2. 训练记录（.workout.md） <button type="button" class="guide-anchor" data-anchor="anatomy" aria-label="复制训练记录链接">#</button></h2>
+          <p>每个文件以单个 <code># YYYY-MM-DD &lt;标题&gt;</code> 开头，紧跟纯文本 <code>key: value</code> 字段。严禁使用 YAML <code>---</code> Frontmatter，时长必须写 <code>min</code>（如 <code>duration: 42min</code>，切勿写 <code>42m</code>）。</p>
+
+          <figure class="guide-fig" data-tab-group="set-modes">
+            <div class="guide-fig-bar">
+              <span>5 种记录模式语法</span>
+              <div class="guide-pills" role="tablist" aria-label="记录模式语法切换">
+                <button type="button" class="guide-pill is-active" role="tab" id="tab-mode-strength" aria-controls="panel-mode-strength" aria-selected="true" tabindex="0" data-tab="mode-strength">力量</button>
+                <button type="button" class="guide-pill" role="tab" id="tab-mode-bw" aria-controls="panel-mode-bw" aria-selected="false" tabindex="-1" data-tab="mode-bw">自重</button>
+                <button type="button" class="guide-pill" role="tab" id="tab-mode-timed" aria-controls="panel-mode-timed" aria-selected="false" tabindex="-1" data-tab="mode-timed">计时</button>
+                <button type="button" class="guide-pill" role="tab" id="tab-mode-pace" aria-controls="panel-mode-pace" aria-selected="false" tabindex="-1" data-tab="mode-pace">配速</button>
+                <button type="button" class="guide-pill" role="tab" id="tab-mode-carry" aria-controls="panel-mode-carry" aria-selected="false" tabindex="-1" data-tab="mode-carry">负重距离</button>
+              </div>
+            </div>
+
+            <div class="ref-mode-panel is-active" id="panel-mode-strength" role="tabpanel" aria-labelledby="tab-mode-strength">
+              <div class="ref-mode-grid">
+                <div class="ref-mode-cell"><span class="ref-mode-label">.workout.md 组行</span><code>- 80kg × 5 @RPE8</code></div>
+                <div class="ref-mode-cell"><span class="ref-mode-label">next.md 目标</span><code>- Bench Press | 3×5 @ 80kg</code></div>
+              </div>
+              <p class="ref-mode-rule"><strong>硬规则：</strong>紧凑写 <code>kg</code> 或 <code>lbs</code>（不加空格、不写单数 <code>lb</code>），次数为整数。</p>
+            </div>
+
+            <div class="ref-mode-panel" id="panel-mode-bw" role="tabpanel" aria-labelledby="tab-mode-bw" hidden>
+              <div class="ref-mode-grid">
+                <div class="ref-mode-cell"><span class="ref-mode-label">.workout.md 组行</span><code>- BW × 12</code></div>
+                <div class="ref-mode-cell"><span class="ref-mode-label">next.md 目标</span><code>- Pull-ups | 3×12 BW</code></div>
+              </div>
+              <p class="ref-mode-rule"><strong>硬规则：</strong>用大写 <code>BW</code> 加 <code>×</code> 与整数次数。</p>
+            </div>
+
+            <div class="ref-mode-panel" id="panel-mode-timed" role="tabpanel" aria-labelledby="tab-mode-timed" hidden>
+              <div class="ref-mode-grid">
+                <div class="ref-mode-cell"><span class="ref-mode-label">.workout.md 组行</span><code>- 1:30</code></div>
+                <div class="ref-mode-cell"><span class="ref-mode-label">next.md 目标</span><code>- Plank | 3×60s</code></div>
+              </div>
+              <p class="ref-mode-rule"><strong>硬规则：</strong>必须用 <code>Ns</code> 或 <code>m:ss</code>（单独的 <code>Nm</code> 会被解析为米）。</p>
+            </div>
+
+            <div class="ref-mode-panel" id="panel-mode-pace" role="tabpanel" aria-labelledby="tab-mode-pace" hidden>
+              <div class="ref-mode-grid">
+                <div class="ref-mode-cell"><span class="ref-mode-label">.workout.md 组行</span><code>- 400m × 1:45</code></div>
+                <div class="ref-mode-cell"><span class="ref-mode-label">next.md 目标</span><code>- Running | 1×400m @ race pace</code></div>
+              </div>
+              <p class="ref-mode-rule"><strong>硬规则：</strong>短距离用 <code>m</code>，长跑用 <code>km</code> 或 <code>mi</code>，后接 <code>m:ss</code>。</p>
+            </div>
+
+            <div class="ref-mode-panel" id="panel-mode-carry" role="tabpanel" aria-labelledby="tab-mode-carry" hidden>
+              <div class="ref-mode-grid">
+                <div class="ref-mode-cell"><span class="ref-mode-label">.workout.md 组行</span><code>- 20m × 0:30 @100kg</code></div>
+                <div class="ref-mode-cell"><span class="ref-mode-label">next.md 目标</span><code>- Sled Push | 4×20m @ 100kg</code></div>
+              </div>
+              <p class="ref-mode-rule"><strong>硬规则：</strong>距离 × 时长在前，<code>@重量</code>（带 <code>kg</code> 或 <code>lbs</code>）在后，不可写 <code>100kg × 20m</code>。</p>
+            </div>
+
+            <figcaption><strong>统一语法：</strong>五种模式在 iOS、Android、CLI 与 MCP 中解析完全一致。</figcaption>
+          </figure>
+
           <div class="code">
-            <div class="code-bar"><span>workouts/2026-12-02_174012.workout.md</span><i></i></div>
-<pre><span class="h"># 2026-12-02 chest day</span>
+            <div class="code-bar"><span>workouts/2026-12-04_174012.workout.md</span><button type="button" class="guide-wb-copy" data-copy="@prev">复制</button></div>
+<pre><span class="h"># 2026-12-04 Push Day</span>
 
 <span class="k">duration:</span> 42min
 <span class="k">source:</span> syntax
 
-<span class="h">## Bench Press</span>
-- 20kg × 10 <span class="d">*warmup*</span>
-- 60kg × 10
-- 60kg × 10 <span class="g">@RPE8</span> <span class="s">"felt strong"</span>
+<span class="d">&gt; 左肩状态稳定。</span>
 
-<span class="h">## Pull-ups</span>
-- BW × 12
+<span class="h">## Bench Press</span>
+- 60kg × 10 <span class="d">*warmup*</span>
+- 80kg × 5 <span class="g">@RPE8</span>
+- 80kg × 5 <span class="g">@RPE8.5</span> <span class="s">"controlled eccentric"</span>
+
+<span class="h">## Sled Push</span>
+- 20m × 0:30 @100kg
 
 <span class="h">## Plank</span>
-- 60s
-
-<span class="h">## Running</span>
-- 5km × 25:00
-
-<span class="d">&gt; 短训练，肩膀感觉良好。</span>
-
-<span class="d">---
-*syntax*</span></pre>
+- 1:30</pre>
           </div>
-          <ul>
-            <li><code>60kg × 10</code>：重量 × 次数（kg 或 lbs）。</li>
-            <li><code>*warmup*</code>：热身组，不计正式组、训练量和 PR。</li>
-            <li><code>@RPE8</code>、<code>"备注"</code>：主观强度和短备注。</li>
-            <li><code>BW × 12</code>、<code>60s</code>、<code>5km × 25:00</code>：自重、计时和距离组。</li>
-            <li><code>&gt; …</code>：整次训练备注。</li>
-          </ul>
 
-          <h2 id="routines">例程与 Up Next</h2>
-          <p>例程就是动作清单。练完点 <strong>Save as routine</strong>，自动存进 <code>programs/</code>。</p>
+          <div class="table-scroll">
+            <table class="compare">
+              <thead><tr><th>标记</th><th>作用</th></tr></thead>
+              <tbody>
+                <tr><th><code>*warmup*</code></th><td>标记热身组，不计入正式组数、训练量与 PR。</td></tr>
+                <tr><th><code>@RPE8</code></th><td>主观疲劳度（0 到 10，支持小数如 <code>@RPE8.5</code>）。</td></tr>
+                <tr><th><code>"note"</code></th><td>单组短备注（双引号内不可再含双引号）。</td></tr>
+                <tr><th><code>&gt; note</code></th><td>放在首个 <code>##</code> 前为整场备注，放在 <code>##</code> 下方为动作备注。</td></tr>
+                <tr><th><code>status: in-progress</code></th><td>进行中标记，用于崩溃恢复；点 <strong>完成</strong> 前不在历史中显示。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 class="guide-h2" id="routines">3. 计划与排期文件 <button type="button" class="guide-anchor" data-anchor="routines" aria-label="复制计划文件链接">#</button></h2>
+          <p><code>next.md</code> 显示在首页顶部的 <strong>Up Next</strong> 卡片，点 <strong>完成</strong> 后自动清空。</p>
           <div class="code">
-            <div class="code-bar"><span>programs/chest-day.md</span><i></i></div>
+            <div class="code-bar"><span>next.md</span><button type="button" class="guide-wb-copy" data-copy="@prev">复制</button></div>
+<pre><span class="h"># Push Day</span>
+
+<span class="k">note:</span> 改 75kg 停顿卧推调整，上斜哑铃加到 30kg
+<span class="k">scheduled:</span> 2026-12-07
+
+<span class="h">## Exercises</span>
+- Pause Bench Press | 3×5 @ 75kg
+- Incline Dumbbell Press | 3×8 @ 30kg
+- Cable Fly | 3×12</pre>
+          </div>
+
+          <p><code>programs/*.md</code> 存放固定课表，可通过 <strong>保存为课表</strong>、手写或 CLI 创建。</p>
+          <div class="code">
+            <div class="code-bar"><span>programs/chest-day.md</span><button type="button" class="guide-wb-copy" data-copy="@prev">复制</button></div>
 <pre><span class="h"># Chest Day</span>
 
 <span class="h">## Exercises</span>
@@ -191,48 +227,33 @@
 - Machine Fly
 - Tricep Pushdown</pre>
           </div>
-          <p><code>next.md</code> 格式相同，多支持 <code>note:</code>、<code>scheduled:</code> 和目标（如 <code>- Squat | 5x5 @ 100kg</code>）。它置顶显示在训练页 <strong>Up Next</strong>；练完自动归档进 <code>workouts/</code> 并清空，AI 一看就知道练完了。</p>
 
-          <h2 id="safety">原子写入，崩溃安全</h2>
-          <p>闪退或没电也不会写坏文件。Syntax 用「原子写入」：先写临时文件，再一次性替换原文件，绝不留半截文件。进行中的训练标 <code>status: in-progress</code>，重开可接着练，结束前历史先跳过；旧文件按原样读取，从不偷偷改写。</p>
-
-          <h2 id="where">跨平台数据管理与网盘同步</h2>
-          <p>Syntax 不建账号、不托管云端数据库，你选的文件夹就是你的全部数据。第一天可以直接用手机本地目录上手，以后随时整体搬进网盘或同步工具。</p>
-          <div class="table-scroll">
-            <table class="compare" style="min-width:560px">
-              <thead><tr><th>同步方案</th><th>最适合</th><th>配置方式</th></tr></thead>
-              <tbody>
-                <tr><th><strong>Obsidian 仓库</strong></th><td>iPhone + Android + 电脑多端、个人知识库与 AI 工作流</td><td>在 Obsidian 仓库里建一个子目录（例如 <code>body/workout/syntax</code>），通过 Obsidian Sync 或 Git 同步，各端在 <strong>设置 → 训练库</strong> 选中这个目录即可。</td></tr>
-                <tr><th><strong>iCloud 云盘</strong></th><td>iPhone + iPad + Mac 全家桶（零额外软件）</td><td>在 iPhone / iPad 的 <strong>设置 → 训练库</strong> 里选中 iCloud 云盘里的任意目录，练完自动同步到 Mac，供 Claude、Codex 或 ChatGPT 直接读取。</td></tr>
-                <tr><th><strong>Dropbox / OneDrive</strong></th><td>习惯用常规网盘跨平台管理文件</td><td>iOS 在「文件」App 开启 Dropbox/OneDrive 位置后直接在 Syntax 设置里选取；Android 用 FolderSync / Dropsync 同步到本地文件夹后通过系统目录选择器授权。</td></tr>
-                <tr><th><strong>Syncthing / Git</strong></th><td>自建同步、版本回溯与开发者工作流</td><td>用 Syncthing 局域网/点对点同步，或直接放进 Git 仓库追踪每次改动；电脑端用 <code>--vault</code> 或 <code>SYNTAX_VAULT</code> 指过去即可。</td></tr>
-                <tr><th><strong>仅本机存放</strong></th><td>单台手机零配置直接用</td><td>开箱即用：iOS 在「文件 › 我的 iPhone › Syntax」，Android 在本地 <code>SyntaxVault/</code>，随时可整夹复制备份或迁走。</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>准备从 Strong、Hevy、FitNotes 或 Excel 迁过来？直接看 <a href="../skill/import-export/SKILL.md">CSV 导入导出 SKILL.md</a>（或去 <a href="ai-coach.html">AI 接入页</a> 复制一键导入提示词）。</p>
-
-          <h2 id="sdk">Rust 解析器</h2>
-          <p>全平台共用同一个 Rust 库 <a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a>：负责解析、编辑、校验 Markdown，算训练量、PR 和估算 1RM，通过 UniFFI 编进 iOS（Swift）和 Android（Kotlin），CLI 和 MCP 也跑在它上面。</p>
+          <p><code>schedule.md</code> 按本地日期排期；开启日历同步后单向镜像到 Apple 日历。</p>
           <div class="code">
-            <div class="code-bar"><span>终端</span><i></i></div>
+            <div class="code-bar"><span>通过 CLI 写入 schedule.md</span><button type="button" class="guide-wb-copy" data-copy="@prev">复制</button></div>
+<pre><span class="p">$</span> syntax schedule set --date 2026-12-10 --title "Leg Day" --start 07:05 --duration 65</pre>
+          </div>
+
+          <h2 class="guide-h2" id="safety">4. 校验与命令行 <button type="button" class="guide-anchor" data-anchor="safety" aria-label="复制校验与命令行链接">#</button></h2>
+
+          <h3 id="sdk">解析器与命令行</h3>
+          <p>开源 Rust 库（<a href="https://github.com/sqminus/syntax-workout-sdk"><code>syntax-workout-sdk</code></a>，<code>MIT OR Apache-2.0</code>）驱动 iOS、Android、CLI 与 MCP。手动编辑后运行严格校验：</p>
+          <div class="code">
+            <div class="code-bar"><span>终端</span><button type="button" class="guide-wb-copy" data-copy="@prev">复制</button></div>
 <pre><span class="p">$</span> syntax validate --strict --vault ~/Syntax
 <span class="g">137 file(s) checked, 0 error(s), 0 warning(s)</span></pre>
           </div>
-          <p>手改文件后跑一次 <code>syntax validate</code>，即可确认 App 读取无误。下一步：<a href="ai-coach.html">连接你的 AI</a>。</p>
-        </div>
-      </div>
-    </section>
+        </article>
 
-    <section class="closing drafting" id="download">
-      <div class="wrap">
-        <img class="emblem theme-shot" src="../images/davinci-bionic-arm-light.png" data-light="../images/davinci-bionic-arm-light.png" data-dark="../images/davinci-bionic-arm-dark.png" width="760" height="760" alt="" loading="lazy">
-        <h2 class="title">简单透明，归你所有。</h2>
-        <p class="lede">可在 iPhone、iPad 与 Android 免费下载。</p>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/syntax-fitness/id6759859329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>下载于</small><b>App Store</b></span></a>
-          <!-- PLAY STORE: swap this APK link for the Google Play URL once Play review completes. --><a class="store" href="https://github.com/sqminus/syntax-site/releases/download/v2.0.1/syntax-2.0.1.apk"><span><small>下载</small> <b>Android APK</b></span></a>
-        </div>
+        <aside class="guide-toc" aria-label="本页目录">
+          <p class="guide-toc-label">本页目录</p>
+          <ul class="guide-toc-list">
+            <li><a href="#contract" class="is-active">1. 训练库结构</a></li>
+            <li><a href="#anatomy">2. 训练记录格式</a></li>
+            <li><a href="#routines">3. 计划与排期文件</a></li>
+            <li><a href="#safety">4. 校验与命令行</a></li>
+          </ul>
+        </aside>
       </div>
     </section>
   </main>
@@ -240,7 +261,7 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <span>© 2026 Syntax</span>
-      <nav class="footer-links" aria-label="页脚"><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html" aria-current="page">纯文本格式</a><a href="build.html">构建</a><a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a></nav>
+      <nav class="footer-links" aria-label="页脚"><a href="guide.html">上手指南</a><a href="ai-coach.html">AI 接入</a><a href="plain-text-fitness.html" aria-current="page">格式</a><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="https://github.com/sqminus/syntax">GitHub</a></nav>
     </div>
   </footer>
 </body>
