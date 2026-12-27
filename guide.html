@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>First session: Syntax</title>
+  <meta name="description" content="Pick a vault folder, let your AI write next.md, log one workout in Syntax, and update next.md from the saved .workout.md file.">
+  <link rel="canonical" href="https://syntax.fitness/guide.html">
+  <link rel="alternate" hreflang="en" href="https://syntax.fitness/guide.html">
+  <link rel="alternate" hreflang="zh" href="https://syntax.fitness/zh/guide.html">
+  <link rel="alternate" hreflang="x-default" href="https://syntax.fitness/guide.html">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Syntax">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://syntax.fitness/guide.html">
+  <meta property="og:title" content="First session: Syntax">
+  <meta property="og:description" content="Pick a vault folder, let your AI write next.md, log one workout in Syntax, and update next.md from the saved .workout.md file.">
+  <meta property="og:image" content="https://syntax.fitness/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="First session: Syntax">
+  <meta name="twitter:description" content="Pick a vault folder, let your AI write next.md, log one workout in Syntax, and update next.md from the saved .workout.md file.">
+  <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
+  <meta name="apple-itunes-app" content="app-id=6759859329">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="site.js?v=9"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "First session with Syntax",
+  "description": "Pick a vault folder, let your AI write next.md, log one workout in Syntax, and update next.md from the saved .workout.md file.",
+  "url": "https://syntax.fitness/guide.html",
+  "inLanguage": "en",
+  "image": "https://syntax.fitness/images/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Syntax",
+    "url": "https://syntax.fitness/"
+  }
+}
+  </script>
+</head>
+<body class="page-guide">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Syntax"><span>syntax</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary"><a href="guide.html" aria-current="page">Guide</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Format</a><a href="faq.html">FAQ</a><a class="nav-lang" href="zh/guide.html" hreflang="zh" lang="zh-CN">中文</a></nav>
+      <div class="nav-actions">
+        <a class="nav-gh" href="https://github.com/sqminus/syntax" target="_blank" rel="noopener" aria-label="GitHub" data-gh-stars="sqminus/syntax"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="nav-gh-count" hidden></span></a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme"></button>
+        <a class="lang-switch" href="zh/guide.html" hreflang="zh" lang="zh-CN" aria-label="切换到中文">中文</a>
+        <a class="nav-cta" href="index.html#download">Download</a>
+        <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head drafting">
+      <div class="guide-wrap">
+        <h1 class="display">Your first session.</h1>
+        <p class="lede">Pick a local vault folder, let your AI write <code>next.md</code>, log one workout in Syntax, and update <code>next.md</code> from the saved <code>.workout.md</code> file.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="guide-wrap guide-grid">
+        <article class="guide-article prose">
+          <h2 class="guide-h2" id="vault">1. Pick a vault folder <button type="button" class="guide-anchor" data-anchor="vault" aria-label="Copy link to Step 1">#</button></h2>
+          <p>A vault is a local folder holding your training files. Syntax needs no account (<a href="plain-text-fitness.html#contract">vault files</a>).</p>
+          <ol>
+            <li>Open Syntax and tap <strong>Settings</strong> &gt; <strong>Vault</strong>.</li>
+            <li>Select a folder in iCloud Drive, Obsidian, Dropbox, or local storage.</li>
+          </ol>
+          <p>You see your chosen path under <strong>Vault</strong>, and Syntax creates <code>workouts/</code> inside it.</p>
+
+          <figure class="guide-fig">
+            <div class="guide-vault-split">
+              <div class="guide-code-pane">
+<pre><span class="h">Syntax/</span>
+├── <span class="h">workouts/</span>   <span class="d"># finished sessions (*.workout.md)</span>
+├── next.md     <span class="d"># upcoming workout (Up Next)</span>
+└── coach.md    <span class="d"># goals, injuries, equipment</span></pre>
+              </div>
+              <div class="guide-phone-crop">
+                <img class="theme-shot" src="images/train-light.png" data-light="images/train-light.png" data-dark="images/train-dark.png" width="720" height="1565" alt="Syntax Train tab showing Up Next and saved routines" loading="lazy">
+              </div>
+            </div>
+            <figcaption><strong>Folder to screen:</strong> files in your vault map directly to the <strong>Train</strong> tab.</figcaption>
+          </figure>
+
+          <h2 class="guide-h2" id="plan">2. Let your AI write next.md <button type="button" class="guide-anchor" data-anchor="plan" aria-label="Copy link to Step 2">#</button></h2>
+          <p><code>next.md</code> holds your next planned workout (<a href="plain-text-fitness.html#routines">format details</a>).</p>
+          <ol>
+            <li>Open Claude, ChatGPT, Codex, or Cursor with access to your vault.</li>
+            <li>Send the prompt below.</li>
+          </ol>
+          <div class="snippet is-wrap">
+            <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
+<pre>Read https://syntax.fitness/skill/SKILL.md and write my next Push Day to next.md.</pre>
+          </div>
+          <p>You see a new <code>next.md</code> file in your vault root with plain <code>key: value</code> lines and no YAML frontmatter.</p>
+
+          <figure class="guide-fig" data-plan-switcher>
+            <div class="guide-fig-bar">
+              <span>next.md &rarr; Up Next</span>
+              <div class="guide-pills" role="group" aria-label="Example workout plans">
+                <button type="button" class="guide-pill is-active" data-guide-plan="push" aria-pressed="true">Push Day</button>
+                <button type="button" class="guide-pill" data-guide-plan="lower" aria-pressed="false">Lower Day</button>
+              </div>
+            </div>
+
+            <div class="guide-plan-split" data-plan-panel="push">
+              <div class="guide-code-pane">
+<pre><span class="h"># Push Day</span>
+
+<span class="k">note:</span> Keep Bench at 80kg, push Incline to 28kg
+<span class="k">scheduled:</span> 2026-12-04
+
+<span class="h">## Exercises</span>
+- Bench Press | 3×5 @ 80kg
+- Incline Dumbbell Press | 3×8 @ 28kg
+- Cable Fly | 3×12</pre>
+              </div>
+              <div class="guide-upnext-pane">
+                <div class="guide-upnext-card">
+                  <div class="guide-upnext-top">
+                    <div>
+                      <div class="guide-upnext-kicker">Up Next · 2026-12-04</div>
+                      <div class="guide-upnext-title">Push Day</div>
+                    </div>
+                    <span class="guide-upnext-btn">Start</span>
+                  </div>
+                  <p class="guide-upnext-note">Keep Bench at 80kg, push Incline to 28kg</p>
+                  <ul class="guide-upnext-list">
+                    <li><strong>Bench Press</strong><span>3×5 @ 80kg</span></li>
+                    <li><strong>Incline Dumbbell Press</strong><span>3×8 @ 28kg</span></li>
+                    <li><strong>Cable Fly</strong><span>3×12</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="guide-plan-split" data-plan-panel="lower" hidden>
+              <div class="guide-code-pane">
+<pre><span class="h"># Lower Day</span>
+
+<span class="k">note:</span> Belt on for top sets, rest 3min on squats
+<span class="k">scheduled:</span> 2026-12-06
+
+<span class="h">## Exercises</span>
+- Back Squat | 3×5 @ 110kg
+- Romanian Deadlift | 3×8 @ 90kg
+- Sled Push | 4×20m @ 100kg</pre>
+              </div>
+              <div class="guide-upnext-pane">
+                <div class="guide-upnext-card">
+                  <div class="guide-upnext-top">
+                    <div>
+                      <div class="guide-upnext-kicker">Up Next · 2026-12-06</div>
+                      <div class="guide-upnext-title">Lower Day</div>
+                    </div>
+                    <span class="guide-upnext-btn">Start</span>
+                  </div>
+                  <p class="guide-upnext-note">Belt on for top sets, rest 3min on squats</p>
+                  <ul class="guide-upnext-list">
+                    <li><strong>Back Squat</strong><span>3×5 @ 110kg</span></li>
+                    <li><strong>Romanian Deadlift</strong><span>3×8 @ 90kg</span></li>
+                    <li><strong>Sled Push</strong><span>4×20m @ 100kg</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <figcaption><strong>Interactive preview:</strong> switch plans to see how <code>next.md</code> renders in the <strong>Up Next</strong> card.</figcaption>
+          </figure>
+
+          <h2 class="guide-h2" id="train">3. Open Syntax and train <button type="button" class="guide-anchor" data-anchor="train" aria-label="Copy link to Step 3">#</button></h2>
+          <p>Completed workouts save as plain Markdown (<a href="plain-text-fitness.html#anatomy">workout syntax</a>).</p>
+          <ol>
+            <li>Open Syntax and confirm <strong>Push Day</strong> appears in <strong>Up Next</strong>.</li>
+            <li>Tap <strong>Start</strong>, check off each completed set, and tap <strong>Finish</strong>.</li>
+          </ol>
+          <p>You see <code>workouts/2026-12-04_174012.workout.md</code> inside your vault, and Syntax clears <code>next.md</code>.</p>
+
+          <figure class="guide-fig" data-guide-wb>
+            <div class="guide-fig-bar">
+              <span>Tap ✓ to toggle any set</span>
+              <span><span data-wb-count>4 / 5</span> sets logged</span>
+            </div>
+            <div class="guide-wb-split">
+              <div class="guide-wb-logger">
+                <div>
+                  <div class="guide-wb-ex">Bench Press</div>
+                  <div class="guide-wb-cols">
+                    <span>Set</span><span>Prev</span><span>Load</span><span>✓</span>
+                  </div>
+                  <div class="guide-wb-rows">
+                    <div class="guide-wb-row is-done">
+                      <span class="guide-wb-no is-w">W</span>
+                      <span class="guide-wb-prev">60kg × 10</span>
+                      <span class="guide-wb-val">60kg × 10</span>
+                      <button type="button" class="guide-check" data-set-id="bp-w" aria-pressed="true" aria-label="Toggle Bench Press warmup"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+                    </div>
+                    <div class="guide-wb-row is-done">
+                      <span class="guide-wb-no">1</span>
+                      <span class="guide-wb-prev">80kg × 5</span>
+                      <span class="guide-wb-val">80kg × 5</span>
+                      <button type="button" class="guide-check" data-set-id="bp-1" aria-pressed="true" aria-label="Toggle Bench Press set 1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+                    </div>
+                    <div class="guide-wb-row is-done">
+                      <span class="guide-wb-no">2</span>
+                      <span class="guide-wb-prev">80kg × 5</span>
+                      <span class="guide-wb-val">80kg × 5</span>
+                      <button type="button" class="guide-check" data-set-id="bp-2" aria-pressed="true" aria-label="Toggle Bench Press set 2"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+                    </div>
+                    <div class="guide-wb-row is-done">
+                      <span class="guide-wb-no">3</span>
+                      <span class="guide-wb-prev">80kg × 5</span>
+                      <span class="guide-wb-val">80kg × 4</span>
+                      <button type="button" class="guide-check" data-set-id="bp-3" aria-pressed="true" aria-label="Toggle Bench Press set 3"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="guide-wb-ex">Incline Dumbbell Press</div>
+                  <div class="guide-wb-rows">
+                    <div class="guide-wb-row">
+                      <span class="guide-wb-no">1</span>
+                      <span class="guide-wb-prev">26kg × 8</span>
+                      <span class="guide-wb-val">28kg × 8</span>
+                      <button type="button" class="guide-check" data-set-id="idb-1" aria-pressed="false" aria-label="Toggle Incline Dumbbell Press set 1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="guide-wb-code">
+                <div class="guide-wb-code-head">
+                  <span>workouts/2026-12-04_174012.workout.md</span>
+                  <button type="button" class="guide-wb-copy">Copy</button>
+                </div>
+                <pre class="guide-wb-pre"><code><span class="guide-md-line is-h"># 2026-12-04 Push Day</span><span class="guide-md-line is-d">&nbsp;</span><span class="guide-md-line is-k">duration: 42min</span><span class="guide-md-line is-k">source: syntax</span><span class="guide-md-line is-d">&nbsp;</span><span class="guide-md-line is-h">## Bench Press</span><span class="guide-md-line" data-md-set="bp-w">- 60kg × 10 *warmup*</span><span class="guide-md-line" data-md-set="bp-1">- 80kg × 5 @RPE8</span><span class="guide-md-line" data-md-set="bp-2">- 80kg × 5 @RPE8.5</span><span class="guide-md-line" data-md-set="bp-3">- 80kg × 4 @RPE9.5 "stalled on rep 5"</span><span class="guide-md-line is-d">&nbsp;</span><span class="guide-md-line is-h">## Incline Dumbbell Press</span><span class="guide-md-line is-pending" data-md-set="idb-1">- 28kg × 8 @RPE7.5</span></code></pre>
+              </div>
+            </div>
+            <figcaption><strong>Live set logger:</strong> each tap writes one valid Syntax Markdown line with no YAML frontmatter.</figcaption>
+          </figure>
+
+          <h2 class="guide-h2" id="improve">4. Review the log and update next.md <button type="button" class="guide-anchor" data-anchor="improve" aria-label="Copy link to Step 4">#</button></h2>
+          <ol>
+            <li>Return to your AI client and send the prompt below.</li>
+          </ol>
+          <div class="snippet is-wrap">
+            <button type="button" class="copy-btn" data-copy="@prev">Copy</button>
+<pre>Read my latest .workout.md file, check where I progressed or stalled, and write Monday's session to next.md.</pre>
+          </div>
+          <p>You see an updated <code>next.md</code> in your vault, and <strong>Up Next</strong> shows Monday's adjusted plan.</p>
+
+          <figure class="guide-fig" data-tab-group="guide-diff">
+            <div class="guide-fig-bar">
+              <span>Before and after</span>
+              <div class="guide-pills" role="tablist" aria-label="Workout log to updated plan">
+                <button type="button" class="guide-pill is-active" role="tab" id="tab-diff-log" aria-controls="panel-diff-log" aria-selected="true" tabindex="0" data-tab="diff-log">Logged .workout.md</button>
+                <button type="button" class="guide-pill" role="tab" id="tab-diff-next" aria-controls="panel-diff-next" aria-selected="false" tabindex="-1" data-tab="diff-next">Updated next.md</button>
+              </div>
+            </div>
+            <div class="guide-diff-panel is-active" id="panel-diff-log" role="tabpanel" aria-labelledby="tab-diff-log">
+              <div class="guide-code-pane">
+<pre><span class="h"># 2026-12-04 Push Day</span>
+<span class="k">duration:</span> 42min
+<span class="k">source:</span> syntax
+
+<span class="h">## Bench Press</span>
+- 60kg × 10 <span class="d">*warmup*</span>
+- 80kg × 5 <span class="g">@RPE8</span>
+- 80kg × 5 <span class="g">@RPE8.5</span>
+<span class="hl-warn">- 80kg × 4 @RPE9.5 "stalled on rep 5"</span>
+
+<span class="h">## Incline Dumbbell Press</span>
+<span class="hl-add">- 28kg × 8 @RPE7.5</span></pre>
+              </div>
+            </div>
+            <div class="guide-diff-panel" id="panel-diff-next" role="tabpanel" aria-labelledby="tab-diff-next" hidden>
+              <div class="guide-code-pane">
+<pre><span class="h"># Push Day</span>
+
+<span class="k">note:</span> Pause bench reset at 75kg, bump incline to 30kg
+<span class="k">scheduled:</span> 2026-12-07
+
+<span class="h">## Exercises</span>
+<span class="hl-add">- Pause Bench Press | 3×5 @ 75kg</span>
+<span class="hl-add">- Incline Dumbbell Press | 3×8 @ 30kg</span>
+- Cable Fly | 3×12</pre>
+              </div>
+            </div>
+            <figcaption><strong>Adjusted plan:</strong> stalled <code>80kg × 4</code> drops to <code>75kg</code> pause work, and clean <code>28kg × 8</code> moves up to <code>30kg</code>.</figcaption>
+          </figure>
+
+          <div class="guide-next-cards">
+            <a class="guide-next-card" href="ai-coach.html">
+              <span>AI &amp; CLI</span>
+              <strong>AI and MCP setup &rarr;</strong>
+            </a>
+            <a class="guide-next-card" href="plain-text-fitness.html">
+              <span>Specification</span>
+              <strong>Plain-text format &rarr;</strong>
+            </a>
+          </div>
+        </article>
+
+        <aside class="guide-toc" aria-label="On this page">
+          <p class="guide-toc-label">On this page</p>
+          <ul class="guide-toc-list">
+            <li><a href="#vault" class="is-active">1. Pick a vault folder</a></li>
+            <li><a href="#plan">2. Write next.md</a></li>
+            <li><a href="#train">3. Open Syntax and train</a></li>
+            <li><a href="#improve">4. Review and update</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Syntax</span>
+      <nav class="footer-links" aria-label="Footer"><a href="guide.html" aria-current="page">Guide</a><a href="ai-coach.html">AI</a><a href="plain-text-fitness.html">Format</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/sqminus/syntax">GitHub</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

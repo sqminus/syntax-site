@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>连接你的 AI — Syntax</title>
+  <title>连接你的 AI: Syntax</title>
   <meta name="description" content="连接 Claude、Codex 或 Cursor 来复盘训练和安排课表，也可用 Siri 查询近期训练和个人纪录。">
   <link rel="canonical" href="https://syntax.fitness/zh/ai-coach.html">
   <link rel="alternate" hreflang="en" href="https://syntax.fitness/ai-coach.html">
@@ -24,14 +24,13 @@
   <meta name="twitter:description" content="连接 Claude、Codex 或 Cursor 来复盘训练和安排课表，也可用 Siri 查询近期训练和个人纪录。">
   <meta name="twitter:image" content="https://syntax.fitness/images/og-image.png">
 
-  <link rel="icon" type="image/svg+xml" href="../images/syntax-s-favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=7">
-  <script src="../site.js?v=7"></script>
+  <link rel="stylesheet" href="../style.css?v=9">
+  <script src="../site.js?v=9"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,8 +51,9 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand" aria-label="Syntax">syntax</a>
-      <nav class="nav-links" id="nav-links" aria-label="主导航"><a href="ai-coach.html" aria-current="page">AI 接入</a><a href="plain-text-fitness.html">纯文本</a><a href="build.html">构建</a><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a><a class="nav-lang" href="../ai-coach.html" hreflang="en" lang="en">EN</a></nav>
+      <nav class="nav-links" id="nav-links" aria-label="主导航"><a href="guide.html">上手指南</a><a href="ai-coach.html" aria-current="page">AI 接入</a><a href="plain-text-fitness.html">格式</a><a href="faq.html">常见问题</a><a class="nav-lang" href="../ai-coach.html" hreflang="en" lang="en">EN</a></nav>
       <div class="nav-actions">
+        <a class="nav-gh" href="https://github.com/sqminus/syntax" target="_blank" rel="noopener" aria-label="GitHub" data-gh-stars="sqminus/syntax"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="nav-gh-count" hidden></span></a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="主题"></button>
         <a class="lang-switch" href="../ai-coach.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
         <a class="nav-cta" href="index.html#download">下载</a>
@@ -67,13 +67,13 @@
     <section class="ai-one">
       <div class="wrap">
         <h1>让你的 AI 读懂你的训练。</h1>
-        <p class="lede">把这段发给 Claude、Codex 或 Cursor，让它读取 Syntax 的使用说明。要复盘或修改训练记录，还需要授权客户端访问训练库文件，或者连接本地 MCP 服务。</p>
+        <p class="lede">发给 Claude、Codex 或 Cursor 加载 Syntax 规则，再授权访问训练库目录或挂载本地 MCP。</p>
 
         <div class="paste-bar">
           <code>请阅读 https://syntax.fitness/skill/SKILL.md，帮我复盘 Syntax 里的训练记录。</code>
           <button type="button" class="copy-btn" data-copy="请阅读 https://syntax.fitness/skill/SKILL.md，帮我复盘 Syntax 里的训练记录。">复制</button>
         </div>
-        <p class="paste-sub">Syntax 不会上传你的训练库。你分享给 AI 的数据由所选服务按其隐私政策处理。<a href="#manual">手动配置、CLI 与 MCP 工具 ↓</a></p>
+        <p class="paste-sub">Syntax 不上传训练库。发给 AI 的数据按该服务隐私政策处理。<a href="#manual">手动配置与 CLI 命令 ↓</a></p>
       </div>
     </section>
 
@@ -84,16 +84,14 @@
           <button type="button" class="chat-tab is-active" role="tab" id="tab-plateau" aria-controls="panel-plateau" aria-selected="true" tabindex="0" data-tab="plateau">卧推平台期</button>
           <button type="button" class="chat-tab" role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false" tabindex="-1" data-tab="recovery">低恢复排课</button>
           <button type="button" class="chat-tab" role="tab" id="tab-hyrox" aria-controls="panel-hyrox" aria-selected="false" tabindex="-1" data-tab="hyrox">HYROX 备赛</button>
-          <button type="button" class="chat-tab" role="tab" id="tab-routine" aria-controls="panel-routine" aria-selected="false" tabindex="-1" data-tab="routine">新建课表</button>
-          <button type="button" class="chat-tab" role="tab" id="tab-import" aria-controls="panel-import" aria-selected="false" tabindex="-1" data-tab="import">CSV 导入</button>
         </div>
 
         <div class="chat-thread is-active" id="panel-plateau" role="tabpanel" aria-labelledby="tab-plateau" tabindex="0" data-panel="plateau">
           <div class="msg-user">帮我看看最近四周的卧推记录，有没有进入平台期？</div>
           <div class="msg-status"><i></i><span>已读取 Syntax 训练记录 · 已核对 coach.md</span></div>
           <div class="msg-ai">
-            <p>你最近三次推日都停在 <strong>80 kg × 5（RPE 9）</strong>，卧推已经进入平台期，单次推日总容量也停在 4,880 kg 左右。</p>
-            <p class="muted">因为你在档案里记过左肩偏敏感，建议避开宽距双杠臂屈伸，下周先减载 10%，或者换成 3 周停顿卧推。</p>
+            <p>最近三次推日均停在 <strong>80kg × 5（RPE 9）</strong>，单次容量固定在 4,880kg。</p>
+            <p class="muted"><code>coach.md</code> 记录左肩敏感，避开宽距双杠臂屈伸，下周减载 10% 或改练 3 周停顿卧推。</p>
           </div>
           <div class="chat-actions">
             <button type="button" class="copy-btn light-btn" data-copy="帮我看看最近四周的卧推记录，有没有进入平台期？">复制提问</button>
@@ -104,8 +102,8 @@
           <div class="msg-user">最近三天 HRV 偏低，昨晚只睡了五个小时，麻烦帮我排一下明天的推日。</div>
           <div class="msg-status"><i></i><span>已读取近期记录 · 已更新手机上的 Up Next</span></div>
           <div class="msg-ai">
-            <p>我把明天的 <strong>Push Day B</strong> 写进 <strong>Up Next</strong> 了：卧推下调 5% 到 <strong>3×5 @ 75 kg</strong>，上斜哑铃卧推 3×8–10，龙门架夹胸 3×12，辅助动作控制在 RPE 7 以内。</p>
-            <p class="muted">明天到健身房打开 Syntax，这份课表会直接置顶在 Train 页面。</p>
+            <p>已将 <strong>Push Day B</strong> 写入 <strong>Up Next</strong>：卧推减 5% 至 <strong>3×5 @ 75kg</strong>，上斜哑铃 3×8 到 10，夹胸 3×12，辅助动作上限 RPE 7。</p>
+            <p class="muted">打开 Syntax 首页顶部即见。</p>
           </div>
           <div class="chat-actions">
             <button type="button" class="copy-btn light-btn" data-copy="最近三天 HRV 偏低，昨晚只睡了五个小时，麻烦帮我排一下明天的推日。">复制提问</button>
@@ -116,48 +114,23 @@
           <div class="msg-user">对比一下我过去一个月推完雪橇后的 1 公里掉速情况，再给周六排一场 HYROX 串联课。</div>
           <div class="msg-status"><i></i><span>已分析 12 次跑步与推雪橇记录 · 已更新 Up Next</span></div>
           <div class="msg-ai">
-            <p>你正常 1 公里均速在 <strong>4:18/km</strong>，但推完雪橇后的 1 公里会掉到 <strong>4:49/km</strong>，这 31 秒的掉速是目前最值得练的短板。</p>
-            <p class="muted">我已经把周六的 <strong>HYROX Brick</strong> 放进了 Up Next：SkiErg 1000m（1:58/500m）、1 km @ 4:30、推雪橇 4×25m @ 152 kg、1 km @ 4:35、药球 5×20 @ 9 kg。</p>
+            <p>正常 1km 均速 <strong>4:18/km</strong>，推完雪橇后 1km 为 <strong>4:49/km</strong>，掉速 31 秒。</p>
+            <p class="muted">周六 <strong>HYROX Brick</strong> 已写入 Up Next：SkiErg 1000m（1:58/500m）、1km @ 4:30、推雪橇 4×25m @ 152kg、1km @ 4:35、药球 5×20 @ 9kg。</p>
           </div>
           <div class="chat-actions">
             <button type="button" class="copy-btn light-btn" data-copy="对比一下我过去一个月推完雪橇后的 1 公里掉速情况，再给周六排一场 HYROX 串联课。">复制提问</button>
           </div>
         </div>
-
-        <div class="chat-thread" id="panel-routine" role="tabpanel" aria-labelledby="tab-routine" tabindex="0" data-panel="routine" hidden>
-          <div class="msg-user">帮我建一套 Lower &amp; Sled 下肢课表，如果动作库里还没有 Sled Push 也顺手加上。</div>
-          <div class="msg-status"><i></i><span>已添加 Sled Push · 已保存 Lower &amp; Sled 课表</span></div>
-          <div class="msg-ai">
-            <p>我已经先查了动作库避免重名，补上了 <strong>Sled Push</strong>，并把 <strong>Lower &amp; Sled</strong>（深蹲、罗马尼亚硬拉、推雪橇、行进箭步蹲）存进了你的课表。</p>
-            <p class="muted">文件夹同步后，iPhone 和 Android 上都会直接看到。</p>
-          </div>
-          <div class="chat-actions">
-            <button type="button" class="copy-btn light-btn" data-copy="帮我建一套 Lower & Sled 下肢课表，如果动作库里还没有 Sled Push 也顺手加上。">复制提问</button>
-          </div>
-        </div>
-
-        <div class="chat-thread" id="panel-import" role="tabpanel" aria-labelledby="tab-import" tabindex="0" data-panel="import" hidden>
-          <div class="msg-user">请阅读 https://syntax.fitness/skill/import-export/SKILL.md，把我从 Strong 导出的 CSV 导入 Syntax 训练库。</div>
-          <div class="msg-status"><i></i><span>已识别 Strong CSV · 核对无损转换 · 校验 142 次训练</span></div>
-          <div class="msg-ai">
-            <p>已导入 <strong>142 次训练（1,894 组）</strong> 到 <code>workouts/</code>，校验 0 报错且未覆盖任何已有记录。支持 Strong、Hevy 的 CSV，也支持 FitNotes、Excel 和纯文本笔记。</p>
-            <p class="muted">导入前后已核对训练次数与总组数，与源文件完全一致。</p>
-          </div>
-          <div class="chat-actions">
-            <button type="button" class="copy-btn light-btn" data-copy="请阅读 https://syntax.fitness/skill/import-export/SKILL.md，把我从 Strong 导出的 CSV 导入 Syntax 训练库。">复制提问</button>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- 3. 底部唯一折叠抽屉：手动配置、CLI 与 24 个 MCP 工具 -->
     <section class="ref-section" id="manual">
       <div class="wrap">
         <details class="ref-drawer">
-          <summary>手动配置、CLI 命令与 24 个 MCP 工具</summary>
+          <summary>手动配置与 CLI 命令</summary>
           <div class="ref-body">
             <p class="ref-subhead">按客户端手动配置</p>
-            <p class="panel-note">配置 MCP 前，请将 Syntax CLI 加入 PATH，再把示例中的路径换成这台电脑可访问的训练库路径。SDK 仓库已<a href="https://github.com/sqminus/syntax-workout-sdk">在 GitHub 开源</a>，你可以<a href="build.html#cli">从源码构建 CLI</a>。</p>
+            <p class="panel-note">配置 MCP 前，请将 Syntax CLI 加入 PATH，再把示例中的路径换成这台电脑可访问的训练库路径。可在 <a href="https://github.com/sqminus/syntax-workout-sdk">GitHub 开源 SDK 仓库</a>从源码构建 CLI。</p>
             <div class="connect-box" data-tab-group="manual-setup">
               <div class="tab-bar" role="tablist" aria-label="手动客户端配置">
                 <button type="button" class="tab-btn is-active" role="tab" id="tab-m-cc" aria-controls="panel-m-cc" aria-selected="true" tabindex="0" data-tab="m-cc">Claude Code</button>
@@ -235,19 +208,6 @@ env = { SYNTAX_VAULT = "/path/to/Syntax" }</pre>
               </table>
             </div>
 
-            <p class="ref-subhead">24 个 MCP 工具（让 AI 在本机安全读写训练库的接口）</p>
-            <div class="tool-chips" aria-label="24 个 MCP 工具">
-              <code>syntax_summary</code><code>syntax_history</code><code>syntax_pr</code><code>syntax_exercises</code><code>syntax_exercises_add</code><code>syntax_exercises_remove</code><code>syntax_routine_list</code><code>syntax_routine_show</code><code>syntax_routine_set</code><code>syntax_routine_remove</code><code>syntax_validate</code><code>syntax_next_show</code><code>syntax_next_set</code><code>syntax_next_clear</code><code>syntax_goal_list</code><code>syntax_goal_show</code><code>syntax_goal_set</code><code>syntax_goal_remove</code><code>syntax_schedule_list</code><code>syntax_schedule_show</code><code>syntax_schedule_set</code><code>syntax_schedule_move</code><code>syntax_schedule_remove</code><code>syntax_coach_show</code>
-            </div>
-
-            <p class="ref-subhead">用 MCP 安排训练和改期</p>
-            <p>时间为当地时间，时长以分钟计。将 TOKEN 换成第一步返回的 ID。改期会保留时间和时长，目标日期必须空闲。</p>
-            <div class="snippet">
-<pre>syntax_schedule_set {"date":"2026-12-10","title":"Leg Day","start":"07:05","duration":65}
-syntax_schedule_set {"date":"2026-12-10","id":"TOKEN","start":"08:00"}
-syntax_schedule_move {"id":"TOKEN","date":"2026-12-11"}</pre>
-            </div>
-
             <p class="small" style="margin-top:20px"><a href="../skill/SKILL.md">查看 SKILL.md 原文</a> · <a href="../skill/import-export/SKILL.md">CSV 导入导出 SKILL.md</a> · <a href="plain-text-fitness.html">纯文本格式说明</a></p>
           </div>
         </details>
@@ -258,7 +218,7 @@ syntax_schedule_move {"id":"TOKEN","date":"2026-12-11"}</pre>
   <footer class="footer">
     <div class="wrap footer-row">
       <span>© 2026 Syntax</span>
-      <nav class="footer-links" aria-label="页脚"><a href="ai-coach.html" aria-current="page">AI 接入</a><a href="plain-text-fitness.html">纯文本</a><a href="build.html">构建</a><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="support.html">支持</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="https://github.com/sqminus/syntax-workout-sdk">GitHub</a></nav>
+      <nav class="footer-links" aria-label="页脚"><a href="guide.html">上手指南</a><a href="ai-coach.html" aria-current="page">AI 接入</a><a href="plain-text-fitness.html">格式</a><a href="compare.html">对比</a><a href="faq.html">常见问题</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="https://github.com/sqminus/syntax">GitHub</a></nav>
     </div>
   </footer>
 </body>
